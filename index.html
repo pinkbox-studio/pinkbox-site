@@ -141,7 +141,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:40px 0 18px}foot
 footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--pink)}
 footer h3{font-size:16px;font-weight:700}footer img{height:70px;width:auto;}.copy{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:13px;color:var(--mute);text-align:center}
 @media(max-width:760px){footer .g{grid-template-columns:1fr}}
-.a11y{position:fixed;bottom:16px;right:16px;z-index:40}.a11y>button{width:48px;height:48px;border-radius:50%;border:0;background:#1d5bd6;color:#fff;cursor:pointer;font-size:22px}
+.a11y{position:fixed;bottom:16px;right:16px;z-index:40}.a11y>button{width:48px;height:48px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;font-size:22px;box-shadow:0 0 0 2px #fff}
 .a11y .box{display:none;position:absolute;bottom:58px;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;width:200px;box-shadow:0 8px 30px #0003}
 .a11y.on .box{display:grid;gap:6px}.a11y .box button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
 .wa{position:fixed;bottom:16px;left:16px;z-index:40;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px #0003}
@@ -282,7 +282,7 @@ const PAGES={
 <h2>הזכויות שלכם</h2><p>לפי חוק הגנת הפרטיות, אפשר לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. פנו אליי בוואטסאפ <span dir="ltr">${STORE.phoneShow}</span> או במייל <span dir="ltr">${STORE.email}</span>.</p>`],
  access:["הצהרת נגישות",`<p class="sample">טיוטה לאישור - עודכן בדצמבר 2026</p>
 <p>חשוב לי שכל אחד ואחת יוכלו להשתמש באתר בנוחות. האתר נבנה בשאיפה לעמוד בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ובתקן הישראלי 5568.</p>
-<h2>מה נעשה באתר</h2><ul><li>תפריט נגישות (הכפתור הכחול בפינה) להגדלת טקסט, ניגודיות גבוהה והדגשת קישורים</li><li>אפשר לנווט באתר במקלדת, וכל כפתור מסומן כשהוא בפוקוס</li><li>לתמונות ולכפתורים יש תיאור טקסטואלי לקוראי מסך</li><li>האתר מותאם לטלפון ולמחשב</li></ul>
+<h2>מה נעשה באתר</h2><ul><li>תפריט נגישות (הכפתור השחור בפינה) להגדלת טקסט, ניגודיות גבוהה והדגשת קישורים</li><li>אפשר לנווט באתר במקלדת, וכל כפתור מסומן כשהוא בפוקוס</li><li>לתמונות ולכפתורים יש תיאור טקסטואלי לקוראי מסך</li><li>האתר מותאם לטלפון ולמחשב</li></ul>
 <h2>מגבלות ידועות</h2><p>ייתכן שחלק מהתמונות או מהתכנים טרם הונגשו במלואם. אם נתקלתם בבעיה, אשמח לשמוע ולתקן.</p>
 <h2>רכזת הנגישות</h2><p>שם: מיטל דרמון | וואטסאפ: <span dir="ltr">${STORE.phoneShow}</span> | מייל: <span dir="ltr">${STORE.email}</span></p>`],
  faq:["שאלות ותשובות",[["כמה זמן לוקחת הזמנה?",`ייצור ${STORE.prep}, ואחריו משלוח של ${STORE.delivery}.`],["איך משלמים?","בביט, בפייבוקס או בהעברה בנקאית. התשלום רק אחרי שאאשר את ההזמנה בוואטסאפ, ואז אשלח את פרטי התשלום."],["אפשר לראות סקיצה לפני?","כן, אשלח לאישור בוואטסאפ לפני הייצור."],["אפשר לאסוף בעצמי?",`כן, איסוף עצמי מ${STORE.pickup} ללא עלות, בתיאום מראש.`],["מזמינים לכל הכיתה או לוועד?","בשמחה - בעמוד הזמנות לקבוצות אפשר לשלוח פנייה."]].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')]
