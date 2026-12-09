@@ -4,8 +4,8 @@ backend:
   repo: pinkbox-studio/pinkbox-site
   branch: main
 locale: he
-site_url: https://pinkbox-studio.github.io/pinkbox-site/
-display_url: https://pinkbox-studio.github.io/pinkbox-site/
+site_url: https://pinkbox.co.il/
+display_url: https://pinkbox.co.il/
 media_folder: img/products
 public_folder: img/products
 collections:
