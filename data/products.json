@@ -1,0 +1,196 @@
+{
+ "products": [
+  {
+   "name": "מחזיק מפתחות בעיצוב אישי",
+   "cat": "custom",
+   "price": 29,
+   "images": [
+    "img/products/p_key.jpg"
+   ],
+   "desc": "מחזיק מפתחות עם פפיון ושם אישי, בצבעים לבחירה.",
+   "fav": true,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם",
+     "opt": false
+    },
+    {
+     "t": "select",
+     "l": "צבע",
+     "o": "ורוד, סגול, תכלת",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "מחברת מעוצבת",
+   "cat": "paper",
+   "price": 24,
+   "images": [
+    "img/products/p_note.jpg"
+   ],
+   "desc": "מחברת עם עטיפה מעוצבת בלבבות, אפשר להוסיף שם על הכריכה.",
+   "fav": true,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם לכריכה (לא חובה)",
+     "opt": true
+    }
+   ]
+  },
+  {
+   "name": "מעמד אקריל עם חריטה",
+   "cat": "acrylic",
+   "price": 59,
+   "images": [],
+   "desc": "מעמד אקריל שקוף עם חריטה אישית ובסיס תאורה.",
+   "fav": true,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם או ברכה",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "מארז מתנה מפנק",
+   "cat": "gifts",
+   "price": 79,
+   "images": [
+    "img/products/p_box.jpg"
+   ],
+   "desc": "קופסת מתנה ורודה עם כוס, ממתקים והפתעות קטנות.",
+   "fav": true,
+   "show": true,
+   "opts": [
+    {
+     "t": "textarea",
+     "l": "הקדשה",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "מדבקות תודה",
+   "cat": "stickers",
+   "price": 15,
+   "images": [
+    "img/products/p_thanks.jpg"
+   ],
+   "desc": "דף מדבקות עגולות עם הכיתוב תודה, לאריזות ולמתנות.",
+   "fav": true,
+   "show": true,
+   "opts": []
+  },
+  {
+   "name": "סט מדבקות שם + תגית",
+   "cat": "stickers",
+   "price": 50,
+   "images": [],
+   "desc": "דף מדבקות שם עמידות במים ותגית שם תואמת לתיק.",
+   "tag": "הכי נמכר",
+   "fav": true,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם הילד/ה",
+     "opt": false
+    },
+    {
+     "t": "select",
+     "l": "צבע עיקרי",
+     "o": "ורוד, סגול, תכלת, צבעוני",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "מארז תודה לגננת",
+   "cat": "events",
+   "price": 70,
+   "images": [],
+   "desc": "קופסת מתנה ורודה עם שם הגננת, תליון חרוט ועט.",
+   "fav": false,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם הגננת",
+     "opt": false
+    },
+    {
+     "t": "textarea",
+     "l": "הקדשה",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "מנורת לילה בצורת שם",
+   "cat": "birthday",
+   "price": 120,
+   "images": [],
+   "desc": "מנורת לד בצורת שם הילד/ה, מתנה מושלמת לחדר.",
+   "fav": false,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם",
+     "opt": false
+    },
+    {
+     "t": "select",
+     "l": "צבע",
+     "o": "ורוד, לבן, לילך",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "כוס עם שם ולב",
+   "cat": "custom",
+   "price": 65,
+   "images": [],
+   "desc": "כוס מעוצבת עם לב ושם אישי.",
+   "fav": false,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם",
+     "opt": false
+    }
+   ]
+  },
+  {
+   "name": "חוברת מדבקות צלליות",
+   "cat": "paper",
+   "price": 45,
+   "images": [],
+   "desc": "חוברת התאמת צלליות עם דף מדבקות, לגילאי 4-6.",
+   "fav": false,
+   "show": true,
+   "opts": [
+    {
+     "t": "select",
+     "l": "נושא",
+     "o": "חנוכה, יום הולדת",
+     "opt": false
+    },
+    {
+     "t": "text",
+     "l": "שם לכריכה",
+     "opt": false
+    }
+   ]
+  }
+ ]
+}

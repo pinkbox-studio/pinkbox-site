@@ -1,0 +1,67 @@
+# ממשק הניהול של Pink Box
+backend:
+  name: github
+  repo: pinkbox-studio/pinkbox-site
+  branch: main
+locale: he
+site_url: /
+display_url: /
+media_folder: img/products
+public_folder: img/products
+collections:
+  - name: shop
+    label: החנות
+    editor: {preview: false}
+    files:
+      - name: products
+        label: מוצרים
+        file: data/products.json
+        fields:
+          - label: מוצרים
+            name: products
+            widget: list
+            label_singular: מוצר
+            summary: "{{fields.name}} - {{fields.price}} ₪"
+            add_to_top: false
+            fields:
+              - {label: שם המוצר, name: name, widget: string}
+              - label: קטגוריה
+                name: cat
+                widget: select
+                options:
+                  - {label: מארזי מתנה, value: gifts}
+                  - {label: מתנות בהתאמה אישית, value: custom}
+                  - {label: אקריל וחריטה, value: acrylic}
+                  - {label: מוצרים לגנים ולאירועים, value: events}
+                  - {label: מוצרי נייר, value: paper}
+                  - {label: מדבקות ומוצרי יצירה, value: stickers}
+                  - {label: מתנות לימי הולדת ואירועים, value: birthday}
+              - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
+              - {label: מחיר לפני הנחה (לא חובה), name: old, widget: number, value_type: int, required: false}
+              - label: תמונות
+                name: images
+                widget: list
+                required: false
+                field: {label: תמונה, name: image, widget: image, choose_url: false}
+              - {label: תיאור, name: desc, widget: text}
+              - {label: תגית על התמונה (לא חובה), name: tag, widget: string, required: false, hint: "למשל: הכי נמכר, חדש"}
+              - {label: להציג במוצרים האהובים ביותר, name: fav, widget: boolean, default: false}
+              - {label: מוצג באתר, name: show, widget: boolean, default: true}
+              - label: שדות שהלקוחה ממלאת
+                name: opts
+                widget: list
+                required: false
+                label_singular: שדה
+                summary: "{{fields.l}}"
+                fields:
+                  - label: סוג השדה
+                    name: t
+                    widget: select
+                    default: text
+                    options:
+                      - {label: טקסט קצר (למשל שם), value: text}
+                      - {label: טקסט ארוך (למשל הקדשה), value: textarea}
+                      - {label: בחירה מרשימה (למשל צבע), value: select}
+                  - {label: כותרת השדה, name: l, widget: string, hint: "למשל: שם הילד/ה"}
+                  - {label: אפשרויות לבחירה, name: o, widget: string, required: false, hint: "רק לשדה מסוג בחירה. מפרידים בפסיק: ורוד, סגול, תכלת"}
+                  - {label: שדה לא חובה, name: opt, widget: boolean, default: false}
