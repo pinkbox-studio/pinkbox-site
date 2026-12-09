@@ -7,6 +7,11 @@
 <title>ניהול מוצרים - Pink Box</title>
 </head>
 <body>
-<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<p id="ld" style="font-family:Arial;text-align:center;margin-top:20vh;color:#7d6a6c">טוען את עמוד הניהול…</p>
+<script>
+function loadCms(srcs){if(!srcs.length){document.getElementById('ld').textContent='עמוד הניהול לא נטען. נסי לרענן או דפדפן אחר.';return}
+ var s=document.createElement('script');s.src=srcs[0];s.onerror=function(){loadCms(srcs.slice(1))};s.onload=function(){var l=document.getElementById('ld');if(l)l.remove()};document.body.appendChild(s)}
+loadCms(['https://cdn.jsdelivr.net/npm/@sveltia/cms/dist/sveltia-cms.js','https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js']);
+</script>
 </body>
 </html>
