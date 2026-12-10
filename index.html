@@ -106,13 +106,13 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 
 <style>
 .hero{display:grid;grid-template-columns:1fr 1.3fr;align-items:stretch;background:linear-gradient(90deg,#f7e4dd,var(--bg) 60%)}
-.hero .ph{min-height:440px;background:url(img/hero.jpg?v=6) center/cover}
+.hero .ph{position:relative;min-height:440px;overflow:hidden;background:#efe6e2}.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .hero .tx{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px}
 .hero h1{line-height:1.12;margin:0}.hero h1 em{font-style:normal;font-family:"Amatic SC",Heebo,cursive;color:var(--pink);font-size:1.3em;font-weight:700}
 .hero .dv{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--gold)}.hero .dv::before,.hero .dv::after{content:"";width:130px;height:1px;background:var(--gold)}
 .hero p{font-size:clamp(17px,1.8vw,21px);margin:0 0 26px;max-width:min(20em,88%)}
 .hero .dd{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .ph{min-height:260px;order:2}.hero .dv::before,.hero .dv::after{width:70px}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .ph{order:2;min-height:0;width:100%;justify-self:stretch;aspect-ratio:4/3}.hero .ph img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.hero .dv::before,.hero .dv::after{width:70px}}
 .cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;text-align:center}
 .cats a{text-decoration:none;font-weight:700;font-size:14px;line-height:1.35}
 .cats .cc{width:min(104px,100%);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .2s}
@@ -344,7 +344,7 @@ V.innerHTML=`<section class="hero"><div class="tx">
 <svg class="dd" viewBox="0 0 500 440" preserveAspectRatio="none" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M40 44c-9-14 6-22 11-9 5-13 20-5 11 9l-11 16z"/><path d="M62 352c-11-17 8-28 14-11 6-17 25-6 14 11l-14 20z"/><path d="M430 90c-10-14 6-24 12-10 6-14 22-4 12 10l-12 16z"/><path d="M440 360c-16-24 10-40 20-16 10-24 36-8 20 16l-20 30z"/><path d="M460 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M50 190l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M470 210l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M140 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
 <h1>${esc(STORE.heroA)}<br>${esc(STORE.heroB)} <em>${esc(STORE.heroPink)}</em></h1>
 <div class="dv">♥</div><p>${esc(STORE.heroSub)}</p><a class="btn" href="#shop">לכל המוצרים <span aria-hidden="true">←</span></a></div>
-<div class="ph" role="img" aria-label="מארז מתנה ורוד פתוח"></div></section>
+<div class="ph"><img src="img/hero-pinkbox-label.webp" width="1448" height="1086" fetchpriority="high" alt="מארז מתנה ורוד של פינק בוקס: כוס עם שם, עט, סימניה, מחזיקי מפתחות, תיק בד, כוס תרמית ותחתית שעם"></div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הייחודיות של פינק בוקס</h2></div><div class="uq">
 <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"/></svg></div><p>ורוד, והרבה ממנו</p></div>
 <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg></div><p>עיצובים ומוצרים מקוריים ובלעדיים</p></div>
