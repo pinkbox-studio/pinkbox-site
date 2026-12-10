@@ -29,13 +29,13 @@ collections:
                 name: cat
                 widget: select
                 options:
-                  - {label: מארזי מתנה, value: gifts}
-                  - {label: מתנות בהתאמה אישית, value: custom}
-                  - {label: אקריל וחריטה, value: acrylic}
-                  - {label: מוצרים לגנים ולאירועים, value: events}
-                  - {label: מוצרי נייר, value: paper}
-                  - {label: מדבקות ומוצרי יצירה, value: stickers}
-                  - {label: מתנות לימי הולדת ואירועים, value: birthday}
+                  - {label: מדבקות ומיתוג, value: stickers}
+                  - {label: מחזיקי מפתחות, value: keychains}
+                  - {label: "כוסות, בקבוקים וספלים", value: cups}
+                  - {label: מתנות לחגים, value: holidays}
+                  - {label: מתנות לצוות החינוכי, value: staff}
+                  - {label: מתנות לילדים, value: kids}
+                  - {label: מתנות לגבר, value: men}
               - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
               - {label: מחיר לפני הנחה (לא חובה), name: old, widget: number, value_type: int, required: false}
               - label: תמונות

@@ -117,8 +117,8 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .cats a{text-decoration:none;font-weight:700;font-size:14px;line-height:1.35}
 .cats .cc{width:min(104px,100%);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .2s}
 .cats a:hover .cc{transform:translateY(-3px)}.cats svg{width:52%;height:52%;color:var(--pink)}
-@media(max-width:760px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:420px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}.cats a{width:calc(25% - 8px);font-size:13px}}
+
 .car{position:relative}.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*16px)/5);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px}.row::-webkit-scrollbar{display:none}.row>*{scroll-snap-align:start}
 @media(max-width:1000px){.row{grid-auto-columns:calc((100% - 2*16px)/3)}}@media(max-width:560px){.row{grid-auto-columns:72%}}
 .arr{position:absolute;top:38%;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0002;cursor:pointer;z-index:2;font-size:20px;color:var(--ink)}.arr.r{right:-14px}.arr.l{left:-14px}
@@ -242,7 +242,13 @@ const STORE={
  pay:{bit:{name:"ביט"},paybox:{name:"פייבוקס"},bank:{name:"העברה בנקאית"}}
 };
 const ICO={
- gift:'<rect x="9" y="22" width="30" height="20" rx="1"/><rect x="7" y="15" width="34" height="7"/><path d="M24 15v27M24 15c-4-8-12-6-10-2s10 2 10 2c0 0 8 4 10 2s-6-10-10-2"/>',
+ sticker:'<path d="M11 8h21l8 8v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M32 8v6a2 2 0 0 0 2 2h6"/><path d="M18 27c2.5 3 9.5 3 12 0"/><circle cx="19" cy="20" r="1.3"/><circle cx="29" cy="20" r="1.3"/>',
+key:'<circle cx="15" cy="13" r="7"/><path d="M20 18l5 5"/><rect x="22" y="22" width="18" height="18" rx="5"/><path d="M31 36l-4-4c-2-2.2.8-5.2 3-3l1 1 1-1c2.2-2.2 5 .8 3 3z"/>',
+cup:'<path d="M13 16h22l-3 26H16z"/><path d="M11 12h26v4H11z"/><path d="M26 12l4-8 4 1"/><path d="M21 27l3 3 3-3c1.5-1.6-.7-3.6-2-2.2l-1 1-1-1c-1.3-1.4-3.5.6-2 2.2z"/>',
+candle:'<path d="M24 5c-3.5 4.5-3.5 8 0 10 3.5-2 3.5-5.5 0-10z"/><rect x="18" y="18" width="12" height="20" rx="1.5"/><path d="M24 15v3"/><path d="M11 42h26"/>',
+apple:'<path d="M24 15c-4-3-13-2-14 7-1 9 6 19 14 17 8 2 15-8 14-17-1-9-10-10-14-7z"/><path d="M24 15c0-4 2-7 5-9"/><path d="M26 11c3-3.5 8-3 9 0-3 2.5-6.5 2.5-9 0z"/>',
+bowtie:'<path d="M6 15l15 7v4L6 33z"/><path d="M42 15l-15 7v4l15 7z"/><rect x="20" y="19.5" width="8" height="9" rx="2"/>',
+gift:'<rect x="9" y="22" width="30" height="20" rx="1"/><rect x="7" y="15" width="34" height="7"/><path d="M24 15v27M24 15c-4-8-12-6-10-2s10 2 10 2c0 0 8 4 10 2s-6-10-10-2"/>',
  mug:'<path d="M10 14h22v20a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M32 18h3a5 5 0 0 1 0 10h-3"/><path d="M21 31s-6-3.5-6-7.5a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5z"/>',
  gem:'<path d="M13 10h22l7 10-18 20L6 20z"/><path d="M6 20h36M18 10l6 30M30 10l-6 30M13 10l5 10 6-10 6 10 5-10"/>',
  balloons:'<ellipse cx="19" cy="17" rx="8" ry="10"/><ellipse cx="30" cy="20" rx="7" ry="9"/><path d="M19 27c0 6 4 8 4 14M30 29c0 5-4 7-6 12"/>',
@@ -252,13 +258,13 @@ const ICO={
 };
 const icon=(k,sw=1.6)=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICO[k]||ICO.gift}</svg>`;
 const CATS=[
- {id:"gifts",name:"מארזי מתנה",nav:"מארזי מתנה",ic:"gift"},
- {id:"custom",name:"מתנות בהתאמה אישית",nav:"בהתאמה אישית",ic:"mug"},
- {id:"acrylic",name:"אקריל וחריטה",nav:"אקריל וחריטה",ic:"gem"},
- {id:"events",name:"מוצרים לגנים ולאירועים",nav:"מוצרים לגנים ולאירועים",ic:"balloons"},
- {id:"paper",name:"מוצרי נייר",nav:"מוצרי נייר",ic:"note"},
- {id:"stickers",name:"מדבקות ומוצרי יצירה",nav:"מדבקות ומוצרי יצירה",ic:"pencils"},
- {id:"birthday",name:"מתנות לימי הולדת ואירועים",nav:"",ic:"cake"}
+ {id:"stickers",name:"מדבקות ומיתוג",ic:"sticker"},
+ {id:"keychains",name:"מחזיקי מפתחות",ic:"key"},
+ {id:"cups",name:"כוסות, בקבוקים וספלים",nav:"כוסות ובקבוקים",ic:"cup"},
+ {id:"holidays",name:"מתנות לחגים",ic:"candle"},
+ {id:"staff",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
+ {id:"kids",name:"מתנות לילדים",ic:"balloons"},
+ {id:"men",name:"מתנות לגבר",ic:"bowtie"}
 ];
 /* מוצרים לדוגמה - שמות, מחירים ותמונות לדוגמה בלבד. img = קובץ תמונה בתיקיית img */
 let P=[];
@@ -266,8 +272,8 @@ const pid=n=>{let h=5381;for(const c of String(n))h=((h*33)^c.charCodeAt(0))>>>0
 function normalize(list){return (list||[]).filter(p=>p&&p.name&&p.show!==false).map((p,i)=>({...p,id:pid(p.name),n:i,price:+p.price||0,old:+p.old||0,images:(p.images||[]).filter(Boolean),opts:(p.opts||[]).map(o=>({...o,o:Array.isArray(o.o)?o.o:String(o.o||'').split(',').map(x=>x.trim()).filter(Boolean)}))}))}
 const COMMON=[{t:"check",l:"אריזת מתנה",price:10}];
 const BANNERS=[
- {t:"מתנות לגנים ולאירועים",p:"מארזים, מתנות קטנות ורעיונות יצירתיים לכל אירוע",b:"למוצרים לאירועים",href:"#cat-events",img:"img/b_events.jpg"},
- {t:"מארזים בהתאמה אישית",p:"מוסיפים שם, הקדשה או עיצוב מיוחד והופכים כל מתנה לאישית ומרגשת",b:"לעיצוב אישי",href:"#cat-custom",img:"img/b_custom.jpg"}
+ {t:"מתנות לגנים ולאירועים",p:"מארזים, מתנות קטנות ורעיונות יצירתיים לכל אירוע",b:"למוצרים לאירועים",href:"#cat-staff",img:"img/b_events.jpg"},
+ {t:"מארזים בהתאמה אישית",p:"מוסיפים שם, הקדשה או עיצוב מיוחד והופכים כל מתנה לאישית ומרגשת",b:"לעיצוב אישי",href:"#shop",img:"img/b_custom.jpg"}
 ];
 const IG=["img/ig1.jpg","img/ig2.jpg","img/ig3.jpg","img/ig4.jpg"];
 const PAGES={
@@ -460,9 +466,9 @@ $('#menuBtn').onclick=()=>openD('menuD');$('#searchBtn').onclick=()=>{openD('men
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 const doSearch=q=>{shopState={...shopState,cat:'all',q:q.trim()};location.hash==='#search'?route():location.hash='search'};
 $('#srchF').onsubmit=e=>{e.preventDefault();doSearch($('#srchI').value)};$('#sboxF').onsubmit=e=>{e.preventDefault();doSearch($('#sboxI').value)};
-const NAV=[["home","דף הבית"],["shop","כל המוצרים"],...["gifts","custom","events","paper","stickers","acrylic"].map(id=>CATS.find(c=>c.id===id)).filter(Boolean).map(c=>["cat-"+c.id,c.nav||c.name])];
+const NAV=[["home","דף הבית"],["shop","כל המוצרים"],...CATS.map(c=>["cat-"+c.id,c.nav||c.name])];
 $('#nav').innerHTML=NAV.map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
-$('#mlist').innerHTML=NAV.map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;
+$('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...CATS.map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;
 $('#fAbout').textContent=STORE.about;
 $('#fContact').innerHTML=`<a href="${wa('היי')}">וואטסאפ: <span dir="ltr">${esc(STORE.phoneShow)}</span></a><a href="https://instagram.com/${STORE.instagram}">אינסטגרם</a><a href="https://www.tiktok.com/@${STORE.tiktok}">טיקטוק</a>${STORE.facebook?`<a href="${STORE.facebook}">פייסבוק</a>`:""}<span dir="ltr" style="display:block;text-align:right;padding:3px 0">${esc(STORE.email)}</span>`;
 $('#copy').textContent=`© כל הזכויות שמורות ל־${STORE.name}`;$('#waFloat').href=wa('היי, יש לי שאלה');$('#waTop').href=wa('היי, יש לי שאלה');$('#igTop').href='https://instagram.com/'+STORE.instagram;$('#ttTop').href='https://www.tiktok.com/@'+STORE.tiktok;if(STORE.facebook){$('#fbTop').href=STORE.facebook;$('#fbTop').hidden=false}

@@ -2,7 +2,7 @@
  "products": [
   {
    "name": "מחזיק מפתחות בעיצוב אישי",
-   "cat": "custom",
+   "cat": "keychains",
    "price": 29,
    "images": [
     "img/products/p_key.jpg"
@@ -26,7 +26,7 @@
   },
   {
    "name": "מחברת מעוצבת",
-   "cat": "paper",
+   "cat": "staff",
    "price": 24,
    "images": [
     "img/products/p_note.jpg"
@@ -44,7 +44,7 @@
   },
   {
    "name": "מעמד אקריל עם חריטה",
-   "cat": "acrylic",
+   "cat": "men",
    "price": 59,
    "images": [],
    "desc": "מעמד אקריל שקוף עם חריטה אישית ובסיס תאורה.",
@@ -60,7 +60,7 @@
   },
   {
    "name": "מארז מתנה מפנק",
-   "cat": "gifts",
+   "cat": "holidays",
    "price": 79,
    "images": [
     "img/products/p_box.jpg"
@@ -113,7 +113,7 @@
   },
   {
    "name": "מארז תודה לגננת",
-   "cat": "events",
+   "cat": "staff",
    "price": 70,
    "images": [],
    "desc": "קופסת מתנה ורודה עם שם הגננת, תליון חרוט ועט.",
@@ -134,7 +134,7 @@
   },
   {
    "name": "מנורת לילה בצורת שם",
-   "cat": "birthday",
+   "cat": "kids",
    "price": 120,
    "images": [],
    "desc": "מנורת לד בצורת שם הילד/ה, מתנה מושלמת לחדר.",
@@ -156,7 +156,7 @@
   },
   {
    "name": "כוס עם שם ולב",
-   "cat": "custom",
+   "cat": "cups",
    "price": 65,
    "images": [],
    "desc": "כוס מעוצבת עם לב ושם אישי.",
@@ -172,7 +172,7 @@
   },
   {
    "name": "חוברת מדבקות צלליות",
-   "cat": "paper",
+   "cat": "kids",
    "price": 45,
    "images": [],
    "desc": "חוברת התאמת צלליות עם דף מדבקות, לגילאי 4-6.",
