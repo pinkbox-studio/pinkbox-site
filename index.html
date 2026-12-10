@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .ic{position:relative;width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none;border-radius:50%}
 .ic:hover{background:var(--soft)}.ic svg{width:26px;height:26px}
 .ic b{position:absolute;bottom:4px;left:2px;background:var(--pink);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:500}.ic b[hidden]{display:none}
-.soc{display:flex;gap:2px}.soc .ic svg{width:22px;height:22px}
+.soc{display:flex;gap:2px}.soc a[hidden]{display:none}.soc .ic svg{width:22px;height:22px}
 .sbox{display:flex;align-items:center;width:270px;height:40px;border:1px solid var(--line);border-radius:999px;background:#fff;padding-inline:16px 8px}
 .sbox input{flex:1;border:0;background:none;color:var(--ink);font-size:15px;outline:0}.sbox button{border:0;background:none;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;color:var(--ink)}
 .logo img{height:88px;width:auto;}
@@ -72,7 +72,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
   </div>
   <a class="logo" href="#home" aria-label="Pink Box - דף הבית"><img src="img/logo.png" alt="Pink Box - מתנות ומארזים מעוצבים"></a>
   <div class="e">
-   <div class="soc"><a class="ic" id="igTop" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="ic" id="waTop" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a><button class="ic mob" id="searchBtn" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
+   <div class="soc"><a class="ic" id="fbTop" aria-label="פייסבוק" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5H17V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8.3v3h2.6V21"/></svg></a><a class="ic" id="ttTop" aria-label="טיקטוק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/></svg></a><a class="ic" id="igTop" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="ic" id="waTop" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1.2-.5-2.3-1.6-2.8-2.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a><button class="ic mob" id="searchBtn" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
    <form class="sbox" id="sboxF" role="search"><input id="sboxI" placeholder="חיפוש מוצרים..." aria-label="חיפוש מוצרים"><button aria-label="חיפוש"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
   </div>
  </div>
@@ -229,7 +229,7 @@ const STORE={
  whatsapp:"972546161381",
  phoneShow:"054-6161381",
  email:"studio.pinkbox@gmail.com",
- instagram:"pink_box_studio",
+ instagram:"pink_box_studio",tiktok:"pink.box.studio",facebook:"",
  hours:"א׳-ה׳ 9:00-18:00",
  pickup:"רמת גן",
  prep:"לפחות 2 ימי עבודה",
@@ -439,7 +439,7 @@ function groups(){V.innerHTML=`<div class="wrap band page"><h1 style="font-size:
 <form id="gf" class="box"><div class="f2"><label>שם<input class="in" name="n" required></label><label>טלפון<input class="in" name="p" type="tel" required></label><label>כמות משוערת<input class="in" name="q" type="number" min="1"></label><label>תאריך נדרש<input class="in" name="d" type="date"></label></div><label class="f1" style="margin-top:12px">מה תרצו להזמין?<textarea class="in" name="t"></textarea></label><p style="margin-top:14px"><button class="btn">המשך לוואטסאפ</button></p><p id="gl"></p></form></div>`;
 $('#gf').onsubmit=e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.p.value.trim()){toast('נא למלא שם וטלפון');return}
 $('#gl').innerHTML=`<a class="btn" href="${wa(`פנייה להזמנה קבוצתית\nשם: ${f.n.value}\nטלפון: ${f.p.value}\nכמות: ${f.q.value}\nתאריך: ${f.d.value}\n${f.t.value}`)}">לחצו כאן לשליחה בוואטסאפ</a>`}}
-function contact(){V.innerHTML=`<div class="wrap band page"><h1 style="font-size:34px">צור קשר</h1><div class="box"><p><b>מיקום:</b> ${esc(STORE.pickup)}, ישראל</p><p><b>שעות פעילות:</b> ${esc(STORE.hours)}</p><p><b>וואטסאפ וטלפון:</b> <span dir="ltr">${esc(STORE.phoneShow)}</span></p><p><b>אימייל:</b> <span dir="ltr">${esc(STORE.email)}</span></p><p><b>אינסטגרם:</b> <a href="https://instagram.com/${STORE.instagram}" dir="ltr">@${esc(STORE.instagram)}</a></p><p><b>איסוף עצמי:</b> ${esc(STORE.pickup)}, בתיאום מראש</p><a class="btn" href="${wa('היי, יש לי שאלה')}">לשיחה בוואטסאפ</a></div></div>`}
+function contact(){V.innerHTML=`<div class="wrap band page"><h1 style="font-size:34px">צור קשר</h1><div class="box"><p><b>מיקום:</b> ${esc(STORE.pickup)}, ישראל</p><p><b>שעות פעילות:</b> ${esc(STORE.hours)}</p><p><b>וואטסאפ וטלפון:</b> <span dir="ltr">${esc(STORE.phoneShow)}</span></p><p><b>אימייל:</b> <span dir="ltr">${esc(STORE.email)}</span></p><p><b>אינסטגרם:</b> <a href="https://instagram.com/${STORE.instagram}" dir="ltr">@${esc(STORE.instagram)}</a></p><p><b>טיקטוק:</b> <a href="https://www.tiktok.com/@${STORE.tiktok}" dir="ltr">@${esc(STORE.tiktok)}</a></p>${STORE.facebook?`<p><b>פייסבוק:</b> <a href="${STORE.facebook}">פינק בוקס - מתנות ומארזים מעוצבים</a></p>`:""}<p><b>איסוף עצמי:</b> ${esc(STORE.pickup)}, בתיאום מראש</p><a class="btn" href="${wa('היי, יש לי שאלה')}">לשיחה בוואטסאפ</a></div></div>`}
 function page(k){const [t,h]=PAGES[k];V.innerHTML=`<div class="wrap band page"><h1 style="font-size:34px">${t}</h1>${h}</div>`}
 function notFound(){V.innerHTML='<div class="wrap band"><p class="empty">העמוד לא נמצא</p><p style="text-align:center"><a class="btn" href="#home">לדף הבית</a></p></div>'}
 
@@ -464,8 +464,8 @@ const NAV=[["home","דף הבית"],["shop","כל המוצרים"],...["gifts","
 $('#nav').innerHTML=NAV.map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
 $('#mlist').innerHTML=NAV.map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;
 $('#fAbout').textContent=STORE.about;
-$('#fContact').innerHTML=`<a href="${wa('היי')}">וואטסאפ: <span dir="ltr">${esc(STORE.phoneShow)}</span></a><a href="https://instagram.com/${STORE.instagram}">אינסטגרם</a><span dir="ltr" style="display:block;text-align:right;padding:3px 0">${esc(STORE.email)}</span>`;
-$('#copy').textContent=`© כל הזכויות שמורות ל־${STORE.name}`;$('#waFloat').href=wa('היי, יש לי שאלה');$('#waTop').href=wa('היי, יש לי שאלה');$('#igTop').href='https://instagram.com/'+STORE.instagram;
+$('#fContact').innerHTML=`<a href="${wa('היי')}">וואטסאפ: <span dir="ltr">${esc(STORE.phoneShow)}</span></a><a href="https://instagram.com/${STORE.instagram}">אינסטגרם</a><a href="https://www.tiktok.com/@${STORE.tiktok}">טיקטוק</a>${STORE.facebook?`<a href="${STORE.facebook}">פייסבוק</a>`:""}<span dir="ltr" style="display:block;text-align:right;padding:3px 0">${esc(STORE.email)}</span>`;
+$('#copy').textContent=`© כל הזכויות שמורות ל־${STORE.name}`;$('#waFloat').href=wa('היי, יש לי שאלה');$('#waTop').href=wa('היי, יש לי שאלה');$('#igTop').href='https://instagram.com/'+STORE.instagram;$('#ttTop').href='https://www.tiktok.com/@'+STORE.tiktok;if(STORE.facebook){$('#fbTop').href=STORE.facebook;$('#fbTop').hidden=false}
 (()=>{const H=document.documentElement,K='pb-a11y',T=['contrast','mono','invert','light','links','heads','font','stop','cursor'];
 let st={z:1,on:[]};try{st=JSON.parse(localStorage.getItem(K))||st}catch(e){}
 const apply=()=>{T.forEach(t=>H.classList.toggle('a-'+t,st.on.includes(t)));
