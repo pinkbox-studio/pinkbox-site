@@ -45,8 +45,13 @@ header .ic{background:#f3a9ba!important;color:#000!important;margin-inline:3px}
 </head>
 <body>
 <a class="skip" href="#view" id="skipLink">דלג לתוכן</a>
+<div class="ann" role="region" aria-label="הודעות"><div class="ann-t" id="annT"></div></div>
 
 <style>
+.ann{background:#f3a9ba;color:#111;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:700;height:36px;display:flex;align-items:center}
+.ann-t{display:flex;flex:none;width:max-content;animation:annMove 38s linear infinite}@media(hover:hover){.ann:hover .ann-t{animation-play-state:paused}}
+.ann-g{display:flex;flex:none}.ann span,.ann i{flex:none}.ann span{padding-inline:22px}.ann i{font-style:normal;color:#fff;font-size:12px}
+@keyframes annMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:10px}
 .hd .s{display:flex;gap:4px;align-items:center}.hd .e{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -233,6 +238,7 @@ const STORE={
  instagram:"pink_box_studio",tiktok:"pink.box.studio",facebook:"https://www.facebook.com/share/1Dk5UmikCq/",
  hours:"א׳-ה׳ 9:00-18:00",
  pickup:"רמת גן",
+ announce:["משלוחים לכל הארץ","איסוף עצמי חינם מרמת גן","כל מוצר מיוצר בעבודת יד, במיוחד בשבילך","הזמנות לגנים, לבתי ספר ולוועדים - דברו איתי בוואטסאפ","עיצוב אישי עם שם או הקדשה"],
  prep:"לפחות 2 ימי עבודה",
  delivery:"3-10 ימי עסקים",
  shipping:[
@@ -470,6 +476,7 @@ $('#srchF').onsubmit=e=>{e.preventDefault();doSearch($('#srchI').value)};$('#sbo
 const NAV=[["home","דף הבית"],["shop","כל המוצרים"],...CATS.map(c=>["cat-"+c.id,c.nav||c.name])];
 $('#nav').innerHTML=NAV.map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
 $('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...CATS.map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;
+$('#annT').innerHTML=[0,1].map(k=>`<div class="ann-g"${k?' aria-hidden="true"':''}>${STORE.announce.map(t=>`<span>${esc(t)}</span><i aria-hidden="true">♥</i>`).join('')}</div>`).join('');
 $('#fAbout').textContent=STORE.about;
 $('#fContact').innerHTML=`<a href="${wa('היי')}">וואטסאפ: <span dir="ltr">${esc(STORE.phoneShow)}</span></a><a href="https://instagram.com/${STORE.instagram}">אינסטגרם</a><a href="https://www.tiktok.com/@${STORE.tiktok}">טיקטוק</a>${STORE.facebook?`<a href="${STORE.facebook}">פייסבוק</a>`:""}<span dir="ltr" style="display:block;text-align:right;padding:3px 0">${esc(STORE.email)}</span>`;
 $('#copy').textContent=`© כל הזכויות שמורות ל־${STORE.name}`;$('#waFloat').href=wa('היי, יש לי שאלה');$('#waTop').href=wa('היי, יש לי שאלה');$('#igTop').href='https://instagram.com/'+STORE.instagram;$('#ttTop').href='https://www.tiktok.com/@'+STORE.tiktok;if(STORE.facebook){$('#fbTop').href=STORE.facebook;$('#fbTop').hidden=false}
