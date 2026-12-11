@@ -237,9 +237,10 @@
         "img/products/acrylic_pendant_2.jpg",
         "img/products/acrylic_pendant_3.jpg",
         "img/products/acrylic_pendant_4.jpg",
-        "img/products/acrylic_pendant_5.jpg"
+        "img/products/acrylic_pendant_5.jpg",
+        "img/products/charms_daisy_strawberry.jpg"
       ],
-      "desc": "תליון אקריל עגול בהדפסת UV. מגוון עיצובים לבחירה. המחיר ליחידה.",
+      "desc": "תליון אקריל עגול בהדפסת UV, עם תליון אות מוזהב - האות הראשונה של השם באנגלית. אפשר להוסיף צ'ארם דייזי או תות. מגוון עיצובים לבחירה. המחיר ליחידה.",
       "fav": false,
       "show": true,
       "opts": [
@@ -248,6 +249,19 @@
           "l": "עיצוב",
           "o": "משבצות סגולות ופרחים, דובדבנים וספרים, טירה ופפיונים, תותים ודובדבנים, פרחים ופרפר",
           "opt": false
+        },
+        {
+          "t": "select",
+          "l": "אות לתליון (באנגלית)",
+          "o": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z",
+          "opt": false
+        },
+        {
+          "t": "select",
+          "l": "תוספת צ'ארם",
+          "o": "ללא, דייזי, תות",
+          "opt": false,
+          "price": 2
         }
       ]
     }
