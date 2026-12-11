@@ -203,6 +203,30 @@
           "other": true
         }
       ]
+    },
+    {
+      "name": "תליון לב ורוד בחריטת לייזר",
+      "cat": "keychains",
+      "price": 29,
+      "images": [
+        "img/products/heart_pendant_pu.jpg"
+      ],
+      "desc": "תליון לב מעור PU בצבע ורוד, עם שם אישי בחריטת לייזר.",
+      "fav": false,
+      "show": true,
+      "opts": [
+        {
+          "t": "select",
+          "l": "שפת החריטה",
+          "o": "עברית, אנגלית",
+          "opt": false
+        },
+        {
+          "t": "text",
+          "l": "שם לחריטה",
+          "opt": false
+        }
+      ]
     }
   ]
 }
