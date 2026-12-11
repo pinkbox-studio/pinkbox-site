@@ -483,6 +483,33 @@
           "opt": true
         }
       ]
+    },
+    {
+      "name": "כוס זכוכית עם מכסה במבוק וקש",
+      "cat": "cups",
+      "price": 49,
+      "images": [
+        "img/products/glass_cup_flowers.jpg",
+        "img/products/glass_cup_roses.jpg",
+        "img/products/glass_cup_lilac.jpg",
+        "img/products/glass_cup_hearts.jpg"
+      ],
+      "desc": "כוס זכוכית עם מכסה במבוק וקש זכוכית, מעוצבת במדבקות UV. אינה עמידה במדיח: לשטיפה ידנית עדינה וללא השרייה. קיימים עיצובים נוספים לבחירה - פנו אלינו בוואטסאפ. המחיר ליחידה.",
+      "fav": false,
+      "show": true,
+      "opts": [
+        {
+          "t": "select",
+          "l": "עיצוב",
+          "o": "פרחים צבעוניים ופרפר, ורדים ופפיונים, פרפרים בלילך, לבבות פסטל, עיצוב אחר - נתאם בוואטסאפ",
+          "opt": false
+        },
+        {
+          "t": "check",
+          "l": "תוספת טופר לקש מ־PLA בהדפסת תלת־ממד",
+          "price": 10
+        }
+      ]
     }
   ]
 }
