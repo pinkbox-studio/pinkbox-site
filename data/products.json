@@ -453,6 +453,36 @@
           "opt": false
         }
       ]
+    },
+    {
+      "name": "מדבקות שם למחברות וספרים",
+      "cat": "stickers",
+      "price": 40,
+      "images": [
+        "img/products/name_labels_a.jpg",
+        "img/products/name_labels_b.jpg"
+      ],
+      "desc": "גיליון של 14 מדבקות שם למחברות ולספרים, עם שם, כיתה ומקום לכתיבת המקצוע. המחיר לגיליון. לדגמים נוספים פנו אלינו בוואטסאפ.",
+      "fav": false,
+      "show": true,
+      "opts": [
+        {
+          "t": "select",
+          "l": "דגם",
+          "o": "לאמות, כלי כתיבה",
+          "opt": false
+        },
+        {
+          "t": "text",
+          "l": "שם מלא",
+          "opt": false
+        },
+        {
+          "t": "text",
+          "l": "כיתה",
+          "opt": true
+        }
+      ]
     }
   ]
 }
