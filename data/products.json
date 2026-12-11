@@ -227,6 +227,29 @@
           "opt": false
         }
       ]
+    },
+    {
+      "name": "תליון אקריל בהדפסת UV",
+      "cat": "keychains",
+      "price": 29,
+      "images": [
+        "img/products/acrylic_pendant_1.jpg",
+        "img/products/acrylic_pendant_2.jpg",
+        "img/products/acrylic_pendant_3.jpg",
+        "img/products/acrylic_pendant_4.jpg",
+        "img/products/acrylic_pendant_5.jpg"
+      ],
+      "desc": "תליון אקריל עגול בהדפסת UV. מגוון עיצובים לבחירה. המחיר ליחידה.",
+      "fav": false,
+      "show": true,
+      "opts": [
+        {
+          "t": "select",
+          "l": "עיצוב",
+          "o": "משבצות סגולות ופרחים, דובדבנים וספרים, טירה ופפיונים, תותים ודובדבנים, פרחים ופרפר",
+          "opt": false
+        }
+      ]
     }
   ]
 }
