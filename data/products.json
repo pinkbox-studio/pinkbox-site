@@ -191,6 +191,24 @@
      "opt": false
     }
    ]
+  },
+  {
+   "name": "ארנק עם שם בחריטת לייזר",
+   "cat": "staff",
+   "price": 49,
+   "images": [
+    "img/products/wallet_name.jpg"
+   ],
+   "desc": "ארנק מעטפה מעור PU עם שם אישי בחריטת לייזר.",
+   "fav": false,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם לחריטה",
+     "opt": false
+    }
+   ]
   }
  ]
 }
