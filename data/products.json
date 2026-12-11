@@ -162,7 +162,9 @@
       "cat": "more",
       "price": 29,
       "images": [
-        "img/products/glitter_bookmarks.jpg"
+        "img/products/glitter_bookmarks.jpg",
+        "img/products/bookmark_shells.jpg",
+        "img/products/bookmark_strawberries.jpg"
       ],
       "desc": "סימניית אקריל מנצנץ בהדפסת UV. מגוון גרפיקות לבחירה. המחיר ליחידה.",
       "fav": false,
@@ -171,7 +173,7 @@
         {
           "t": "select",
           "l": "גרפיקה",
-          "o": "ורודה, ירוקה, גרפיקה אחרת - נתאם בוואטסאפ",
+          "o": "ורודה, ירוקה, טורקיז עם צדפים, אדומה עם תותים ופפיונים, גרפיקה אחרת - נתאם בוואטסאפ",
           "opt": false
         }
       ]
