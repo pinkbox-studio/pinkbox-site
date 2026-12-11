@@ -382,6 +382,24 @@
           "other": true
         }
       ]
+    },
+    {
+      "name": "סט 5 עפרונות עם שם בחריטת לייזר",
+      "cat": "kids",
+      "price": 35,
+      "images": [
+        "img/products/pencils_name_set.jpg"
+      ],
+      "desc": "סט של 5 עפרונות עם שם אישי בחריטת לייזר. לא ניתן לבחור את צבעי העפרונות. המחיר לסט.",
+      "fav": false,
+      "show": true,
+      "opts": [
+        {
+          "t": "text",
+          "l": "שם לחריטה",
+          "opt": false
+        }
+      ]
     }
   ]
 }
