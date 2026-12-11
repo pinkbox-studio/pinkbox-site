@@ -300,7 +300,7 @@ const CATS=[
 let P=[];
 const pid=n=>{let h=5381;for(const c of String(n))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
 function normalize(list){return (list||[]).filter(p=>p&&p.name&&p.show!==false).map((p,i)=>({...p,id:pid(p.name),n:i,price:+p.price||0,old:+p.old||0,images:(p.images||[]).filter(Boolean),opts:(p.opts||[]).map(o=>({...o,o:Array.isArray(o.o)?o.o:String(o.o||'').split(',').map(x=>x.trim()).filter(Boolean)}))}))}
-const COMMON=[{t:"check",l:"אריזת מתנה",price:10}];
+const COMMON=[];
 const BANNERS=[
  {t:"מתנות לגנים ולאירועים",p:"מארזים, מתנות קטנות ורעיונות יצירתיים לכל אירוע",b:"למוצרים לאירועים",href:"#cat-staff",img:"img/b_events.jpg"},
  {t:"מארזים בהתאמה אישית",p:"מוסיפים שם, הקדשה או עיצוב מיוחד והופכים כל מתנה לאישית ומרגשת",b:"לעיצוב אישי",href:"#shop",img:"img/b_custom.jpg"}
