@@ -106,6 +106,25 @@
    "fav": false,
    "show": true,
    "opts": []
+  },
+  {
+   "name": "קליקר שם",
+   "cat": "keychains",
+   "price": 7,
+   "perLetter": true,
+   "images": [
+    "img/products/name_clicker.jpg"
+   ],
+   "desc": "מחזיק מפתחות קליקר בהדפסת תלת־ממד, עם אות בכל כפתור שאפשר ללחוץ עליו. המחיר לפי מספר האותיות: 7 ₪ לאות.",
+   "fav": false,
+   "show": true,
+   "opts": [
+    {
+     "t": "text",
+     "l": "שם",
+     "opt": false
+    }
+   ]
   }
  ]
 }
