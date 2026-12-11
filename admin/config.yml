@@ -66,6 +66,7 @@ collections:
                       - {label: טקסט קצר (למשל שם), value: text}
                       - {label: טקסט ארוך (למשל הקדשה), value: textarea}
                       - {label: בחירה מרשימה (למשל צבע), value: select}
+                      - {label: עיגולי צבעים (למשל ורוד ולבן), value: colors}
                   - {label: כותרת השדה, name: l, widget: string, hint: "למשל: שם הילד/ה"}
                   - {label: אפשרויות לבחירה, name: o, widget: string, required: false, hint: "רק לשדה מסוג בחירה. מפרידים בפסיק: ורוד, סגול, תכלת"}
                   - {label: שדה לא חובה, name: opt, widget: boolean, default: false}
