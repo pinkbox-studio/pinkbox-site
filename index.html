@@ -155,6 +155,10 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 
 <style>
 .trustb{background:var(--bg);border-top:1px solid var(--line)}
+.nw{overflow:hidden;padding:4px 0 14px}.nw-t{display:flex;width:max-content;animation:annMove 45s linear infinite}
+.nw-g{display:flex;gap:16px;padding-inline-end:16px}.nw .card{width:220px;flex:none}
+@media(hover:hover){.nw:hover .nw-t{animation-play-state:paused}}.nw:focus-within .nw-t{animation-play-state:paused}
+@media(max-width:600px){.nw .card{width:165px}.nw-t{animation-duration:35s}}
 .uq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .uq>div{background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
 .uq .ic{width:62px;height:62px;border-radius:50%;background:#f3a9ba;display:grid;place-items:center;margin:0 auto 12px}
@@ -367,6 +371,7 @@ V.innerHTML=`<section class="hero"><div class="tx">
 </div></div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div>
 <div class="cats">${CATS.map(c=>`<a href="#cat-${c.id}"><div class="cc">${icon(c.ic,1.4)}</div>${esc(c.name)}</a>`).join('')}</div></div></section>
+${P.length?`<section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>חדש בפינק בוקס</h2></div></div><div class="nw" aria-label="מוצרים חדשים"><div class="nw-t">${[0,1].map(k=>`<div class="nw-g"${k?' aria-hidden="true" inert':''}>${P.slice(-8).reverse().map(card).join('')}</div>`).join('')}</div></div></section>`:''}
 <section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>המוצרים האהובים ביותר</h2></div>
 <div class="car"><button class="arr r" id="ar" aria-label="הקודם">›</button><div class="row" id="favRow">${P.filter(p=>p.fav).map(card).join('')}</div><button class="arr l" id="al" aria-label="הבא">‹</button></div>
 <p class="sample">מוצרים, מחירים ותמונות לדוגמה</p></div></section>
