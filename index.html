@@ -255,8 +255,8 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 /* ===== כל מה שעורכים נמצא כאן ===== */
 const STORE={
  name:"Pink Box",
- heroA:"אין דבר כזה",heroB:"יותר מדי",heroPink:"ורוד",
- heroSub:"מתנות, מארזים ומוצרים מעוצבים שהופכים חלומות ורודים למתנה אמיתית",
+ heroA:"אין דבר כזה",heroB:"יותר מדי",heroPink:"ורוד",heroH1:"מתנות ומארזים מעוצבים בהתאמה אישית",
+ heroSub:"שהופכים חלומות ורודים למתנה אמיתית",
  about:"מתנות ומארזים מעוצבים שאנחנו מעצבים ומייצרים בעצמנו, באהבה ובתשומת לב לכל פרט.",
  whatsapp:"972546161381",
  phoneShow:"054-6161381",
@@ -392,7 +392,7 @@ const HOWI={"cart": "<path d=\"M5 8h2l2.5 18h21L33 13H9\"/><circle cx=\"13\" cy=
 function home(){
 V.innerHTML=`<section class="hero"><div class="tx">
 <svg class="dd" viewBox="0 0 500 440" preserveAspectRatio="none" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M40 44c-9-14 6-22 11-9 5-13 20-5 11 9l-11 16z"/><path d="M62 352c-11-17 8-28 14-11 6-17 25-6 14 11l-14 20z"/><path d="M430 90c-10-14 6-24 12-10 6-14 22-4 12 10l-12 16z"/><path d="M440 360c-16-24 10-40 20-16 10-24 36-8 20 16l-20 30z"/><path d="M460 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M50 190l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M470 210l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M140 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
-<h1>${esc(STORE.heroA)}<br>${esc(STORE.heroB)} <em>${esc(STORE.heroPink)}</em></h1>
+<p class="tg">${esc(STORE.heroA)} ${esc(STORE.heroB)} <em>${esc(STORE.heroPink)}</em></p><h1>${esc(STORE.heroH1)}</h1>
 <div class="dv">♥</div><p>${esc(STORE.heroSub)}</p><a class="btn" href="#shop">לכל המוצרים <span aria-hidden="true">←</span></a></div>
 <div class="ph"><img src="img/hero-pinkbox-label.webp" width="1448" height="1086" fetchpriority="high" alt="מארז מתנה ורוד של פינק בוקס: כוס עם שם, עט, סימניה, מחזיקי מפתחות, תיק בד, כוס תרמית ותחתית שעם"></div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div>
@@ -554,5 +554,6 @@ fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=norm
 .hero .tx{padding:16px 18px 14px}.hero .dv{margin:8px 0}
 .hero h1{font-size:32px}.hero p{font-size:15px;margin:0 0 12px}.hero .btn{min-height:42px}.hero .dd path:nth-of-type(8){display:none}}
 </style>
+<style>.hero .tg{margin:0 0 6px;font-size:clamp(20px,2vw,26px);color:var(--ink)}.hero .tg em{font-style:normal;font-family:"Playpen Sans Hebrew",Heebo,cursive;color:var(--pink);font-weight:500}.hero h1{font-size:clamp(30px,3.6vw,50px)}@media(max-width:760px){.hero h1{font-size:30px}.hero .tg{font-size:20px}}</style>
 </body>
 </html>
