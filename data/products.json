@@ -94,6 +94,18 @@
    "fav": false,
    "show": true,
    "opts": []
+  },
+  {
+   "name": "תיק קנבס עם הדפס ורוד",
+   "cat": "more",
+   "price": 79,
+   "images": [
+    "img/products/tote_pink_girl.jpg"
+   ],
+   "desc": "תיק קנבס בצבע שמנת עם הדפס \"Just a girl who loves pink\" בוורוד, עם לבבות ופפיון.",
+   "fav": false,
+   "show": true,
+   "opts": []
   }
  ]
 }

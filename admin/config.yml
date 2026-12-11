@@ -37,6 +37,7 @@ collections:
                   - {label: מתנות לילדים, value: kids}
                   - {label: מתנות לגבר, value: men}
                   - {label: אירועים, value: events}
+                  - {label: שאר המוצרים, value: more}
               - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
               - {label: מינימום יחידות להזמנה (לא חובה), name: min, widget: number, value_type: int, min: 1, required: false}
               - {label: מחיר לפני הנחה (לא חובה), name: old, widget: number, value_type: int, required: false}
