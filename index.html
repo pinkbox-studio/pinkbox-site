@@ -391,6 +391,12 @@ function card(p){return `<article class="card"><a class="im" href="#p-${p.id}">$
 const HOWI={"cart": "<path d=\"M5 8h2l2.5 18h21L33 13H9\"/><circle cx=\"13\" cy=\"33\" r=\"2\"/><circle cx=\"28\" cy=\"33\" r=\"2\"/>", "send": "<path d=\"M6 20 36 7l-8 28-7-11z\"/><path d=\"M21 24l15-17\"/>", "check": "<circle cx=\"20\" cy=\"20\" r=\"14\"/><path d=\"M13 20.5l5 5 9-10\"/>", "pay": "<rect x=\"6\" y=\"11\" width=\"28\" height=\"19\" rx=\"3\"/><path d=\"M6 17h28\"/><path d=\"M11 25h7\"/>", "box": "<path d=\"M7 14l13-6 13 6v14l-13 6-13-6z\"/><path d=\"M7 14l13 6 13-6M20 20v14\"/>"};
 function home(){
 V.innerHTML=`<section class="hero"><div class="tx">
+<div class="dd2" aria-hidden="true">
+<svg class="d-oh" viewBox="0 0 100 92"><path d="M50 88C20 66 4 50 4 30 4 15 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 24 10 24 25 0 20-16 36-46 58z" fill="none" stroke="#c2185b" stroke-width="6"/></svg>
+<span class="d-st d-s1"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0z" fill="#c9a24a"/></svg></span><span class="d-st d-s2"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0z" fill="#c9a24a"/></svg></span><span class="d-st d-s3"><svg viewBox="0 0 40 40"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0z" fill="#c9a24a"/></svg></span>
+<svg class="d-sh" viewBox="0 0 100 92"><path d="M50 88C20 66 4 50 4 30 4 15 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 24 10 24 25 0 20-16 36-46 58z" fill="#d9808f"/></svg>
+<svg class="d-gh" viewBox="0 0 100 92"><path d="M50 88C20 66 4 50 4 30 4 15 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 24 10 24 25 0 20-16 36-46 58z" fill="none" stroke="#c2185b" stroke-width="6"/></svg>
+</div>
 <svg class="dd" viewBox="0 0 500 440" preserveAspectRatio="none" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M40 44c-9-14 6-22 11-9 5-13 20-5 11 9l-11 16z"/><path d="M62 352c-11-17 8-28 14-11 6-17 25-6 14 11l-14 20z"/><path d="M430 90c-10-14 6-24 12-10 6-14 22-4 12 10l-12 16z"/><path d="M440 360c-16-24 10-40 20-16 10-24 36-8 20 16l-20 30z"/><path d="M460 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M50 190l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M470 210l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M140 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
 <h1>${esc(STORE.heroH1)}</h1>
 <div class="dv">♥</div><p>${esc(STORE.heroSub)}</p><a class="btn" href="#shop">לכל המוצרים <span aria-hidden="true">←</span></a></div>
@@ -556,5 +562,23 @@ fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=norm
 .hero .dd path:nth-of-type(3){transform:translate(40px,72px)}
 </style>
 <style>.hero .tq{margin:0 0 10px}.hero .tq blockquote{margin:0;font-size:clamp(20px,2vw,26px)}.hero .tq em{font-style:normal;font-family:"Playpen Sans Hebrew",Heebo,cursive;color:var(--pink);font-weight:500}.hero .tq .qm{color:var(--ink);font-family:Georgia,serif;font-size:1.5em;line-height:0;vertical-align:-.25em;margin:0 2px}.hero .tq figcaption{font-family:"Playpen Sans Hebrew",Heebo,cursive;font-size:12px;line-height:1;color:var(--ink);margin-top:-2px}.hero h1{font-size:clamp(30px,3.6vw,50px)}@media(max-width:760px){.hero h1{font-size:30px}.hero .tq blockquote{font-size:20px}}</style>
+<style>
+.hero .dd{display:none}
+.hero .tx{background:#fbf5ee}.hero .tx h1{padding-top:clamp(34px,4vw,56px)}
+.hero .dd2{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero .tx>*:not(.dd2){position:relative;z-index:1}
+.dd2>*{position:absolute;display:block}
+.dd2 .d-oh{left:5%;top:6%;width:clamp(30px,4.2vw,58px)}
+.dd2 .d-st{width:clamp(16px,2.3vw,30px);animation:dtw 3.6s ease-in-out infinite}.dd2 .d-st svg{display:block;width:100%}
+.dd2 .d-s1{right:6%;top:8%}.dd2 .d-s2{left:7%;top:47%;animation-delay:1.2s}.dd2 .d-s3{left:9%;top:84%;animation-delay:2.3s}
+.dd2 .d-sh{right:4%;top:38%;width:clamp(20px,2.8vw,38px)}
+.dd2 .d-gh{right:8%;top:78%;width:clamp(30px,4.2vw,58px)}
+.dd2 .sp{animation:dsp 2.4s ease-in-out infinite}
+@keyframes dtw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}
+@keyframes dsp{0%,100%{opacity:.15}50%{opacity:1}}
+@media(max-width:760px){.dd2 .d-oh{left:5%;top:4%}.dd2 .d-s1{right:5%;top:5%}.dd2 .d-s2{left:9%;top:42%}.dd2 .d-s3{left:6%;top:86%}.dd2 .d-sh{right:3%;top:44%}.dd2 .d-gh{right:6%;top:80%}}
+.hero .tx .btn{position:relative;overflow:hidden;isolation:isolate}.hero .tx .btn::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:bsh 4.5s ease-in-out infinite;pointer-events:none}@keyframes bsh{0%,60%{left:-60%}85%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.dd2 *,.hero .tx .btn::before{animation:none!important}}
+</style>
 </body>
 </html>
