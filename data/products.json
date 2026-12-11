@@ -435,6 +435,24 @@
           "opt": false
         }
       ]
+    },
+    {
+      "name": "סימניית עיפרון עם שם",
+      "cat": "kids",
+      "price": 15,
+      "images": [
+        "img/products/pencil_bookmark_name.jpg"
+      ],
+      "desc": "סימנייה בצורת עיפרון עם שם אישי, מפלסטיק PLA בהדפסת תלת־ממד. המחיר ליחידה.",
+      "fav": false,
+      "show": true,
+      "opts": [
+        {
+          "t": "text",
+          "l": "שם",
+          "opt": false
+        }
+      ]
     }
   ]
 }
