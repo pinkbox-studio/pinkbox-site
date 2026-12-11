@@ -296,12 +296,12 @@ gift:'<rect x="9" y="22" width="30" height="20" rx="1"/><rect x="7" y="15" width
 };
 const icon=(k,sw=1.6)=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICO[k]||ICO.gift}</svg>`;
 const CATS=[
- {id:"stickers",intro:"מדבקות שם מעוצבות ומדבקות מיתוג לעסקים - לבית הספר, לגן, לאריזות ולמתנות. כל מדבקה מעוצבת אישית בעבודת יד.",name:"מדבקות ומיתוג",ic:"sticker"},
+ {id:"stickers",intro:"מדבקות שם מעוצבות ומדבקות מיתוג - לבית הספר, לגן, לאריזות ולמתנות. כל מדבקה מעוצבת אישית בעבודת יד.",name:"מדבקות ומיתוג",ic:"sticker"},
  {id:"keychains",intro:"מחזיקי מפתחות ותגי שם לתיק בהתאמה אישית - בהדפסת תלת מימד ובחריטת לייזר, עם שם, צבעים ועיצוב לבחירה.",name:"מחזיקי מפתחות",ic:"key"},
  {id:"cups",intro:"כוסות, בקבוקים וספלים מעוצבים עם שם או הקדשה - מתנה אישית ושימושית לכל גיל.",name:"כוסות ובקבוקים",nav:"כוסות ובקבוקים",ic:"cup"},
- {id:"holidays",intro:"מתנות לחגים בעיצוב אישי - לראש השנה, לחנוכה, לפסח ולכל חג, לבית, לצוות ולמשפחה.",name:"מתנות לחגים",nav:"לחגים",ic:"candle"},
- {id:"staff",intro:"מתנות לגננת, למורה ולצוות החינוכי - לסוף שנה, ליום המורה ולחגים. מתנות עם שם והקדשה, גם לוועד ולכל הכיתה.",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
- {id:"kids",intro:"מתנות לילדים בהתאמה אישית - משחקים, מחזיקי מפתחות, מנורות ומוצרים עם שם הילד או הילדה.",name:"מתנות לילדים",nav:"לילדים",ic:"balloons"},
+ {id:"holidays",intro:"מתנות לחגים בעיצוב אישי - לחנוכה ולכל חג, לבית, לצוות ולמשפחה.",name:"מתנות לחגים",nav:"לחגים",ic:"candle"},
+ {id:"staff",intro:"מתנות לגננת, למורה ולצוות החינוכי - לסוף שנה, ליום המורה ולחגים. מתנות עם שם והקדשה.",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
+ {id:"kids",intro:"מתנות לילדים בהתאמה אישית - משחקים, מחזיקי מפתחות ומוצרים עם שם הילד או הילדה.",name:"מתנות לילדים",nav:"לילדים",ic:"balloons"},
  {id:"men",intro:"מתנות לגבר בעיצוב אישי - בחריטת לייזר ובהדפסת תלת מימד, עם שם או הקדשה.",name:"מתנות לגבר",nav:"לגבר",ic:"bowtie"},
  {id:"events",intro:"מזכרות לאורחים לבר מצווה, לבת מצווה, לחתונה, לברית ולהפרשת חלה - תחתיות שעם, עטים וברכונים עם שם ותאריך האירוע.",name:"אירועים",ic:"cheers"},
  {id:"more",intro:"עוד מתנות ומוצרים מעוצבים של פינק בוקס - בהתאמה אישית ובעבודת יד.",name:"שאר המוצרים",nav:"עוד מוצרים",ic:"gift"}
@@ -395,11 +395,6 @@ V.innerHTML=`<section class="hero"><div class="tx">
 <h1>${esc(STORE.heroA)}<br>${esc(STORE.heroB)} <em>${esc(STORE.heroPink)}</em></h1>
 <div class="dv">♥</div><p>${esc(STORE.heroSub)}</p><a class="btn" href="#shop">לכל המוצרים <span aria-hidden="true">←</span></a></div>
 <div class="ph"><img src="img/hero-pinkbox-label.webp" width="1448" height="1086" fetchpriority="high" alt="מארז מתנה ורוד של פינק בוקס: כוס עם שם, עט, סימניה, מחזיקי מפתחות, תיק בד, כוס תרמית ותחתית שעם"></div></section>
-<section class="band"><div class="wrap"><div class="st"><h2>הייחודיות של פינק בוקס</h2></div><div class="uq">
-<div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"/></svg></div><p>ורוד, והרבה ממנו</p></div>
-<div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg></div><p>עיצובים ומוצרים מקוריים ובלעדיים</p></div>
-<div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="1"/><rect x="3" y="7" width="18" height="3"/><path d="M12 7v13M12 7c-2-4-6-3-5-1s5 1 5 1c0 0 4 1 5-1s-3-3-5 1"/></svg></div><p>מהרעיון עד האריזה - אתם מקבלים מתנה מושלמת ומוכנה לנתינה</p></div>
-</div></div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div>
 <div class="cats">${LIVE().map(c=>`<a href="#cat-${c.id}"><div class="cc">${icon(c.ic,1.4)}</div>${esc(c.name)}</a>`).join('')}</div></div></section>
 ${P.length>=5?`<section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>חדש בפינק בוקס</h2></div></div><div class="nw-w"><button class="arr r" id="nwr" aria-label="הקודם">›</button><div class="nw" id="nw" aria-label="מוצרים חדשים"><div class="nw-t">${[0,1,2].map(k=>`<div class="nw-g"${k!==1?' aria-hidden="true"':''}>${P.slice(-8).reverse().map(card).join('')}</div>`).join('')}</div></div><button class="arr l" id="nwl" aria-label="הבא">‹</button></div></section>`:''}
