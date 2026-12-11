@@ -1,0 +1,122 @@
+// פינק בוקס - שרת קטן שנותן לכל מוצר ולכל קטגוריה כתובת אמיתית עם כותרת, תיאור ותוכן שגוגל קורא.
+// הנתונים נלקחים מ-data/products.json ומ-index.html, כך שכל עדכון במסך הניהול נכנס לבד.
+const SITE = 'https://pinkbox.co.il';
+const SN = 'פינק בוקס';
+const PAGES = {
+  shop: 'כל המוצרים', search: 'חיפוש', groups: 'הזמנות לקבוצות ולוועדים', about: 'אודות', faq: 'שאלות ותשובות',
+  contact: 'צור קשר', terms: 'תקנון ותנאי שימוש', shipping: 'משלוחים והחזרות', privacy: 'מדיניות פרטיות',
+  access: 'הצהרת נגישות', wishlist: 'רשימת המשאלות', checkout: 'קופה', thanks: 'תודה על ההזמנה', account: 'החשבון שלי'
+};
+const NOINDEX = new Set(['search', 'wishlist', 'checkout', 'thanks', 'account']);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pid = n => { let h = 5381; for (const c of String(n)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const abs = src => SITE + '/' + encodeURI(String(src).replace(/^\//, ''));
+
+async function load(env, url) {
+  const [ir, dr] = await Promise.all([
+    env.ASSETS.fetch(new Request(new URL('/', url))),
+    env.ASSETS.fetch(new Request(new URL('/data/products.json', url)))
+  ]);
+  const html = await ir.text();
+  let products = [];
+  try { products = ((await dr.json()).products || []).filter(p => p && p.name && p.show !== false).map(p => ({ ...p, id: pid(p.name), images: (p.images || []).filter(Boolean) })); } catch (e) {}
+  const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"/g)].map(m => ({ id: m[1], intro: m[2], name: m[3] }));
+  return { html, products, cats };
+}
+
+function inject(html, { title, desc, path, image, ld, body, noindex }) {
+  const url = SITE + path;
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  if (desc) html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(desc)}">`);
+  html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(title)}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+  if (image) html = html.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(image)}">`);
+  let head = '';
+  if (noindex) head += '<meta name="robots" content="noindex">';
+  for (const j of ld || []) head += `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`;
+  html = html.replace('</head>', head + '</head>');
+  if (body) html = html.replace('<main id="view" tabindex="-1"></main>', `<main id="view" tabindex="-1">${body}</main>`);
+  return html;
+}
+
+const crumbs = items => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path }))
+});
+const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name)}</a> - ${esc(p.price)} ₪</li>`).join('')}</ul>`;
+
+function sitemap({ products, cats }) {
+  const live = cats.filter(c => products.some(p => p.cat === c.id));
+  const urls = ['/', '/shop', ...live.map(c => '/c/' + c.id), ...products.map(p => '/p/' + p.id),
+    ...['groups', 'about', 'faq', 'contact', 'shipping', 'terms', 'privacy', 'access'].map(k => '/' + k)];
+  const body = urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
+    { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.hostname === 'www.pinkbox.co.il') return Response.redirect(SITE + url.pathname + url.search, 301);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
+    let path; try { path = decodeURI(url.pathname).replace(/\/+$/, '') || '/'; } catch (e) { path = url.pathname; }
+    const parts = path.split('/').filter(Boolean);
+    // נכסים אמיתיים (תמונות, קבצים) - ישירות
+    if (/^(admin|img|data)$/.test(parts[0] || '') || /\.[a-z0-9]{2,5}$/i.test(path)) {
+      if (path === '/sitemap.xml') return sitemap(await load(env, url));
+      return env.ASSETS.fetch(req);
+    }
+    const D = await load(env, url);
+    let page = null, status = 200;
+    if (parts[0] === 'p' && parts[1]) {
+      const p = D.products.find(x => x.id === parts[1]);
+      if (p) {
+        const cat = D.cats.find(c => c.id === p.cat);
+        const desc = (p.desc || '').slice(0, 155);
+        const img = p.images[0] ? abs(p.images[0]) : null;
+        page = {
+          title: `${p.name} | ${SN}`, desc, path: '/p/' + p.id, image: img,
+          ld: [{
+            '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc || p.name,
+            image: p.images.map(abs), sku: p.id, brand: { '@type': 'Brand', name: 'Pink Box' },
+            ...(cat ? { category: cat.name } : {}),
+            offers: {
+              '@type': 'Offer', url: SITE + '/p/' + p.id, priceCurrency: 'ILS', price: String(+p.price || 0),
+              availability: p.stock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+              itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Pink Box' }
+            }
+          }, crumbs([['דף הבית', '/'], ...(cat ? [[cat.name, '/c/' + cat.id]] : []), [p.name, '/p/' + p.id]])],
+          body: `<div class="wrap"><nav class="crumbs"><a href="/">דף הבית</a>${cat ? ` / <a href="/c/${cat.id}">${esc(cat.name)}</a>` : ''}</nav>
+<h1>${esc(p.name)}</h1>${p.images.map(src => `<img src="/${encodeURI(src)}" alt="${esc(p.name)}" width="600" height="600" style="max-width:100%;height:auto">`).join('')}
+<p>${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}</p><p>${esc(p.desc)}</p></div>`
+        };
+      }
+    } else if (parts[0] === 'c' && parts[1]) {
+      const c = D.cats.find(x => x.id === parts[1]);
+      const ps = c ? D.products.filter(p => p.cat === c.id) : [];
+      if (c && ps.length) page = {
+        title: `${c.name} | ${SN}`, desc: c.intro, path: '/c/' + c.id, image: ps[0].images[0] ? abs(ps[0].images[0]) : null,
+        ld: [crumbs([['דף הבית', '/'], [c.name, '/c/' + c.id]]), {
+          '@context': 'https://schema.org', '@type': 'ItemList', name: c.name,
+          itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/p/' + p.id, name: p.name }))
+        }],
+        body: `<div class="wrap"><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p>${cardList(ps)}</div>`
+      };
+    } else if (parts.length === 1 && PAGES[parts[0]]) {
+      const k = parts[0];
+      page = {
+        title: `${PAGES[k]} | ${SN}`, path: '/' + k, noindex: NOINDEX.has(k),
+        body: k === 'shop' ? `<div class="wrap"><h1>כל המוצרים</h1>${cardList(D.products)}</div>` : ''
+      };
+    } else if (path === '/') {
+      return env.ASSETS.fetch(req);
+    }
+    if (!page) { status = 404; page = { title: `הדף לא נמצא | ${SN}`, path, noindex: true }; }
+    return new Response(inject(D.html, page), {
+      status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' }
+    });
+  }
+};

@@ -5,7 +5,7 @@
    "cat": "staff",
    "price": 49,
    "images": [
-    "img/products/wallet_name.jpg"
+    "img/products/wallet_name.webp"
    ],
    "desc": "ארנק מעטפה מעור PU עם שם אישי בחריטת לייזר.",
    "fav": false,
@@ -29,7 +29,7 @@
    "cat": "staff",
    "price": 69,
    "images": [
-    "img/products/pencil_teacher_set.jpg"
+    "img/products/pencil_teacher_set.webp"
    ],
    "desc": "מארז בעיצוב עיפרון עם שם אישי: כוס עם קש וקישוט לב לקש, עט ותיק שקוף מעוצב, ומחזיק מפתחות לפי המלאי הזמין. שם אחד לכל המארז.",
    "fav": false,
@@ -53,7 +53,7 @@
    "cat": "events",
    "price": 15,
    "images": [
-    "img/products/cork_mitzvah.jpg"
+    "img/products/cork_mitzvah.webp"
    ],
    "desc": "תחתית שעם עגולה עם עיצוב, שם ותאריך בחריטת לייזר - מזכרת לאורחים בבר או בת מצווה. כל תחתית מגיעה ארוזה בשקית ניילון. המחיר ליחידה. בהזמנה של מעל 50 יחידות - פנו אלינו בוואטסאפ לקבלת הנחה.",
    "fav": false,
@@ -88,7 +88,7 @@
    "cat": "events",
    "price": 25,
    "images": [
-    "img/products/pen_holo_pink2.jpg"
+    "img/products/pen_holo_pink2.webp"
    ],
    "desc": "עט במבוק עם הקדשה אישית בחריטת לייזר, ארוז בשקית הולוגרפית ורודה עם מדבקת מיתוג. מזכרת מושלמת לאורחים בבר/בת מצווה, ברית, חתונה וכל אירוע. המחיר ליחידה.",
    "fav": false,
@@ -111,7 +111,7 @@
    "cat": "events",
    "price": 15,
    "images": [
-    "img/products/cork_mizmor.jpg"
+    "img/products/cork_mizmor.webp"
    ],
    "desc": "תחתית שעם עגולה עם חמסה ו\"מזמור לתודה\" בחריטת לייזר - מזכרת לאורחים בבר/בת מצווה, עלייה לתורה, ברית, חתונה וכל אירוע. מגיעה ארוזה בשקית צלופן עם מדבקת מיתוג. המחיר ליחידה.",
    "fav": false,
@@ -143,7 +143,7 @@
    "price": 15,
    "min": 20,
    "images": [
-    "img/products/cork_wedding2.jpg"
+    "img/products/cork_wedding2.webp"
    ],
    "desc": "תחתית שעם עגולה עם טבעות, פרחים, שמות הזוג ותאריך החתונה בחריטת לייזר - מזכרת לאורחים. מגיעה ארוזה בשקית צלופן עם מדבקת מיתוג. המחיר ליחידה, מינימום הזמנה 20 יחידות.",
    "fav": false,
@@ -167,7 +167,7 @@
    "price": 10,
    "min": 30,
    "images": [
-    "img/products/mizmor_blessing_card.jpg"
+    "img/products/mizmor_blessing_card.webp"
    ],
    "desc": "ברכון \"מזמור לתודה\" עם תליון עין וגדיל, עם שורה אישית ובגרפיקה לבחירה. מתאים להפרשת חלה, בר/בת מצווה, ברית ועוד. המחיר ליחידה, מינימום הזמנה 30 יחידות.",
    "fav": false,
@@ -198,7 +198,7 @@
    "price": 20,
    "min": 25,
    "images": [
-    "img/products/passover_colouring_v2.jpg"
+    "img/products/passover_colouring_v2.webp"
    ],
    "desc": "ערכת צביעה בנושא פסח: דף צביעה, תבליטים בהדפסת תלת־ממד (מצה, כוס, צפרדע, פירמידה וגלים) וטושים, באריזה שקופה עם כותרת מעוצבת. המחיר למארז, מינימום הזמנה 25 יחידות.",
    "fav": false,
@@ -210,7 +210,7 @@
    "cat": "more",
    "price": 79,
    "images": [
-    "img/products/tote_pink_girl.jpg"
+    "img/products/tote_pink_girl.webp"
    ],
    "desc": "תיק קנבס בצבע שמנת עם הדפס \"Just a girl who loves pink\" בוורוד, עם לבבות ופפיון.",
    "fav": false,
@@ -223,7 +223,7 @@
    "price": 7,
    "perLetter": true,
    "images": [
-    "img/products/name_clicker.jpg"
+    "img/products/name_clicker.webp"
    ],
    "desc": "מחזיק מפתחות קליקר בהדפסת תלת־ממד, עם אות בכל כפתור שאפשר ללחוץ עליו. המחיר לפי מספר האותיות: 7 ₪ לאות.",
    "fav": false,
@@ -247,7 +247,7 @@
    "cat": "staff",
    "price": 39,
    "images": [
-    "img/products/pen_pendant_set.jpg"
+    "img/products/pen_pendant_set.webp"
    ],
    "desc": "עט במבוק עם חריטת לייזר בשורה אחת, ותליון אקריל עגול בהדפסת UV, על קרטונית מעוצבת עם השם, בשקית שקופה.",
    "fav": false,
@@ -272,9 +272,9 @@
    "cat": "more",
    "price": 29,
    "images": [
-    "img/products/glitter_bookmarks.jpg",
-    "img/products/bookmark_shells.jpg",
-    "img/products/bookmark_strawberries.jpg"
+    "img/products/glitter_bookmarks.webp",
+    "img/products/bookmark_shells.webp",
+    "img/products/bookmark_strawberries.webp"
    ],
    "desc": "סימניית אקריל מנצנץ בהדפסת UV. מגוון גרפיקות לבחירה. המחיר ליחידה.",
    "fav": false,
@@ -294,7 +294,7 @@
    "price": 15,
    "min": 20,
    "images": [
-    "img/products/greeting_card_pencil.jpg"
+    "img/products/greeting_card_pencil.webp"
    ],
    "desc": "גלויית ברכה מעוצבת עם עיפרון בחריטת לייזר. הגרפיקה מותאמת לאירוע. טקסט החריטה לבחירה, אחיד לכל הפריטים בהזמנה. לא ניתן לבחור את צבע העיפרון. המחיר ליחידה, בהזמנה של 20 יחידות ומעלה.",
    "fav": false,
@@ -319,7 +319,7 @@
    "cat": "keychains",
    "price": 29,
    "images": [
-    "img/products/heart_pendant_pu.jpg"
+    "img/products/heart_pendant_pu.webp"
    ],
    "desc": "תליון לב מעור PU בצבע ורוד, עם שם אישי בחריטת לייזר.",
    "fav": false,
@@ -343,12 +343,12 @@
    "cat": "keychains",
    "price": 29,
    "images": [
-    "img/products/acrylic_pendant_1.jpg",
-    "img/products/acrylic_pendant_2.jpg",
-    "img/products/acrylic_pendant_3.jpg",
-    "img/products/acrylic_pendant_4.jpg",
-    "img/products/acrylic_pendant_5.jpg",
-    "img/products/charms_daisy_strawberry.jpg"
+    "img/products/acrylic_pendant_1.webp",
+    "img/products/acrylic_pendant_2.webp",
+    "img/products/acrylic_pendant_3.webp",
+    "img/products/acrylic_pendant_4.webp",
+    "img/products/acrylic_pendant_5.webp",
+    "img/products/charms_daisy_strawberry.webp"
    ],
    "desc": "תליון אקריל עגול בהדפסת UV, עם תליון אות מוזהב - האות הראשונה של השם באנגלית. אפשר להוסיף צ'ארם דייזי או תות. מגוון עיצובים לבחירה. המחיר ליחידה.",
    "fav": false,
@@ -380,7 +380,7 @@
    "cat": "staff",
    "price": 69,
    "images": [
-    "img/products/pen_steel_pendant_set.jpg"
+    "img/products/pen_steel_pendant_set.webp"
    ],
    "desc": "עט במבוק עם חריטת לייזר בשורה אחת, ותליון מתכת אל חלד עם המשפט \"צריך לב ענק ללמד מוחות קטנים...\" והשם בחריטת לייזר, על קרטונית מעוצבת עם השם, בשקית שקופה.",
    "fav": false,
@@ -410,7 +410,7 @@
    "cat": "staff",
    "price": 15,
    "images": [
-    "img/products/cork_teacher.jpg"
+    "img/products/cork_teacher.webp"
    ],
    "desc": "תחתית שעם עגולה בחריטת לייזר - מתנת תודה למורה, לגננת ולצוות החינוכי. מגיעה ארוזה בשקית צלופן עם מדבקת שם. המחיר ליחידה.",
    "fav": false,
@@ -429,8 +429,8 @@
    "price": 20,
    "min": 25,
    "images": [
-    "img/products/tubishvat_colouring.jpg",
-    "img/products/tubishvat_pieces.jpg"
+    "img/products/tubishvat_colouring.webp",
+    "img/products/tubishvat_pieces.webp"
    ],
    "desc": "מארז צביעה בנושא ט״ו בשבט: דף צביעה, 5 תבליטים בהדפסת תלת־ממד (תאנה, מריצה, משפך השקיה, עציץ עם נבט וכף גינון) וטושים, באריזה שקופה עם כותרת מעוצבת. המחיר למארז, מינימום הזמנה 25 יחידות.",
    "fav": false,
@@ -442,7 +442,7 @@
    "cat": "more",
    "price": 399,
    "images": [
-    "img/products/nfc_payment_stand.jpg"
+    "img/products/nfc_payment_stand.webp"
    ],
    "desc": "עמדת NFC בהדפסת תלת־ממד עם הלוגו של העסק שלכם ו־3 כפתורים לבחירה. הלקוחות מצמידים את הנייד לכפתור ומגיעים ישר לתשלום או לרשתות החברתיות. אפשר לשלב 2 צבעים: צבע אחד לגוף העמדה וצבע אחד לכפתורים. את הלוגו שולחים אלינו בוואטסאפ אחרי ההזמנה.",
    "fav": false,
@@ -490,7 +490,7 @@
    "cat": "keychains",
    "price": 25,
    "images": [
-    "img/products/instax_camera_photo.jpg"
+    "img/products/instax_camera_photo.webp"
    ],
    "desc": "מצלמה בהדפסת תלת־ממד מחומר PLA, עם תא נשלף לתמונה או לברכה. הכפתורים בשחור. מגיעה עם רצועת חבל שמתחברת לתיק, בצבע שמתאים לגוף המצלמה ולפי המלאי הקיים. את התמונה שולחים אלינו בוואטסאפ או במייל אחרי ההזמנה. המחיר ליחידה.",
    "fav": false,
@@ -516,7 +516,7 @@
    "cat": "keychains",
    "price": 15,
    "images": [
-    "img/products/bag_name_tag.jpg"
+    "img/products/bag_name_tag.webp"
    ],
    "desc": "תג שם לתיק בהדפסת תלת מימד מפלסטיק PLA, בשתי שכבות צבע לבחירה. המחיר עבור שם אחד. שם נוסף או שם משפחה - תוספת 5₪ לכל שם. צבעים מיוחדים (זהב, ורוד עם נצנצים, שחור עם נצנצים) - תוספת 2₪ לשם. לוועדים ואירועים - פנו אלינו לקבלת הצעת מחיר בהתאם לכמות.",
    "fav": false,
@@ -564,7 +564,7 @@
    "cat": "kids",
    "price": 35,
    "images": [
-    "img/products/pencils_name_set.jpg"
+    "img/products/pencils_name_set.webp"
    ],
    "desc": "סט של 5 עפרונות עם שם אישי בחריטת לייזר. לא ניתן לבחור את צבעי העפרונות. המחיר לסט.",
    "fav": false,
@@ -582,7 +582,7 @@
    "cat": "kids",
    "price": 20,
    "images": [
-    "img/products/whistle_name_tag.jpg"
+    "img/products/whistle_name_tag.webp"
    ],
    "desc": "תג שם מחומר PLA בהדפסת תלת־ממד עם משרוקית מובנית, עם שם ומספר טלפון. מגיע עם שרשרת דיסקית קצרה שמתחברת לתיק. לא ניתן לבחור את צבע השרשרת. המחיר ליחידה.",
    "fav": false,
@@ -617,7 +617,7 @@
    "cat": "kids",
    "price": 15,
    "images": [
-    "img/products/pencil_bookmark_name.jpg"
+    "img/products/pencil_bookmark_name.webp"
    ],
    "desc": "סימנייה בצורת עיפרון עם שם אישי, מפלסטיק PLA בהדפסת תלת־ממד. המחיר ליחידה.",
    "fav": false,
@@ -635,8 +635,8 @@
    "cat": "stickers",
    "price": 40,
    "images": [
-    "img/products/name_labels_a.jpg",
-    "img/products/name_labels_b.jpg"
+    "img/products/name_labels_a.webp",
+    "img/products/name_labels_b.webp"
    ],
    "desc": "גיליון של 14 מדבקות שם למחברות ולספרים, עם שם, כיתה ומקום לכתיבת המקצוע. המחיר לגיליון. לדגמים נוספים פנו אלינו בוואטסאפ.",
    "fav": false,
@@ -665,10 +665,10 @@
    "cat": "cups",
    "price": 49,
    "images": [
-    "img/products/glass_cup_flowers.jpg",
-    "img/products/glass_cup_roses.jpg",
-    "img/products/glass_cup_lilac.jpg",
-    "img/products/glass_cup_hearts.jpg"
+    "img/products/glass_cup_flowers.webp",
+    "img/products/glass_cup_roses.webp",
+    "img/products/glass_cup_lilac.webp",
+    "img/products/glass_cup_hearts.webp"
    ],
    "desc": "כוס זכוכית עם מכסה במבוק וקש זכוכית, מעוצבת במדבקות UV. אינה עמידה במדיח: לשטיפה ידנית עדינה וללא השרייה. קיימים עיצובים נוספים לבחירה - פנו אלינו בוואטסאפ. המחיר ליחידה.",
    "fav": false,

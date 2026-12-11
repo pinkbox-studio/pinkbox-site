@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
 <title>Pink Box - מתנות ומארזים מעוצבים</title>
@@ -109,6 +110,8 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .qty button{width:36px;height:36px;border:0;background:none;color:var(--pink);cursor:pointer;font-size:20px}.qty span{min-width:24px;text-align:center}.qty input{width:3.2em;border:0;background:none;text-align:center;font:inherit;-moz-appearance:textfield}.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.minq{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--pinkD)}
 .tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin:16px 0}.tot span{unicode-bidi:isolate}
 .empty{text-align:center;color:var(--mute);padding:30px 0}
+.cin{color:var(--mute);font-size:16px;max-width:46em;margin:-4px 0 4px;line-height:1.6}
+.fs{text-align:center;font-weight:700;margin:10px 0 6px;font-size:15px}.fsb{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:14px}.fsb i{display:block;height:100%;background:var(--pink);border-radius:9px}
 </style>
 <div class="drawer" id="menuD"><div class="bk" data-close></div><div class="pn" role="dialog" aria-label="תפריט">
  <button class="ic x" data-close aria-label="סגירה">✕</button><h3>תפריט</h3>
@@ -146,7 +149,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .card .bd{padding:10px 14px 14px;text-align:center;display:flex;flex-direction:column;gap:4px;flex:1}.card h3{font-size:15px;font-weight:700;margin:0}.card h3 a{text-decoration:none}
 .card .price{font-size:20px}
 .p1 .minq{display:block;width:100%;margin:4px 0 0;font-size:15px;font-weight:700;color:var(--pinkD)}.tot{margin:0 0 8px;font-weight:700;font-size:16px}.tot:empty{display:none}.req{color:#d33;font-style:normal}.card .btn{margin-top:auto;min-height:38px;font-size:14px;padding:0 14px;border-radius:8px;box-shadow:none}
-.ph{background:var(--soft) center/cover no-repeat;display:grid;place-items:center}.ph svg{width:44%;height:44%;color:var(--pink);opacity:.8}
+.ph{background:var(--soft) center/cover no-repeat;display:grid;place-items:center;position:relative;overflow:hidden}.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.ph svg{width:44%;height:44%;color:var(--pink);opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.grid .card .bd{padding:8px 8px 10px}.grid .card h3{font-size:13.5px;line-height:1.35}.grid .card .price{font-size:17px}.grid .card .btn{font-size:13px;padding:0 8px;min-height:36px}.grid .card .hrt{width:32px;height:32px;font-size:16px}}
 .bn{display:grid;grid-template-columns:1fr 1fr;gap:16px}.trustb[hidden]{display:none}
@@ -293,15 +296,15 @@ gift:'<rect x="9" y="22" width="30" height="20" rx="1"/><rect x="7" y="15" width
 };
 const icon=(k,sw=1.6)=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICO[k]||ICO.gift}</svg>`;
 const CATS=[
- {id:"stickers",name:"מדבקות ומיתוג",ic:"sticker"},
- {id:"keychains",name:"מחזיקי מפתחות",ic:"key"},
- {id:"cups",name:"כוסות ובקבוקים",nav:"כוסות ובקבוקים",ic:"cup"},
- {id:"holidays",name:"מתנות לחגים",nav:"לחגים",ic:"candle"},
- {id:"staff",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
- {id:"kids",name:"מתנות לילדים",nav:"לילדים",ic:"balloons"},
- {id:"men",name:"מתנות לגבר",nav:"לגבר",ic:"bowtie"},
- {id:"events",name:"אירועים",ic:"cheers"},
- {id:"more",name:"שאר המוצרים",nav:"עוד מוצרים",ic:"gift"}
+ {id:"stickers",intro:"מדבקות שם מעוצבות ומדבקות מיתוג לעסקים - לבית הספר, לגן, לאריזות ולמתנות. כל מדבקה מעוצבת אישית בעבודת יד.",name:"מדבקות ומיתוג",ic:"sticker"},
+ {id:"keychains",intro:"מחזיקי מפתחות ותגי שם לתיק בהתאמה אישית - בהדפסת תלת מימד ובחריטת לייזר, עם שם, צבעים ועיצוב לבחירה.",name:"מחזיקי מפתחות",ic:"key"},
+ {id:"cups",intro:"כוסות, בקבוקים וספלים מעוצבים עם שם או הקדשה - מתנה אישית ושימושית לכל גיל.",name:"כוסות ובקבוקים",nav:"כוסות ובקבוקים",ic:"cup"},
+ {id:"holidays",intro:"מתנות לחגים בעיצוב אישי - לראש השנה, לחנוכה, לפסח ולכל חג, לבית, לצוות ולמשפחה.",name:"מתנות לחגים",nav:"לחגים",ic:"candle"},
+ {id:"staff",intro:"מתנות לגננת, למורה ולצוות החינוכי - לסוף שנה, ליום המורה ולחגים. מתנות עם שם והקדשה, גם לוועד ולכל הכיתה.",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
+ {id:"kids",intro:"מתנות לילדים בהתאמה אישית - משחקים, מחזיקי מפתחות, מנורות ומוצרים עם שם הילד או הילדה.",name:"מתנות לילדים",nav:"לילדים",ic:"balloons"},
+ {id:"men",intro:"מתנות לגבר בעיצוב אישי - בחריטת לייזר ובהדפסת תלת מימד, עם שם או הקדשה.",name:"מתנות לגבר",nav:"לגבר",ic:"bowtie"},
+ {id:"events",intro:"מזכרות לאורחים לבר מצווה, לבת מצווה, לחתונה, לברית ולהפרשת חלה - תחתיות שעם, עטים וברכונים עם שם ותאריך האירוע.",name:"אירועים",ic:"cheers"},
+ {id:"more",intro:"עוד מתנות ומוצרים מעוצבים של פינק בוקס - בהתאמה אישית ובעבודת יד.",name:"שאר המוצרים",nav:"עוד מוצרים",ic:"gift"}
 ];
 /* מוצרים לדוגמה - שמות, מחירים ותמונות לדוגמה בלבד. img = קובץ תמונה בתיקיית img */
 let P=[];
@@ -376,7 +379,7 @@ const nis=n=>`${n} ₪`;
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=ld('pb-cart',[]),wl=ld('pb-wl',[]),shopState={cat:'all',max:0,sort:'def',q:''};
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
-const ph=(p,cls='ph',src=(p.images||[])[0])=>src?`<div class="${cls}" style="background-image:url('${encodeURI(src)}')" role="img" aria-label="${esc(p.name)}"></div>`:`<div class="${cls}">${icon(p.ic||(CATS.find(c=>c.id===p.cat)||{}).ic)}</div>`;
+const ph=(p,cls='ph',src=(p.images||[])[0],eager)=>src?`<div class="${cls}"><img src="${encodeURI(src)}" alt="${esc(p.name)}" loading="${eager?'eager':'lazy'}" decoding="async"></div>`:`<div class="${cls}">${icon(p.ic||(CATS.find(c=>c.id===p.cat)||{}).ic)}</div>`;
 const wa=t=>`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(t)}`;
 const cartIc='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -416,7 +419,7 @@ function shop(){const s=shopState,maxP=Math.max(...P.map(p=>p.price));if(!s.max)
 let list=P.filter(p=>(s.cat==='all'||p.cat===s.cat)&&p.price<=s.max&&(!s.q||(p.name+p.desc).includes(s.q)));
 if(s.sort==='low')list.sort((a,b)=>a.price-b.price);if(s.sort==='high')list.sort((a,b)=>b.price-a.price);if(s.sort==='new')list.sort((a,b)=>b.n-a.n);
 V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית</a> / <a href="#shop">כל המוצרים</a>${s.cat!=='all'?' / '+esc(catName(s.cat)):''}</div>
-<h1 style="font-size:32px">${s.q?'תוצאות עבור: '+esc(s.q):s.cat==='all'?'כל המוצרים':esc(catName(s.cat))}</h1>
+<h1 style="font-size:32px">${s.q?'תוצאות עבור: '+esc(s.q):s.cat==='all'?'כל המוצרים':esc(catName(s.cat))}</h1>${!s.q&&s.cat!=='all'&&(CATS.find(c=>c.id===s.cat)||{}).intro?`<p class="cin">${esc(CATS.find(c=>c.id===s.cat).intro)}</p>`:''}
 <div class="shop band" style="padding-top:12px"><aside class="side" id="side"><h3>קטגוריות</h3>
 <label><input type="radio" name="c" value="all" ${s.cat==='all'?'checked':''}> הכל</label>${LIVE().map(c=>`<label><input type="radio" name="c" value="${c.id}" ${s.cat===c.id?'checked':''}> ${esc(c.name)}</label>`).join('')}
 <h3>מחיר עד: <span id="mx" class="price">${nis(s.max)}</span></h3><input type="range" id="rng" min="10" max="${maxP}" step="5" value="${s.max}" aria-label="מחיר מקסימלי"></aside>
@@ -431,7 +434,7 @@ $('#filtB').onclick=()=>$('#side').classList.toggle('on')}
 /* --- עמוד מוצר --- */
 function product(id){const p=P.find(x=>x.id===id);if(!p)return notFound();const opts=[...(p.opts||[]),...COMMON];
 V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית</a> / <a href="#shop">כל המוצרים</a> / <a href="#cat-${p.cat}">${esc(catName(p.cat))}</a></div>
-<div class="pp"><div class="gal"><div id="gmain">${ph(p)}</div>${p.images.length>1?`<div class="thumbs">${p.images.map((src,i)=>`<button type="button" class="tb${i?'':' on'}" data-src="${esc(src)}" style="background-image:url('${encodeURI(src)}')" aria-label="תמונה ${i+1}"></button>`).join('')}</div>`:''}</div>
+<div class="pp"><div class="gal"><div id="gmain">${ph(p,'ph',undefined,1)}</div>${p.images.length>1?`<div class="thumbs">${p.images.map((src,i)=>`<button type="button" class="tb${i?'':' on'}" data-src="${esc(src)}" style="background-image:url('${encodeURI(src)}')" aria-label="תמונה ${i+1}"></button>`).join('')}</div>`:''}</div>
 <div><h1 style="font-size:30px;font-weight:500">${esc(p.name).replace(/ - /g,'\u00a0- ')}</h1><div class="p1"><span class="price" id="pp">${nis(p.price)}${p.perLetter?' לאות':''}</span>${p.old?`<span class="old">${nis(p.old)}</span>`:''}${p.min>1?`<span class="minq">מינימום הזמנה: ${p.min} יחידות</span>`:''}</div>
 <form id="pf">${opts.map((o,i)=>o.t==='check'?`<label class="chk fld"><input type="checkbox" name="o${i}" data-price="${o.price||0}"> ${esc(o.l)}${o.price?` (תוספת ${nis(o.price)})`:''}</label>`:
 `<${o.t==='colors'?'div':'label'} class="fld"><span>${esc(o.l)}${o.opt||o.t==='textarea'||o.t==='select'?'':'<i class="req" aria-hidden="true"> *</i>'}</span>${o.t==='colors'?`<div class="sw" role="radiogroup" aria-label="${esc(o.l)}">${o.o.map((v,k)=>`<label title="${esc(v)}${o.extra&&o.extra[v]?` (+${nis(o.extra[v])} לשם)`:''}"><input type="radio" name="o${i}" value="${esc(v)}" ${k===0&&!o.opt?'required':''} aria-label="${esc(v)}"><i style="background:${swBg(v)}"></i></label>`).join('')}</div><span class="swn" id="swn${i}"></span>`:o.t==='select'?`<select name="o${i}" class="in"${o.other?` data-oth="${i}"`:''}>${o.o.map((v,k)=>`<option value="${esc(v)}">${esc(v)}${o.price&&k?` (תוספת ${nis(o.each?o.price*k:o.price)})`:''}</option>`).join('')}</select>${o.other?`<input name="o${i}x" class="in" maxlength="60" placeholder="כתבו כאן" aria-label="${esc(o.l)} - ${esc(o.o[o.o.length-1])}" hidden style="margin-top:8px">`:''}`:o.t==='textarea'?`<textarea name="o${i}" class="in" maxlength="200"></textarea>`:`<input name="o${i}" class="in" maxlength="40" ${o.opt?'':'required'}>`}</${o.t==='colors'?'div':'label'}>`).join('')}
@@ -440,7 +443,7 @@ V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית
 <div class="tabs"><div class="tb" role="tablist"><button class="on" data-t="0">תיאור</button><button data-t="1">משלוחים</button><button data-t="2">החלפות והחזרות</button></div><div id="tc"></div></div>
 <section class="band"><div class="st"><h2>אולי תאהבו גם</h2></div><div class="row">${P.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(P.filter(x=>x.cat!==p.cat)).slice(0,5).map(card).join('')}</div></section></div>`;
 const parts=PAGES.shipping[1].split('<h2>החזרות');const TC=[esc(p.desc),parts[0],'<h2>החזרות'+parts[1]];
-const tc=$('#tc');tc.innerHTML=TC[0];document.querySelectorAll('.thumbs .tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.thumbs .tb').forEach(x=>x.classList.toggle('on',x===b));$('#gmain').innerHTML=ph(p,'ph',b.dataset.src)});document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));tc.innerHTML=TC[+b.dataset.t]});
+const tc=$('#tc');tc.innerHTML=TC[0];document.querySelectorAll('.thumbs .tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.thumbs .tb').forEach(x=>x.classList.toggle('on',x===b));$('#gmain').innerHTML=ph(p,'ph',b.dataset.src,1)});document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));tc.innerHTML=TC[+b.dataset.t]});
 const mn=p.min||1;let q=mn;const f=$('#pf');const ti=opts.findIndex(o=>o.t==='text');const base=()=>{if(!p.perLetter)return p.price;const v=ti<0?'':f.elements['o'+ti].value;const n=(v.match(/[\u05D0-\u05EAa-zA-Z0-9]/g)||[]).length;return p.price*Math.max(1,n)};const nmc=()=>{let n=1;opts.forEach((o,i)=>{if(o.names)n+=f.elements['o'+i].selectedIndex});return n};const extra=()=>{let a=0,cx=0;const n=nmc();opts.forEach((o,i)=>{const el=f.elements['o'+i];if(o.t==='check'){if(el.checked)a+=o.price||0}else if(o.t==='select'&&o.price){if(el.selectedIndex>0)a+=o.each?o.price*el.selectedIndex:o.price}else if(o.t==='colors'&&o.extra&&o.extra[el.value])cx=Math.max(cx,o.extra[el.value])});return a+cx*n};const upd=()=>{let add=extra();$('#pp').textContent=nis(base()+add)+(p.perLetter?` (${nis(p.price)} לאות)`:'');$('#qv').value=q;$('#tot').textContent=q>1?`סה״כ ל־${q} יחידות: ${nis((base()+add)*q)}`:''};if(ti>=0)f.elements['o'+ti].addEventListener('input',upd);opts.forEach((o,i)=>{if(o.t==='select'&&o.price)f.elements['o'+i].addEventListener('change',upd)});f.querySelectorAll('[data-oth]').forEach(sel=>{const x=f.elements['o'+sel.dataset.oth+'x'];const t=()=>{const on=sel.selectedIndex===sel.options.length-1;x.hidden=!on;x.required=on};sel.addEventListener('change',t);t()});opts.forEach((o,i)=>{if(o.t==='colors')f.querySelectorAll(`input[name=o${i}]`).forEach(r=>r.addEventListener('change',()=>{$('#swn'+i).textContent=r.value+(o.extra&&o.extra[r.value]?` (תוספת ${nis(o.extra[r.value])} לשם)`:'')}))});$('#qv').onchange=e=>{e.stopPropagation();q=Math.max(mn,parseInt(e.target.value)||mn);upd()};
 f.onchange=upd;$('#qm').onclick=()=>{q=Math.max(mn,q-1);upd()};$('#qp').onclick=()=>{q++;upd()};
 f.onsubmit=e=>{e.preventDefault();let add=extra();const ch=[];opts.forEach((o,i)=>{const el=f.elements['o'+i];if(o.t==='check'){if(el.checked)ch.push(o.l)}else if(o.t==='select'&&o.price){if(el.selectedIndex>0)ch.push(o.l+': '+el.value)}else if(o.other&&el.selectedIndex===el.options.length-1)ch.push(o.l+': '+f.elements['o'+i+'x'].value.trim());else if(el.value.trim())ch.push(o.l+': '+el.value.trim())});
@@ -450,7 +453,7 @@ cart.push({id:p.id,q,price:base()+add,opts:ch});sv('pb-cart',cart);renderCart();
 const subtotal=()=>cart.reduce((s,i)=>s+i.price*i.q,0);
 function cartLines(edit){return cart.map((it,k)=>{const p=P.find(x=>x.id===it.id);if(!p)return'';return `<div class="ci">${ph(p)}<div><b>${esc(p.name)}</b><small>${it.opts.map(esc).join(' · ')}</small>${edit?`<span class="qty" style="margin-top:6px"><button data-cq="${k}" data-d="-1" aria-label="פחות">−</button><span>${it.q}</span><button data-cq="${k}" data-d="1" aria-label="יותר">+</button></span>`:`<small>כמות: ${it.q}</small>`}</div><div style="text-align:left"><span class="price">${nis(it.price*it.q)}</span>${edit?`<br><button data-rm="${k}" style="border:0;background:none;color:var(--mute);cursor:pointer;min-height:36px">הסרה</button>`:''}</div></div>`}).join('')}
 function renderCart(){const n=cart.reduce((s,i)=>s+i.q,0);$('#cartN').textContent=n;const w=$('#wlN');w.hidden=!wl.length;w.textContent=wl.length;
-$('#cartBody').innerHTML=cart.length?cartLines(true)+`<div class="tot"><span>סה״כ ביניים</span><span>${nis(subtotal())}</span></div><a class="btn" style="width:100%" href="#checkout">לקופה</a><p style="text-align:center"><button class="btn ghost" data-close>להמשך קנייה</button></p>`:'<p class="empty">הסל ריק כרגע</p><a class="btn" style="width:100%" href="#shop" data-close>לכל המוצרים</a>'}
+$('#cartBody').innerHTML=cart.length?cartLines(true)+`<div class="tot"><span>סה״כ ביניים</span><span>${nis(subtotal())}</span></div>${STORE.freeShip?`<p class="fs">${subtotal()>=STORE.freeShip?'🎉 ההזמנה שלך זכאית למשלוח חינם!':`עוד ${nis(STORE.freeShip-subtotal())} למשלוח חינם`}</p><div class="fsb"><i style="width:${Math.min(100,Math.round(subtotal()/STORE.freeShip*100))}%"></i></div>`:''}<a class="btn" style="width:100%" href="#checkout">לקופה</a><p style="text-align:center"><button class="btn ghost" data-close>להמשך קנייה</button></p>`:'<p class="empty">הסל ריק כרגע</p><a class="btn" style="width:100%" href="#shop" data-close>לכל המוצרים</a>';fixLinks($('#cartBody'))}
 
 /* --- קופה --- */
 function checkout(){if(!cart.length){V.innerHTML='<div class="wrap band"><p class="empty">הסל ריק</p><p style="text-align:center"><a class="btn" href="#shop">לכל המוצרים</a></p></div>';return}
@@ -471,7 +474,7 @@ $('#er').textContent=m;if(m)return;
 const c={name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),city:f.city.value.trim(),street:f.street.value.trim()};sv('pb-cust',c);
 const now=new Date(),p2=n=>String(n).padStart(2,'0'),no=`${String(now.getFullYear()).slice(2)}${p2(now.getMonth()+1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}`;
 const order={no,c,ship:{...s,price:sp(s)},pay:f.pay.value,notes:f.notes.value.trim(),items:cart.map(i=>({...i,name:(P.find(x=>x.id===i.id)||{}).name})),total:subtotal()+sp(s)};
-sv('pb-last',order);cart=[];sv('pb-cart',cart);renderCart();location.hash='thanks'}}
+sv('pb-last',order);cart=[];sv('pb-cart',cart);renderCart();go('thanks')}}
 
 function orderText(o){const pm=STORE.pay[o.pay]||{name:''};return `הזמנה חדשה מספר ${o.no}\n${o.items.map(i=>`• ${i.name} x${i.q}${i.opts.length?' ('+i.opts.join(', ')+')':''} - ${i.price*i.q} ₪`).join('\n')}\nמשלוח: ${o.ship.name} - ${o.ship.price} ₪\nסה״כ: ${o.total} ₪\nתשלום מועדף: ${pm.name}\nשם: ${o.c.name}\nטלפון: ${o.c.phone}${o.ship.id!=='pickup'?`\nכתובת: ${o.c.street}, ${o.c.city}`:''}${o.notes?`\nהערות: ${o.notes}`:''}`}
 function thanks(){const o=ld('pb-last',null);if(!o)return home();const pm=STORE.pay[o.pay]||{name:''};const txt=orderText(o);
@@ -494,22 +497,25 @@ function contact(){V.innerHTML=`<div class="wrap band page"><h1 style="font-size
 function page(k){const [t,h]=PAGES[k];V.innerHTML=`<div class="wrap band page"><h1 style="font-size:34px">${t}</h1>${h}</div>`}
 function notFound(){V.innerHTML='<div class="wrap band"><p class="empty">העמוד לא נמצא</p><p style="text-align:center"><a class="btn" href="#home">לדף הבית</a></p></div>'}
 
-function route(){const h=location.hash.slice(1)||'home';closeAll();
+function route(){const h=K();closeAll();
 if(h==='home')home();else if(h==='shop'){shopState.cat='all';shopState.q='';shop()}else if(h.startsWith('cat-')){shopState.cat=h.slice(4);shopState.q='';shop()}else if(h==='search')shop();
 else if(/^p-[a-z0-9]+$/.test(h))product(h.slice(2));else if(h==='checkout')checkout();else if(h==='thanks')thanks();else if(h==='account')account();else if(h==='wishlist')wishlist();else if(h==='groups')groups();else if(h==='contact')contact();
 else if(PAGES[h])page(h);else notFound();$('#trustG').hidden=h==='home';
-document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||(h==='home'&&a.getAttribute('href')==='#home')));window.scrollTo(0,0)}
+fixLinks();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===k2p(h)));
+const SN='פינק בוקס',pr=h.startsWith('p-')&&P.find(x=>x.id===h.slice(2)),ct=h.startsWith('cat-')&&CATS.find(c=>c.id===h.slice(4));
+if(h==='home')setMeta('Pink Box - פינק בוקס | מתנות ומארזים מעוצבים בהתאמה אישית');else if(pr)setMeta(pr.name+' | '+SN,(pr.desc||'').slice(0,155));else if(ct)setMeta(ct.name+' | '+SN,ct.intro||'');else{const t=(V.querySelector('h1')||{}).textContent;setMeta((t?t+' | ':'')+SN)}
+window.scrollTo(0,0)}
 
 /* --- כללי --- */
 function openD(id){$('#'+id).classList.add('on')}function closeAll(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('on'))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-close],[data-wl],[data-cq],[data-rm]');if(!t)return;
 if(t.dataset.close!==undefined){closeAll()}
-if(t.dataset.wl){const id=t.dataset.wl;wl=wl.includes(id)?wl.filter(x=>x!==id):[...wl,id];sv('pb-wl',wl);renderCart();toast(wl.includes(id)?'נשמר ברשימת המשאלות':'הוסר מהרשימה');if(location.hash==='#wishlist')wishlist();else document.querySelectorAll(`[data-wl="${id}"]`).forEach(b=>b.textContent=b.classList.contains('hrt')?(wl.includes(id)?'♥':'♡'):(wl.includes(id)?'♥ ברשימה':'♡ לרשימת המשאלות'))}
+if(t.dataset.wl){const id=t.dataset.wl;wl=wl.includes(id)?wl.filter(x=>x!==id):[...wl,id];sv('pb-wl',wl);renderCart();toast(wl.includes(id)?'נשמר ברשימת המשאלות':'הוסר מהרשימה');if(K()==='wishlist')wishlist();else document.querySelectorAll(`[data-wl="${id}"]`).forEach(b=>b.textContent=b.classList.contains('hrt')?(wl.includes(id)?'♥':'♡'):(wl.includes(id)?'♥ ברשימה':'♡ לרשימת המשאלות'))}
 if(t.dataset.cq){const it=cart[+t.dataset.cq];it.q=Math.max((P.find(x=>x.id===it.id)||{}).min||1,it.q+ +t.dataset.d);sv('pb-cart',cart);renderCart()}
-if(t.dataset.rm){cart.splice(+t.dataset.rm,1);sv('pb-cart',cart);renderCart();if(location.hash==='#checkout')checkout()}});
+if(t.dataset.rm){cart.splice(+t.dataset.rm,1);sv('pb-cart',cart);renderCart();if(K()==='checkout')checkout()}});
 $('#menuBtn').onclick=()=>openD('menuD');$('#searchBtn').onclick=()=>{openD('menuD');setTimeout(()=>$('#srchI').focus(),50)};$('#cartBtn').onclick=()=>openD('cartD');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-const doSearch=q=>{shopState={...shopState,cat:'all',q:q.trim()};location.hash==='#search'?route():location.hash='search'};
+const doSearch=q=>{shopState={...shopState,cat:'all',q:q.trim()};K()==='search'?route():go('search')};
 $('#srchF').onsubmit=e=>{e.preventDefault();doSearch($('#srchI').value)};$('#sboxF').onsubmit=e=>{e.preventDefault();doSearch($('#sboxI').value)};
 if(STORE.building)STORE.announce=['✨ '+STORE.building,...STORE.announce];$('#annT').innerHTML=[0,1].map(k=>`<div class="ann-g"${k?' aria-hidden="true"':''}>${STORE.announce.map(t=>`<span>${esc(t)}</span><i aria-hidden="true">♥</i>`).join('')}</div>`).join('');
 if(false){const b=$('#bld');b.innerHTML=`✨ ${esc(STORE.building)} <a href="${wa('היי, יש לי שאלה')}">054-6161381</a>`;b.hidden=false}
@@ -531,16 +537,25 @@ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.datase
  else if(a==='reset')st={z:1,on:[]};else st.on=st.on.includes(a)?st.on.filter(x=>x!==a):[...st.on,a];apply()});
 $('#skipLink').onclick=e=>{e.preventDefault();const m=$('#view');m.focus();m.scrollIntoView()};
 apply()})();
-addEventListener('hashchange',route);
+const ROUTES=['shop','search','checkout','thanks','account','wishlist','groups','contact','about','faq','terms','shipping','privacy','access'];
+const k2p=k=>k==='home'?'/':k.startsWith('p-')?'/p/'+k.slice(2):k.startsWith('cat-')?'/c/'+k.slice(4):'/'+k;
+const p2k=path=>{const a=decodeURI(path).replace(/\/+$/,'').split('/').filter(Boolean);if(!a.length)return 'home';if(a[0]==='p'&&a[1])return 'p-'+a[1];if(a[0]==='c'&&a[1])return 'cat-'+a[1];return a[0]};
+const K=()=>p2k(location.pathname);
+const go=k=>{const u=k2p(k);if(location.pathname!==u)history.pushState(null,'',u);route()};
+{const h=location.hash.slice(1);if(h&&h!=='view'&&(h==='home'||/^(p|cat)-/.test(h)||ROUTES.includes(h)||(typeof PAGES!=='undefined'&&PAGES[h])))history.replaceState(null,'',k2p(h))}
+const fixLinks=(root=document)=>root.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h&&h!=='view')a.setAttribute('href',k2p(h))});
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||/^\/(admin|img|data)\//.test(u.pathname)||/\.[a-z0-9]{2,5}$/i.test(u.pathname))return;if(u.hash&&u.pathname===location.pathname&&!u.hash.match(/^#(p|cat)-/))return;e.preventDefault();go(p2k(u.pathname))});
+addEventListener('popstate',route);
+const setMeta=(t,d)=>{document.title=t;const m=document.querySelector('meta[name=description]');if(m&&d)m.setAttribute('content',d);const c=document.querySelector('link[rel=canonical]');if(c)c.setAttribute('href','https://pinkbox.co.il'+location.pathname)};
 V.innerHTML='<p class="empty">טוען…</p>';
 const LIVE=()=>CATS.filter(c=>P.some(p=>p.cat===c.id));
 function buildNav(){$('#nav').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.nav||c.name])].map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
-$('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#wishlist">רשימת המשאלות שלי<span>›</span></a></li><li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;}
+$('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#wishlist">רשימת המשאלות שלי<span>›</span></a></li><li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;fixLinks();}
 fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=normalize(d.products);cart=cart.filter(i=>P.some(p=>p.id===i.id))}).catch(()=>{}).finally(()=>{buildNav();renderCart();route()});
 }
 </script>
 <style>
-@media(max-width:760px){header a.ic[href="#wishlist"]{display:none}
+@media(max-width:760px){header a.ic[href$="wishlist"]{display:none}
 .hero .tx{padding:16px 18px 14px}.hero .dv{margin:8px 0}
 .hero h1{font-size:32px}.hero p{font-size:15px;margin:0 0 12px}.hero .btn{min-height:42px}.hero .dd path:nth-of-type(8){display:none}}
 </style>
