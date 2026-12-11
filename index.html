@@ -386,15 +386,15 @@ V.innerHTML=`<section class="hero"><div class="tx">
 </div></div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div>
 <div class="cats">${CATS.map(c=>`<a href="#cat-${c.id}"><div class="cc">${icon(c.ic,1.4)}</div>${esc(c.name)}</a>`).join('')}</div></div></section>
-${P.length?`<section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>חדש בפינק בוקס</h2></div></div><div class="nw" aria-label="מוצרים חדשים"><div class="nw-t">${[0,1].map(k=>`<div class="nw-g"${k?' aria-hidden="true" inert':''}>${P.slice(-8).reverse().map(card).join('')}</div>`).join('')}</div></div></section>`:''}
-<section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>המוצרים האהובים ביותר</h2></div>
+${P.length>=5?`<section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>חדש בפינק בוקס</h2></div></div><div class="nw" aria-label="מוצרים חדשים"><div class="nw-t">${[0,1].map(k=>`<div class="nw-g"${k?' aria-hidden="true" inert':''}>${P.slice(-8).reverse().map(card).join('')}</div>`).join('')}</div></div></section>`:''}
+${P.some(p=>p.fav)?`<section class="band" style="padding-top:0"><div class="wrap"><div class="st"><h2>המוצרים האהובים ביותר</h2></div>
 <div class="car"><button class="arr r" id="ar" aria-label="הקודם">›</button><div class="row" id="favRow">${P.filter(p=>p.fav).map(card).join('')}</div><button class="arr l" id="al" aria-label="הבא">‹</button></div>
-<p class="sample">מוצרים, מחירים ותמונות לדוגמה</p></div></section>
+</div></section>`:''}
 <section class="band hw"><div class="wrap"><div class="st"><h2>איך מזמינים?</h2></div><ol class="hw-l">${STORE.howto.map(([ic,t,d],i)=>`<li><div class="hw-c"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${HOWI[ic]}</svg><b aria-hidden="true">${i+1}</b></div><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>
 <section class="bn">${BANNERS.map(b=>`<a href="${b.href}"><div class="tx"><h2>${esc(b.t)}</h2><p>${esc(b.p)}</p><span class="btn ghost">${esc(b.b)} <span aria-hidden="true">‹</span></span></div><div class="im" style="background-image:url('${b.img}')"></div></a>`).join('')}</section>`;
-const row=$('#favRow'),step=()=>row.firstElementChild.getBoundingClientRect().width+16;
+const row=$('#favRow');if(row){const step=()=>row.firstElementChild.getBoundingClientRect().width+16;
 $('#ar').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});$('#al').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
-row.onkeydown=e=>{if(e.key==='ArrowLeft')row.scrollBy({left:-step()});if(e.key==='ArrowRight')row.scrollBy({left:step()})};
+row.onkeydown=e=>{if(e.key==='ArrowLeft')row.scrollBy({left:-step()});if(e.key==='ArrowRight')row.scrollBy({left:step()})};}
 V.insertAdjacentHTML('beforeend',`<section class="trustb band">${$('#trustG').innerHTML}</section><section class="band"><div class="wrap ig"><div class="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><h2>בואו להיות חלק מהקהילה שלנו</h2><p>עיצובים, רעיונות והשראה באינסטגרם</p><a class="btn" href="https://instagram.com/${STORE.instagram}">לעמוד האינסטגרם <span aria-hidden="true">←</span></a></div><div class="pics">${IG.map(i=>`<div style="background-image:url('${i}')"></div>`).join('')}</div></div></section>`)}
 
 /* --- חנות --- */
@@ -408,7 +408,7 @@ V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית
 <h3>מחיר עד: <span id="mx" class="price">${nis(s.max)}</span></h3><input type="range" id="rng" min="10" max="${maxP}" step="5" value="${s.max}" aria-label="מחיר מקסימלי"></aside>
 <div><div class="bar"><span style="color:var(--mute)">מציג ${list.length} מוצרים</span><span style="display:flex;gap:8px"><button class="btn ghost filt" id="filtB">סינון</button>
 <select id="srt" aria-label="מיון" style="width:auto"><option value="def">סידור ברירת מחדל</option><option value="new">החדשים ביותר</option><option value="low">מהזול ליקר</option><option value="high">מהיקר לזול</option></select></span></div>
-<div class="grid">${list.map(card).join('')||'<p class="empty">לא נמצאו מוצרים. נסו לשנות את הסינון.</p>'}</div><p class="sample">מוצרים, מחירים ותמונות לדוגמה</p></div></div></div>`;
+<div class="grid">${list.map(card).join('')||(s.cat!=='all'&&!s.q&&!P.some(p=>p.cat===s.cat)?`<p class="empty">מוצרים לקטגוריה הזו יעלו בקרוב 💗<br>מחפשים משהו מיוחד? <a href="${wa('היי, אני מחפשת מוצר')}">פנו אלינו בוואטסאפ</a></p>`:'<p class="empty">לא נמצאו מוצרים. נסו לשנות את הסינון.</p>')}</div></div></div></div>`;
 $('#srt').value=s.sort;$('#srt').onchange=e=>{s.sort=e.target.value;shop()};
 $('#side').onchange=e=>{if(e.target.name==='c'){s.cat=e.target.value;s.q='';shop()}};
 $('#rng').oninput=e=>{s.max=+e.target.value;$('#mx').textContent=nis(s.max)};$('#rng').onchange=()=>shop();
