@@ -36,6 +36,7 @@ collections:
                   - {label: מתנות לצוות החינוכי, value: staff}
                   - {label: מתנות לילדים, value: kids}
                   - {label: מתנות לגבר, value: men}
+                  - {label: אירועים, value: events}
               - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
               - {label: מחיר לפני הנחה (לא חובה), name: old, widget: number, value_type: int, required: false}
               - label: תמונות

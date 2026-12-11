@@ -71,8 +71,8 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 .sbox{display:flex;align-items:center;width:270px;height:40px;border:1px solid var(--line);border-radius:999px;background:#fff;padding-inline:16px 8px}
 .sbox input{flex:1;border:0;background:none;color:var(--ink);font-size:15px;outline:0}.sbox button{border:0;background:none;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;color:var(--ink)}
 .logo img{height:88px;width:auto;}
-.nav{display:flex;justify-content:center;gap:clamp(14px,3vw,44px);flex-wrap:wrap;padding-bottom:10px}
-.nav a{text-decoration:none;font-size:15px;padding:6px 2px;border-bottom:2px solid transparent}.nav a.on,.nav a:hover{color:var(--pink);border-color:var(--pink)}
+.nav{display:flex;justify-content:center;gap:clamp(12px,2.2vw,36px);flex-wrap:wrap;padding-bottom:10px}
+.nav a{text-decoration:none;font-size:15px;white-space:nowrap;padding:6px 2px;border-bottom:2px solid transparent}.nav a.on,.nav a:hover{color:var(--pink);border-color:var(--pink)}
 .mob{display:none}
 @media(max-width:900px){.sbox,.nav{display:none}.mob{display:grid}.logo img{height:64px}.hd .e{flex-direction:row;align-items:center}}
 @media(max-width:600px){.soc a.ic,.hd a[href="#account"]{display:none}.logo img{height:54px}.hd{grid-template-columns:auto 1fr auto}.logo{justify-self:center}.st::before,.st::after{display:none}.bn a{grid-template-columns:1.2fr 1fr;min-height:170px}.bn .tx{padding:16px}}
@@ -269,7 +269,8 @@ const STORE={
  pay:{bit:{name:"ביט"},paybox:{name:"פייבוקס"},bank:{name:"העברה בנקאית"}}
 };
 const ICO={
- sticker:'<path d="M11 8h21l8 8v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M32 8v6a2 2 0 0 0 2 2h6"/><path d="M18 27c2.5 3 9.5 3 12 0"/><circle cx="19" cy="20" r="1.3"/><circle cx="29" cy="20" r="1.3"/>',
+ cheers:'<path d="M9 16h12l-1.5 17a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z" transform="rotate(-12 15 25)"/><path d="M27 16h12l-1.5 17a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z" transform="rotate(12 33 25)"/><path d="M24 6v5M18 8l2 3.5M30 8l-2 3.5"/>',
+sticker:'<path d="M11 8h21l8 8v22a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M32 8v6a2 2 0 0 0 2 2h6"/><path d="M18 27c2.5 3 9.5 3 12 0"/><circle cx="19" cy="20" r="1.3"/><circle cx="29" cy="20" r="1.3"/>',
 key:'<circle cx="15" cy="13" r="7"/><path d="M20 18l5 5"/><rect x="22" y="22" width="18" height="18" rx="5"/><path d="M31 36l-4-4c-2-2.2.8-5.2 3-3l1 1 1-1c2.2-2.2 5 .8 3 3z"/>',
 cup:'<path d="M13 16h22l-3 26H16z"/><path d="M11 12h26v4H11z"/><path d="M26 12l4-8 4 1"/><path d="M21 27l3 3 3-3c1.5-1.6-.7-3.6-2-2.2l-1 1-1-1c-1.3-1.4-3.5.6-2 2.2z"/>',
 candle:'<path d="M24 5c-3.5 4.5-3.5 8 0 10 3.5-2 3.5-5.5 0-10z"/><rect x="18" y="18" width="12" height="20" rx="1.5"/><path d="M24 15v3"/><path d="M11 42h26"/>',
@@ -288,10 +289,11 @@ const CATS=[
  {id:"stickers",name:"מדבקות ומיתוג",ic:"sticker"},
  {id:"keychains",name:"מחזיקי מפתחות",ic:"key"},
  {id:"cups",name:"כוסות, בקבוקים וספלים",nav:"כוסות ובקבוקים",ic:"cup"},
- {id:"holidays",name:"מתנות לחגים",ic:"candle"},
+ {id:"holidays",name:"מתנות לחגים",nav:"לחגים",ic:"candle"},
  {id:"staff",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
- {id:"kids",name:"מתנות לילדים",ic:"balloons"},
- {id:"men",name:"מתנות לגבר",ic:"bowtie"}
+ {id:"kids",name:"מתנות לילדים",nav:"לילדים",ic:"balloons"},
+ {id:"men",name:"מתנות לגבר",nav:"לגבר",ic:"bowtie"},
+ {id:"events",name:"אירועים",ic:"cheers"}
 ];
 /* מוצרים לדוגמה - שמות, מחירים ותמונות לדוגמה בלבד. img = קובץ תמונה בתיקיית img */
 let P=[];
