@@ -8,7 +8,7 @@
     "img/products/wallet_name.webp"
    ],
    "desc": "ארנק מעטפה מעור PU עם שם אישי בחריטת לייזר.",
-   "fav": false,
+   "fav": true,
    "show": true,
    "opts": [
     {
@@ -32,7 +32,7 @@
     "img/products/pencil_teacher_set.webp"
    ],
    "desc": "מארז בעיצוב עיפרון עם שם אישי: כוס עם קש וקישוט לב לקש, עט ותיק שקוף מעוצב, ומחזיק מפתחות לפי המלאי הזמין. שם אחד לכל המארז.",
-   "fav": false,
+   "fav": true,
    "show": true,
    "opts": [
     {
@@ -146,7 +146,7 @@
     "img/products/cork_wedding2.webp"
    ],
    "desc": "תחתית שעם עגולה עם טבעות, פרחים, שמות הזוג ותאריך החתונה בחריטת לייזר - מזכרת לאורחים. מגיעה ארוזה בשקית צלופן עם מדבקת מיתוג. המחיר ליחידה, מינימום הזמנה 20 יחידות.",
-   "fav": true,
+   "fav": false,
    "show": true,
    "opts": [
     {
@@ -567,7 +567,7 @@
     "img/products/pencils_name_set.webp"
    ],
    "desc": "סט של 5 עפרונות עם שם אישי בחריטת לייזר. לא ניתן לבחור את צבעי העפרונות. המחיר לסט.",
-   "fav": true,
+   "fav": false,
    "show": true,
    "opts": [
     {
