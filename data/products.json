@@ -29,7 +29,7 @@
    "cat": "staff",
    "price": 69,
    "images": [
-    "img/products/pencil_teacher_set.webp"
+    "img/products/teacher_pencil_set_v2.webp"
    ],
    "desc": "מארז בעיצוב עיפרון עם שם אישי: כוס עם קש וקישוט לב לקש, עט ותיק שקוף מעוצב, ומחזיק מפתחות לפי המלאי הזמין. שם אחד לכל המארז.",
    "fav": true,
@@ -223,7 +223,7 @@
    "price": 7,
    "perLetter": true,
    "images": [
-    "img/products/name_clicker.webp"
+    "img/products/clicker_name_v2.webp"
    ],
    "desc": "מחזיק מפתחות קליקר בהדפסת תלת־ממד, עם אות בכל כפתור שאפשר ללחוץ עליו. המחיר לפי מספר האותיות: 7 ₪ לאות.",
    "fav": false,
@@ -247,7 +247,7 @@
    "cat": "staff",
    "price": 39,
    "images": [
-    "img/products/pen_pendant_set.webp"
+    "img/products/pen_acrylic_set_v2.webp"
    ],
    "desc": "עט במבוק עם חריטת לייזר בשורה אחת, ותליון אקריל עגול בהדפסת UV, על קרטונית מעוצבת עם השם, בשקית שקופה.",
    "fav": false,
@@ -380,7 +380,7 @@
    "cat": "staff",
    "price": 69,
    "images": [
-    "img/products/pen_steel_pendant_set.webp"
+    "img/products/pen_metal_set_v2.webp"
    ],
    "desc": "עט במבוק עם חריטת לייזר בשורה אחת, ותליון מתכת אל חלד עם המשפט \"צריך לב ענק ללמד מוחות קטנים...\" והשם בחריטת לייזר, על קרטונית מעוצבת עם השם, בשקית שקופה.",
    "fav": false,
@@ -582,7 +582,7 @@
    "cat": "kids",
    "price": 20,
    "images": [
-    "img/products/whistle_name_tag.webp"
+    "img/products/whistle_tag_v2.webp"
    ],
    "desc": "תג שם מחומר PLA בהדפסת תלת־ממד עם משרוקית מובנית, עם שם ומספר טלפון. מגיע עם שרשרת דיסקית קצרה שמתחברת לתיק. לא ניתן לבחור את צבע השרשרת. המחיר ליחידה.",
    "fav": false,
