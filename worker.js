@@ -2,6 +2,8 @@
 // הנתונים נלקחים מ-data/products.json ומ-index.html, כך שכל עדכון במסך הניהול נכנס לבד.
 const SITE = 'https://pinkbox.co.il';
 const SN = 'פינק בוקס';
+const LAUNCH = Date.parse('2026-12-15T08:00:00+02:00');
+const OPEN_KEY = 'pink2026';
 const PAGES = {
   shop: 'כל המוצרים', search: 'חיפוש', groups: 'הזמנות לקבוצות ולוועדים', about: 'אודות', faq: 'שאלות ותשובות',
   contact: 'צור קשר', terms: 'תקנון ותנאי שימוש', shipping: 'משלוחים והחזרות', privacy: 'מדיניות פרטיות',
@@ -62,6 +64,20 @@ export default {
     const url = new URL(req.url);
     if (url.hostname === 'www.pinkbox.co.il') return Response.redirect(SITE + url.pathname + url.search, 301);
     if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
+    // דף "פותחים בקרוב" עד ההשקה. קישור סודי לבעלת האתר: ?open=pink2026
+    if (Date.now() < LAUNCH) {
+      if (url.searchParams.get('open') === OPEN_KEY) {
+        url.searchParams.delete('open');
+        return new Response(null, { status: 302, headers: { Location: url.pathname + url.search, 'Set-Cookie': 'pb_open=1; Max-Age=2592000; Path=/; Secure; SameSite=Lax', 'Cache-Control': 'no-store' } });
+      }
+      const isPage = !/^\/(admin|img|data|preview)(\/|$)/.test(url.pathname) && (!/\.[a-z0-9]{2,5}$/i.test(url.pathname) || /\.html$/i.test(url.pathname));
+      if (isPage && !/(?:^|;\s*)pb_open=1/.test(req.headers.get('Cookie') || '')) {
+        let r = await env.ASSETS.fetch(new Request(new URL('/preview/soon.html', url)));
+        if (r.status >= 300 && r.status < 400) r = await env.ASSETS.fetch(new Request(new URL(r.headers.get('Location'), url)));
+        const bot = /googlebot|bingbot|yandex|duckduckbot|applebot|baiduspider/i.test(req.headers.get('User-Agent') || '');
+        return new Response(r.body, { status: bot ? 503 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '86400' } });
+      }
+    }
     let path; try { path = decodeURI(url.pathname).replace(/\/+$/, '') || '/'; } catch (e) { path = url.pathname; }
     const parts = path.split('/').filter(Boolean);
     // נכסים אמיתיים (תמונות, קבצים) - ישירות
