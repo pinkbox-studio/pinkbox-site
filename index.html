@@ -558,9 +558,9 @@ addEventListener('popstate',route);
 /* --- כניסה מונפשת בגלילה --- */
 const RV_SEL='.grid .card,.nw .card,.cats a,.trust>div,.rvb,.hw li,.how li,.bn a';
 const rvOn=!matchMedia('(prefers-reduced-motion: reduce)').matches,rvP=new Set();let rvT=0;
-const rvChk=()=>{rvT=0;const h=innerHeight*.94;rvP.forEach(el=>{if(!el.isConnected){rvP.delete(el);return}if(el.getBoundingClientRect().top<h){el.classList.add('in');rvP.delete(el)}})};
+const rvChk=()=>{rvT=0;const h=innerHeight*.94;let k=0;rvP.forEach(el=>{if(!el.isConnected){rvP.delete(el);return}const r=el.getBoundingClientRect();if(r.top<h){el.style.setProperty('--d',(r.bottom<0?0:Math.min(k++,10)*160)+'ms');el.classList.add('in');rvP.delete(el)}})};
 const rvQ=()=>{if(!rvT)rvT=requestAnimationFrame(rvChk)};addEventListener('scroll',rvQ,{passive:true});addEventListener('resize',rvQ);
-function reveal(root=document){if(!rvOn)return;const groups=new Map();root.querySelectorAll(RV_SEL).forEach(el=>{if(el.classList.contains('rvx'))return;el.classList.add('rvx',el.closest('.grid,.nw')?'rvr':'rvu');const p=el.parentElement,i=groups.get(p)||0;groups.set(p,i+1);el.style.setProperty('--d',Math.min(i,8)*70+'ms');rvP.add(el)});requestAnimationFrame(()=>requestAnimationFrame(rvChk))}
+function reveal(root=document){if(!rvOn)return;const groups=new Map();root.querySelectorAll(RV_SEL).forEach(el=>{if(el.classList.contains('rvx'))return;el.classList.add('rvx',el.closest('.grid,.nw')?'rvr':'rvu');rvP.add(el)});requestAnimationFrame(()=>requestAnimationFrame(rvChk))}
 new MutationObserver(()=>reveal(V)).observe(V,{childList:true,subtree:true});
 
 const setMeta=(t,d)=>{document.title=t;const m=document.querySelector('meta[name=description]');if(m&&d)m.setAttribute('content',d);const c=document.querySelector('link[rel=canonical]');if(c)c.setAttribute('href','https://pinkbox.co.il'+location.pathname)};
