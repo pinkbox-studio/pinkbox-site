@@ -1006,6 +1006,30 @@
      "opt": false
     }
    ]
+  },
+  {
+   "name": "תג שם עם דמות",
+   "cat": "kids",
+   "price": 25,
+   "images": [
+    "img/products/character_name_tag.webp"
+   ],
+   "desc": "תג שם עם דמות אהובה ושם הילד/ה, מפלסטיק PLA בהדפסת תלת מימד. מושלם לתיק הגן ולתיק בית הספר, וגם כמחזיק מפתחות. המחיר ליחידה.",
+   "fav": false,
+   "show": false,
+   "opts": [
+    {
+     "t": "select",
+     "l": "דמות",
+     "o": "כחולה, ורודה",
+     "opt": false
+    },
+    {
+     "t": "text",
+     "l": "שם",
+     "opt": false
+    }
+   ]
   }
  ]
 }
