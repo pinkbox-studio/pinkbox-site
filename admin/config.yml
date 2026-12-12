@@ -74,6 +74,7 @@ collections:
                   - {label: האפשרות האחרונה ברשימה פותחת שדה למילוי, name: other, widget: boolean, default: false, required: false}
                   - {label: תוספת מחיר (לתיבת סימון, או לכל אפשרות ברשימה חוץ מהראשונה), name: price, widget: number, value_type: float, min: 0, required: false}
                   - {label: התוספת מוכפלת במספר שבחרו (למשל כמה שמות נוספים), name: each, widget: boolean, default: false, required: false}
+                  - {label: "מחיר לכל אפשרות ברשימה (תוספת בש״ח, מופרד בפסיק, לפי הסדר)", name: prices, widget: string, required: false, hint: "לדוגמה: 0, 0, 30, 10, 40"}
                   - {label: הרשימה הזו קובעת כמה שמות נוספים יש (תוספת צבע מיוחד מוכפלת בהם), name: names, widget: boolean, default: false, required: false}
                   - {label: צבעים מיוחדים בתוספת מחיר, name: extra, widget: string, required: false, hint: "רק לעיגולי צבעים. מפרידים בפסיק: זהב, ורוד עם נצנצים"}
                   - {label: תוספת לצבע מיוחד (לכל שם), name: extraPrice, widget: number, value_type: float, min: 0, required: false}
