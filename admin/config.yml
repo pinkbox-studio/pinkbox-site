@@ -49,7 +49,7 @@ collections:
                 field: {label: תמונה, name: image, widget: image, choose_url: false}
               - {label: תיאור, name: desc, widget: text}
               - {label: תגית על התמונה (לא חובה), name: tag, widget: string, required: false, hint: "למשל: הכי נמכר, חדש"}
-              - {label: "מוצר מוביל - התמונה שלו תופיע בכרטיס הקטגוריה ב״האהובים ביותר״ בדף הבית (אחד לכל קטגוריה)", name: fav, widget: boolean, default: false}
+              - {label: "להציג ב״האהובים ביותר״ בדף הבית", name: fav, widget: boolean, default: false}
               - {label: מוצג באתר, name: show, widget: boolean, default: true}
               - label: שדות שהלקוחה ממלאת
                 name: opts
