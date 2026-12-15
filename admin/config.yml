@@ -25,6 +25,7 @@ collections:
             add_to_top: false
             fields:
               - {label: שם המוצר, name: name, widget: string}
+              - {label: כותרת לגוגל (לא חובה), name: seo, widget: string, required: false, hint: "מה שמופיע בתוצאות החיפוש. לא מוצג באתר. עד 45 תווים"}
               - label: קטגוריה
                 name: cat
                 widget: select

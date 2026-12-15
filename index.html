@@ -11,7 +11,7 @@
 function track(n,o){try{gtag('event',n,Object.assign({currency:'ILS'},o||{}))}catch(e){}try{window.clarity&&clarity('event',n)}catch(e){}}</script>
 <!-- Microsoft Clarity -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zt3zyzl2ys");</script>
-<title>Pink Box - מתנות ומארזים מעוצבים</title>
+<title>Pink Box - פינק בוקס | מתנות ומארזים מעוצבים בהתאמה אישית</title>
 <meta name="description" content="פינק בוקס - מתנות, מארזים ומוצרים מעוצבים בעבודת יד ובהתאמה אישית: מדבקות, מחזיקי מפתחות, כוסות ובקבוקים, מתנות לצוות החינוכי, לילדים ולחגים. משלוחים לכל הארץ ואיסוף עצמי מרמת גן.">
 <link rel="canonical" href="https://pinkbox.co.il/">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="Pink Box">
@@ -314,15 +314,15 @@ gift:'<rect x="9" y="22" width="30" height="20" rx="1"/><rect x="7" y="15" width
 };
 const icon=(k,sw=1.6)=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICO[k]||ICO.gift}</svg>`;
 const CATS=[
- {id:"stickers",intro:"מדבקות שם מעוצבות ומדבקות מיתוג - לבית הספר, לגן, לאריזות ולמתנות. כל מדבקה מעוצבת אישית בעבודת יד.",name:"מדבקות ומיתוג",ic:"sticker"},
- {id:"keychains",intro:"מחזיקי מפתחות ותגי שם לתיק בהתאמה אישית - בהדפסת תלת מימד ובחריטת לייזר, עם שם, צבעים ועיצוב לבחירה.",name:"מחזיקי מפתחות",ic:"key"},
- {id:"cups",intro:"כוסות, בקבוקים וספלים מעוצבים עם שם או הקדשה - מתנה אישית ושימושית לכל גיל.",name:"כוסות ובקבוקים",nav:"כוסות ובקבוקים",ic:"cup"},
- {id:"holidays",intro:"מתנות לחגים בעיצוב אישי - לכל חג, לבית, לצוות ולמשפחה.",name:"מתנות לחגים",nav:"לחגים",ic:"candle"},
- {id:"staff",intro:"מתנות לגננת, למורה ולצוות החינוכי - לסוף שנה, ליום המורה ולחגים. מתנות עם שם והקדשה.",name:"מתנות לצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
- {id:"kids",intro:"מתנות לילדים בהתאמה אישית - משחקים, מחזיקי מפתחות ומוצרים עם שם הילד או הילדה.",name:"מתנות לילדים",nav:"לילדים",ic:"balloons"},
- {id:"men",intro:"מתנות לגבר בעיצוב אישי - בחריטת לייזר ובהדפסת תלת מימד, עם שם או הקדשה.",name:"מתנות לגבר",nav:"לגבר",ic:"bowtie"},
- {id:"events",intro:"מזכרות לאורחים לבר מצווה, לבת מצווה, לחתונה, לברית ולהפרשת חלה - תחתיות שעם, עטים וברכונים עם שם ותאריך האירוע.",name:"אירועים",ic:"cheers"},
- {id:"more",intro:"עוד מתנות ומוצרים מעוצבים של פינק בוקס - בהתאמה אישית ובעבודת יד.",name:"שאר המוצרים",nav:"עוד מוצרים",ic:"gift"}
+ {id:"stickers",intro:"מדבקות שם מעוצבות ומדבקות מיתוג - לבית הספר, לגן, לאריזות ולמתנות. כל מדבקה מעוצבת אישית בעבודת יד.",name:"מדבקות ומיתוג",seo:"מדבקות שם לבית הספר ולגן ומדבקות מיתוג",ic:"sticker"},
+ {id:"keychains",intro:"מחזיקי מפתחות ותגי שם לתיק בהתאמה אישית - בהדפסת תלת מימד ובחריטת לייזר, עם שם, צבעים ועיצוב לבחירה.",name:"מחזיקי מפתחות",seo:"מחזיקי מפתחות עם שם ותגי שם לתיק",ic:"key"},
+ {id:"cups",intro:"כוסות, בקבוקים וספלים מעוצבים עם שם או הקדשה - מתנה אישית ושימושית לכל גיל.",name:"כוסות ובקבוקים",seo:"כוסות ובקבוקים מעוצבים עם שם",nav:"כוסות ובקבוקים",ic:"cup"},
+ {id:"holidays",intro:"מתנות לחגים בעיצוב אישי - לכל חג, לבית, לצוות ולמשפחה.",name:"מתנות לחגים",seo:"מתנות לחגים לגן, לכיתה ולצוות",nav:"לחגים",ic:"candle"},
+ {id:"staff",intro:"מתנות לגננת, למורה ולצוות החינוכי - לסוף שנה, ליום המורה ולחגים. מתנות עם שם והקדשה.",name:"מתנות לצוות החינוכי",seo:"מתנות לגננת, למורה ולצוות החינוכי",nav:"לצוות החינוכי",ic:"apple"},
+ {id:"kids",intro:"מתנות לילדים בהתאמה אישית - משחקים, מחזיקי מפתחות ומוצרים עם שם הילד או הילדה.",name:"מתנות לילדים",seo:"מתנות לילדים עם שם",nav:"לילדים",ic:"balloons"},
+ {id:"men",intro:"מתנות לגבר בעיצוב אישי - בחריטת לייזר ובהדפסת תלת מימד, עם שם או הקדשה.",name:"מתנות לגבר",seo:"מתנות לגבר בעיצוב אישי",nav:"לגבר",ic:"bowtie"},
+ {id:"events",intro:"מזכרות לאורחים לבר מצווה, לבת מצווה, לחתונה, לברית ולהפרשת חלה - תחתיות שעם, עטים וברכונים עם שם ותאריך האירוע.",name:"אירועים",seo:"מזכרות לאורחים לבר מצווה, בת מצווה וחתונה",ic:"cheers"},
+ {id:"more",intro:"עוד מתנות ומוצרים מעוצבים של פינק בוקס - בהתאמה אישית ובעבודת יד.",name:"שאר המוצרים",seo:"תיקים, סימניות ומתנות מעוצבות",nav:"עוד מוצרים",ic:"gift"}
 ];
 /* מוצרים לדוגמה - שמות, מחירים ותמונות לדוגמה בלבד. img = קובץ תמונה בתיקיית img */
 let P=[];
@@ -338,6 +338,18 @@ const BANNERS=[
  {t:"מארזים בהתאמה אישית",p:"מוסיפים שם, הקדשה או עיצוב מיוחד והופכים כל מתנה לאישית ומרגשת",b:"לעיצוב אישי",href:"#shop",img:""}
 ];
 const IG=["img/ig/bookish.webp", "img/ig/wood.webp", "img/ig/heart.webp", "img/ig/cork.webp", "img/ig/daydream.webp", "img/ig/clicker.webp"]; /* תמונות לשורת האינסטגרם - מתוך האינסטגרם של מיטל */
+/* כותרות ותיאורים לגוגל. אחרי שינוי כאן, ב-STORE, ב-PAGES או בעמודי קבוצות/צור קשר: להריץ node tools/build-pages.mjs */
+const PMETA={
+ shop:["כל המתנות והמארזים המעוצבים","כל המוצרים של פינק בוקס: מחזיקי מפתחות ותגי שם, מדבקות, כוסות, מתנות לגננת ולמורה, מזכרות לאירועים ומארזים. משלוחים לכל הארץ ואיסוף מרמת גן."],
+ groups:["מתנות לוועד הורים, לגנים ולקבוצות","מתנות ומזכרות בכמויות לגן, לכיתה, לצוות ולאורחים באירוע - עם שם, הקדשה או לוגו. ספרו לנו מה צריך ונחזור עם הצעה."],
+ about:["אודות - הסיפור של פינק בוקס","היי, אני מיטל, היוצרת מאחורי פינק בוקס: מתנות ורודות, מנצנצות ומקוריות בהדפסת תלת מימד, בחריטת לייזר ובהעברה בחום."],
+ faq:["שאלות ותשובות על הזמנות, תשלום ומשלוח","כמה זמן לוקחת הזמנה, איך משלמים, מה מינימום ההזמנה, איך אוספים מרמת גן ואיך מזמינים לכיתה או לוועד - כל התשובות במקום אחד."],
+ contact:["צור קשר ואיסוף עצמי מרמת גן","וואטסאפ, טלפון, אימייל ושעות הפעילות של פינק בוקס. איסוף עצמי מרמת גן בתיאום מראש ומשלוחים לכל הארץ."],
+ shipping:["משלוחים והחזרות","אפשרויות המשלוח של פינק בוקס, זמני הייצור והאספקה, איסוף עצמי מרמת גן ומדיניות ההחזרות והביטולים."],
+ terms:["תקנון ותנאי שימוש","תקנון האתר של פינק בוקס: איך מזמינים, מחירים ותשלום, ביטול עסקה וזכויות יוצרים."],
+ privacy:["מדיניות פרטיות","איזה מידע נאסף באתר פינק בוקס, איך משתמשים בו ואיך אפשר לעיין בו, לתקן או למחוק אותו."],
+ access:["הצהרת נגישות","התאמות הנגישות באתר פינק בוקס, מגבלות ידועות ודרכי פנייה בנושא נגישות."]
+};
 const PAGES={
  about:["אודות",`<p>היי, אני מיטל, הבעלים והיוצרת מאחורי פינק בוקס.</p>
 <p>פינק בוקס התחילה כשרכשתי מכונת חיתוך במבצע, ותכננתי ללמוד להכין מדבקות לבת שלי. די מהר אחרי שהכנתי שלל עיצובים של מדבקות וכבר עיצבתי מתנות עם וינילים, הבנתי שאני רוצה להקים חנות אונליין קטנה, וליצוק לתוכה את כל מה שלא הצלחתי למצוא במקומות אחרים. רציתי לייצר מתנות קסומות, ורודות, עם גליטר ושלא מתנצלות על זה 😊</p>
@@ -529,7 +541,7 @@ else if(/^p-[a-z0-9]+$/.test(h))product(h.slice(2));else if(h==='checkout')check
 else if(PAGES[h])page(h);else notFound();$('#trustG').hidden=h==='home';
 fixLinks();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===k2p(h)));
 const SN='פינק בוקס',pr=h.startsWith('p-')&&P.find(x=>x.id===h.slice(2)),ct=h.startsWith('cat-')&&CATS.find(c=>c.id===h.slice(4));
-if(h==='home')setMeta('Pink Box - פינק בוקס | מתנות ומארזים מעוצבים בהתאמה אישית');else if(pr)setMeta(pr.name+' | '+SN,(pr.desc||'').slice(0,155));else if(ct)setMeta(ct.name+' | '+SN,ct.intro||'');else{const t=(V.querySelector('h1')||{}).textContent;setMeta((t?t+' | ':'')+SN)}
+if(h==='home')setMeta('Pink Box - פינק בוקס | מתנות ומארזים מעוצבים בהתאמה אישית','פינק בוקס - מתנות, מארזים ומוצרים מעוצבים בעבודת יד ובהתאמה אישית: מדבקות, מחזיקי מפתחות, כוסות ובקבוקים, מתנות לצוות החינוכי, לילדים ולחגים. משלוחים לכל הארץ ואיסוף עצמי מרמת גן.');else if(pr)setMeta((pr.seo||pr.name)+' | '+SN,cut(pr.desc));else if(ct)setMeta((ct.seo||ct.name)+' | '+SN,ct.intro||'');else if(PMETA[h])setMeta(PMETA[h][0]+' | '+SN,PMETA[h][1]);else{const t=(V.querySelector('h1')||{}).textContent;setMeta((t?t+' | ':'')+SN)}
 window.scrollTo(0,0)}
 
 /* --- כללי --- */
@@ -581,7 +593,8 @@ function reveal(root=document){if(!rvOn)return;const groups=new Map();root.query
 new MutationObserver(()=>reveal(V)).observe(V,{childList:true,subtree:true});
 
 const setMeta=(t,d)=>{document.title=t;const m=document.querySelector('meta[name=description]');if(m&&d)m.setAttribute('content',d);const c=document.querySelector('link[rel=canonical]');if(c)c.setAttribute('href','https://pinkbox.co.il'+location.pathname)};
-V.innerHTML='<p class="empty">טוען…</p>';
+const cut=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length<=155?t:t.slice(0,153).replace(/\s+\S*$/,'')+'…'};
+if(!(K()==='home'&&V.querySelector('[data-ssr]')))V.innerHTML='<p class="empty">טוען…</p>';
 const LIVE=()=>CATS.filter(c=>P.some(p=>p.cat===c.id));
 function buildNav(){$('#nav').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.nav||c.name])].map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
 $('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#wishlist">רשימת המשאלות שלי<span>›</span></a></li><li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;fixLinks();}

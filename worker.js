@@ -13,18 +13,22 @@ const NOINDEX = new Set(['search', 'wishlist', 'checkout', 'thanks', 'account'])
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pid = n => { let h = 5381; for (const c of String(n)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const cut = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length <= 155 ? t : t.slice(0, 153).replace(/\s+\S*$/, '') + '…'; };
 const abs = src => SITE + '/' + encodeURI(String(src).replace(/^\//, ''));
 
 async function load(env, url) {
-  const [ir, dr] = await Promise.all([
+  const [ir, dr, pr] = await Promise.all([
     env.ASSETS.fetch(new Request(new URL('/', url))),
-    env.ASSETS.fetch(new Request(new URL('/data/products.json', url)))
+    env.ASSETS.fetch(new Request(new URL('/data/products.json', url))),
+    env.ASSETS.fetch(new Request(new URL('/data/pages.json', url)))
   ]);
   const html = await ir.text();
   let products = [];
   try { products = ((await dr.json()).products || []).filter(p => p && p.name && p.show !== false).map(p => ({ ...p, id: pid(p.name), images: (p.images || []).filter(Boolean) })); } catch (e) {}
-  const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"/g)].map(m => ({ id: m[1], intro: m[2], name: m[3] }));
-  return { html, products, cats };
+  const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"(?:,seo:"([^"]*)")?/g)].map(m => ({ id: m[1], intro: m[2], name: m[3], seo: m[4] }));
+  let pages = {};
+  try { pages = await pr.json(); } catch (e) {}
+  return { html, products, cats, pages };
 }
 
 function inject(html, { title, desc, path, image, ld, body, noindex }) {
@@ -40,7 +44,7 @@ function inject(html, { title, desc, path, image, ld, body, noindex }) {
   if (noindex) head += '<meta name="robots" content="noindex">';
   for (const j of ld || []) head += `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`;
   html = html.replace('</head>', head + '</head>');
-  if (body) html = html.replace('<main id="view" tabindex="-1"></main>', `<main id="view" tabindex="-1">${body}</main>`);
+  if (body) html = html.replace('<main id="view" tabindex="-1"></main>', () => `<main id="view" tabindex="-1">${body}</main>`);
   return html;
 }
 
@@ -49,6 +53,17 @@ const crumbs = items => ({
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path }))
 });
 const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name)}</a> - ${esc(p.price)} ₪</li>`).join('')}</ul>`;
+
+// דף הבית כפי שגוגל מקבל אותו, עוד לפני שהסקריפט רץ: אותה כותרת, קטגוריות ומוצרים שרואים באתר
+function homeBody({ products, cats, pages }) {
+  const h = pages.home || {};
+  const live = cats.filter(c => products.some(p => p.cat === c.id));
+  const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}</span></div></article>`;
+  return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
+<div class="ph">${h.img || ''}</div></section>
+<section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${live.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><div class="st"><h2>המוצרים שלנו</h2></div><div class="grid">${products.map(card).join('')}</div></div></section></div>`;
+}
 
 function sitemap({ products, cats }) {
   const live = cats.filter(c => products.some(p => p.cat === c.id));
@@ -91,10 +106,10 @@ export default {
       const p = D.products.find(x => x.id === parts[1]);
       if (p) {
         const cat = D.cats.find(c => c.id === p.cat);
-        const desc = (p.desc || '').slice(0, 155);
+        const desc = cut(p.desc);
         const img = p.images[0] ? abs(p.images[0]) : null;
         page = {
-          title: `${p.name} | ${SN}`, desc, path: '/p/' + p.id, image: img,
+          title: `${p.seo || p.name} | ${SN}`, desc, path: '/p/' + p.id, image: img,
           ld: [{
             '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc || p.name,
             image: p.images.map(abs), sku: p.id, brand: { '@type': 'Brand', name: 'Pink Box' },
@@ -114,7 +129,7 @@ export default {
       const c = D.cats.find(x => x.id === parts[1]);
       const ps = c ? D.products.filter(p => p.cat === c.id) : [];
       if (c && ps.length) page = {
-        title: `${c.name} | ${SN}`, desc: c.intro, path: '/c/' + c.id, image: ps[0].images[0] ? abs(ps[0].images[0]) : null,
+        title: `${c.seo || c.name} | ${SN}`, desc: c.intro, path: '/c/' + c.id, image: ps[0].images[0] ? abs(ps[0].images[0]) : null,
         ld: [crumbs([['דף הבית', '/'], [c.name, '/c/' + c.id]]), {
           '@context': 'https://schema.org', '@type': 'ItemList', name: c.name,
           itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/p/' + p.id, name: p.name }))
@@ -124,11 +139,13 @@ export default {
     } else if (parts.length === 1 && PAGES[parts[0]]) {
       const k = parts[0];
       page = {
-        title: `${PAGES[k]} | ${SN}`, path: '/' + k, noindex: NOINDEX.has(k),
-        body: k === 'shop' ? `<div class="wrap"><h1>כל המוצרים</h1>${cardList(D.products)}</div>` : ''
+        title: `${(D.pages[k] || {}).title || PAGES[k]} | ${SN}`, desc: (D.pages[k] || {}).desc, path: '/' + k, noindex: NOINDEX.has(k),
+        body: k === 'shop' ? `<div class="wrap"><h1>כל המוצרים</h1>${cardList(D.products)}</div>` : (D.pages[k] || {}).body || ''
       };
     } else if (path === '/') {
-      return env.ASSETS.fetch(req);
+      return new Response(D.html.replace('<main id="view" tabindex="-1"></main>', () => `<main id="view" tabindex="-1">${homeBody(D)}</main>`), {
+        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
+      });
     }
     if (!page) { status = 404; page = { title: `הדף לא נמצא | ${SN}`, path, noindex: true }; }
     return new Response(inject(D.html, page), {
