@@ -96,7 +96,7 @@ export default {
     let path; try { path = decodeURI(url.pathname).replace(/\/+$/, '') || '/'; } catch (e) { path = url.pathname; }
     const parts = path.split('/').filter(Boolean);
     // נכסים אמיתיים (תמונות, קבצים) - ישירות
-    if (/^(admin|img|data)$/.test(parts[0] || '') || /\.[a-z0-9]{2,5}$/i.test(path)) {
+    if (/^(admin|img|data|preview)$/.test(parts[0] || '') || /\.[a-z0-9]{2,5}$/i.test(path)) {
       if (path === '/sitemap.xml') return sitemap(await load(env, url));
       return env.ASSETS.fetch(req);
     }
