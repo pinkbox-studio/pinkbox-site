@@ -56,7 +56,7 @@
    "cat": "events",
    "price": 15,
    "images": [
-    "img/products/cork_mitzvah.webp"
+    "img/products/cork_mitzvah_w.webp"
    ],
    "desc": "תחתית שעם עגולה עם עיצוב, שם ותאריך בחריטת לייזר. מזכרת לאורחים בבר מצווה או בבת מצווה שבאמת משתמשים בה. כל תחתית מגיעה ארוזה בשקית צלופן. המחיר הינו ליחידה, בהזמנת מינימום 20 יחידות. בהזמנות מעל 50 יחידות - פנו אלינו בוואטסאפ לקבלת הנחה.",
    "fav": false,
@@ -116,7 +116,7 @@
    "cat": "events",
    "price": 15,
    "images": [
-    "img/products/cork_mizmor.webp"
+    "img/products/cork_mizmor_w.webp"
    ],
    "desc": "תחתית שעם עגולה עם חמסה ו\"מזמור לתודה\" בחריטת לייזר. מזכרת לאורחים בבר/בת מצווה, עלייה לתורה, ברית, חתונה וכל אירוע. מגיעה ארוזה בשקית צלופן עם מדבקת מיתוג, עם שם ותאריך האירוע. המחיר הינו ליחידה, בהזמנת מינימום 20 יחידות.",
    "fav": false,
@@ -149,7 +149,7 @@
    "price": 15,
    "min": 20,
    "images": [
-    "img/products/cork_wedding2.webp"
+    "img/products/cork_wedding2_w.webp"
    ],
    "desc": "תחתית שעם עגולה עם טבעות, פרחים, שמות הזוג ותאריך החתונה בחריטת לייזר. מזכרת לאורחים שמזכירה את היום המיוחד שלכם בכל כוס קפה. מגיעה ארוזה בשקית צלופן עם מדבקת מיתוג. המחיר הינו ליחידה, בהזמנת מינימום 20 יחידות.",
    "fav": false,
@@ -174,7 +174,7 @@
    "price": 10,
    "min": 30,
    "images": [
-    "img/products/mizmor_blessing_card.webp"
+    "img/products/mizmor_blessing_card_w.webp"
    ],
    "desc": "ברכון \"מזמור לתודה\" עם תליון עין וגדיל, עם שורה אישית ובגרפיקה לבחירה. מזכרת לאורחים בהפרשת חלה, בבר/בת מצווה, בברית ועוד. המחיר הינו ליחידה, בהזמנת מינימום 30 יחידות.",
    "fav": false,
@@ -206,7 +206,7 @@
    "price": 20,
    "min": 25,
    "images": [
-    "img/products/passover_kit_v2.webp"
+    "img/products/passover_kit_v2_w.webp"
    ],
    "desc": "מארז צביעה בנושא פסח: דף צביעה, תבליטים בהדפסת תלת מימד (צפרדע, כוס יין, מצה, הגדה וקערת פסח) ומארז טושים מוקטנים, באריזה שקופה עם כותרת מעוצבת. אפשר להוסיף את שם הגן על קרטונית האריזה. מתנה לילדי הגן והכיתה לקראת החג. המחיר הינו למארז, בהזמנת מינימום 25 יחידות.",
    "fav": false,
@@ -225,7 +225,7 @@
    "cat": "more",
    "price": 79,
    "images": [
-    "img/products/tote_pink_girl.webp"
+    "img/products/tote_pink_girl_w.webp"
    ],
    "desc": "תיק קנבס בצבע שמנת עם הדפס \"Just a girl who loves pink\" בוורוד, עם לבבות ופפיון. מושלם ליום יום, לחוף, לחוגים ולקניות, ומתנה מושלמת לכל מי שאוהבת ורוד 😍",
    "fav": false,
@@ -290,7 +290,7 @@
    "cat": "more",
    "price": 29,
    "images": [
-    "img/products/glitter_bookmarks.webp",
+    "img/products/glitter_bookmarks_w.webp",
     "img/products/bookmark_shells.webp",
     "img/products/bookmark_strawberries.webp"
    ],
@@ -313,7 +313,7 @@
    "price": 15,
    "min": 20,
    "images": [
-    "img/products/greeting_card_pencil.webp"
+    "img/products/greeting_card_pencil_w.webp"
    ],
    "desc": "גלויית ברכה מעוצבת עם עיפרון בחריטת לייזר. הגרפיקה מותאמת לאירוע או לחג. טקסט החריטה לבחירה, אחיד לכל הפריטים בהזמנה. לא ניתן לבחור את צבע העיפרון. המחיר הינו ליחידה, בהזמנת מינימום 20 יחידות.",
    "fav": false,
@@ -370,7 +370,7 @@
    "cat": "keychains",
    "price": 29,
    "images": [
-    "img/products/acrylic_pendant_1.webp",
+    "img/products/acrylic_pendant_1_w.webp",
     "img/products/acrylic_pendant_2.webp",
     "img/products/acrylic_pendant_3.webp",
     "img/products/acrylic_pendant_4.webp",
@@ -445,7 +445,7 @@
    "cat": "staff",
    "price": 15,
    "images": [
-    "img/products/cork_teacher.webp"
+    "img/products/cork_teacher_w.webp"
    ],
    "desc": "תחתית שעם עגולה בחריטת לייזר. מתנת תודה קטנה ושימושית למורה, לגננת ולצוות החינוכי - ליום המורה, לסוף שנה ולחגים. מגיעה ארוזה בשקית צלופן עם מדבקת שם. המחיר ליחידה.",
    "fav": false,
@@ -465,7 +465,7 @@
    "price": 20,
    "min": 25,
    "images": [
-    "img/products/tubishvat_colouring.webp",
+    "img/products/tubishvat_colouring_w.webp",
     "img/products/tubishvat_pieces.webp"
    ],
    "desc": "מארז צביעה בנושא ט״ו בשבט: דף צביעה, 5 תבליטים בהדפסת תלת מימד (תאנה, מריצה, משפך השקיה, עציץ עם נבט וכף גינון) ומארז טושים מוקטנים, באריזה שקופה עם כותרת מעוצבת. אפשר להוסיף את שם הגן על קרטונית האריזה. מתנה לילדי הגן והכיתה לקראת החג. המחיר הינו למארז, בהזמנת מינימום 25 יחידות.",
@@ -561,7 +561,7 @@
    "cat": "keychains",
    "price": 15,
    "images": [
-    "img/products/bag_name_tag.webp"
+    "img/products/bag_name_tag_w.webp"
    ],
    "desc": "תג שם לתיק בהדפסת תלת מימד מפלסטיק PLA, בשתי שכבות צבע לבחירה. מושלם לתיק הגן ולתיק בית הספר, כדי שהתיק תמיד יחזור הביתה. אפשר להזמין סט של תג שם לתיק ותג שם מוקטן לקלמר, באותם צבעים, ב־22₪. המחיר עבור שם אחד. שם נוסף או שם משפחה: תוספת 5₪ לכל שם. צבעים מיוחדים (זהב, ורוד עם נצנצים, שחור עם נצנצים): תוספת 2₪ לשם. לוועדים ולאירועים - פנו אלינו לקבלת הצעת מחיר בהתאם לכמות.",
    "fav": true,
@@ -678,7 +678,7 @@
    "cat": "kids",
    "price": 15,
    "images": [
-    "img/products/pencil_bookmark_name.webp"
+    "img/products/pencil_bookmark_name_w.webp"
    ],
    "desc": "סימנייה בצורת עיפרון עם שם אישי, מפלסטיק PLA בהדפסת תלת מימד. מתנה קטנה ושימושית לילדים שאוהבים לקרוא, ולתחילת שנה. המחיר ליחידה.",
    "fav": false,
@@ -697,7 +697,7 @@
    "cat": "stickers",
    "price": 40,
    "images": [
-    "img/products/name_labels_a.webp",
+    "img/products/name_labels_a_w.webp",
     "img/products/name_labels_b.webp"
    ],
    "desc": "גיליון של 14 מדבקות שם למחברות ולספרים, עם שם, כיתה ומקום לכתיבת המקצוע. מושלם לתחילת שנה ולמניעת אבדות או בלבול. קיימים דגמים נוספים רבים - פנו אלינו בוואטסאפ. אפשר לשדרג: דף מדבקות לסימון חפצים - מדבקות בגדלים שונים עם ציפוי למינציה עמיד למים ולמדיח (40₪ לדף, עם אותו השם שעל מדבקות השם, ללא שינוי וללא תוספת), או מארזים: דף מדבקות שם + תג שם לתיק (50₪), דף מדבקות שם + דף סימון (70₪), דף מדבקות שם + דף סימון + תג שם לתיק (80₪). כל דף נוסף - 30₪.",
@@ -756,7 +756,7 @@
    "cat": "cups",
    "price": 49,
    "images": [
-    "img/products/glass_cup_flowers.webp",
+    "img/products/glass_cup_flowers_w.webp",
     "img/products/glass_cup_roses.webp",
     "img/products/glass_cup_lilac.webp",
     "img/products/glass_cup_hearts.webp"
@@ -799,7 +799,7 @@
    "cat": "more",
    "price": 39,
    "images": [
-    "img/products/canvas_makeup_bag.webp"
+    "img/products/canvas_makeup_bag_w.webp"
    ],
    "desc": "תיק איפור מקנבס בצבע שמנת עם רוכסן, עם שם אישי ואות ראשית גדולה בעיצוב ויניל. השם והאות באנגלית. מתאים לאיפור, לקלמר או לכל הדברים הקטנים בתיק, ומתנה אישית ומפנקת לחברה, לבת או לגננת. צבעי גליטר אפשר לבחור לאות או לשם, לא לשניהם יחד. המחיר ליחידה.",
    "fav": false,
@@ -833,7 +833,7 @@
    "cat": "staff",
    "price": 45,
    "images": [
-    "img/products/teacher_appreciation_kit.webp"
+    "img/products/teacher_appreciation_kit_w.webp"
    ],
    "desc": "מארז הערכה למורה ולגננת: עט, סימניות מגנטיות ומראת כיס, במגוון עיצובים לבחירה. המארז מגיע מחובר לנייר פוטו איכותי שמשמש גם כברכה, ארוז בשקית צלופן. מתנת תודה אישית ומרגשת לסוף שנה, ליום המורה ולחגים. המחיר למארז.",
    "fav": false,
@@ -1071,7 +1071,7 @@
    "cat": "more",
    "price": 45,
    "images": [
-    "img/products/passport_cover_pink.webp"
+    "img/products/passport_cover_pink_w.webp"
    ],
    "desc": "כיסוי דרכון מעור PU בצבע ורוד, עם שם אישי בחריטת לייזר, בעברית או באנגלית. שומר על הדרכון ומוסיף נגיעה אישית לכל טיסה. מתנה מושלמת לפני חופשה, לחברה שטסה או למסיבת רווקות בחו״ל. המחיר ליחידה.",
    "fav": false,
@@ -1096,7 +1096,7 @@
    "cat": "keychains",
    "price": 45,
    "images": [
-    "img/products/lipstick_case_pink.webp"
+    "img/products/lipstick_case_pink_w.webp"
    ],
    "desc": "נרתיק לשפתון מעור PU בצבע ורוד, עם מראה אקרילית בצורת פרח ושם אישי בחריטת לייזר, בעברית או באנגלית. מתחבר לתיק או למפתחות, כך שהשפתון והמראה תמיד בהישג יד. מתנה קטנה ומפנקת לחברה, לבת או לצוות. המחיר ליחידה.",
    "fav": false,
@@ -1121,7 +1121,7 @@
    "cat": "staff",
    "price": 79,
    "images": [
-    "img/products/thermal_cup_set.webp"
+    "img/products/thermal_cup_set_w.webp"
    ],
    "desc": "מארז מתנה: כוס טרמית בוורוד או בלבן עם שם, קש נירוסטה ותחתית שעם בחריטת לייזר עם השם וטקסט לבחירה. המארז מגיע עם שקית מתנה מנייר לפי המלאי הקיים. מתנה מושלמת למורה, לגננת ולצוות החינוכי. המחיר למארז.\nנתונים טכניים של הכוס:\n• נפח: כ־350 מ״ל (12 אונקיות)\n• מידות: קוטר 8.1 ס״מ, גובה 11.4 ס״מ\n• נירוסטה 304 (18/8) בדרגת מזון\n• דופן כפולה עם בידוד ואקום וציפוי נחושת פנימי\n• שומרת על חום למעלה מ־8 שעות ועל קור למעלה מ־10 שעות\n• לא מזיעה מבחוץ\n• מכסה שקוף ללא BPA, מתאים לשתייה עם קש\n• תחתית מונעת החלקה",
    "fav": false,
