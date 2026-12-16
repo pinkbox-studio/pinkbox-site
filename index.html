@@ -266,10 +266,10 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 {
 /* ===== כל מה שעורכים נמצא כאן ===== */
 const REVIEWS=[
-"אהובה שלי קיבלתי את המשלוח היום עכשיו פתחתי שמעיי מושלם מושלם, הכל הגיע כמו שצריך ברוך השם תודה אין עלייך אלופה ❤️❤️",
-"הי אהובה קיבלתי את המשלוח ויצא מהמםםם. תודה ממש 🙏🙏",
-"תודה רבה על הכל על הסבלנות לא מובן מאיליו",
-"היי הכל הגיע מהמם!! היום חילקנו בגנים והצוות ממש התרגש ושמח 😍☺️ המון תודה על השירות המדהים!!!!! והזריזות!!! הכי חשוב שיצא מושלםםם מושקע כמו שרצינו!! אין עליך ❤️❤️❤️❤️"];
+["שירה","אהובה שלי קיבלתי את המשלוח היום עכשיו פתחתי שמעיי מושלם מושלם, הכל הגיע כמו שצריך ברוך השם תודה אין עלייך אלופה ❤️❤️"],
+["אלמוג","הי אהובה קיבלתי את המשלוח ויצא מהמםםם. תודה ממש 🙏🙏"],
+["יובל","תודה רבה על הכל על הסבלנות לא מובן מאיליו"],
+["הדס","היי הכל הגיע מהמם!! היום חילקנו בגנים והצוות ממש התרגש ושמח 😍☺️ המון תודה על השירות המדהים!!!!! והזריזות!!! הכי חשוב שיצא מושלםםם מושקע כמו שרצינו!! אין עליך ❤️❤️❤️❤️"]];
 const STORE={
  name:"Pink Box",
  heroA:"אין דבר כזה",heroB:"יותר מדי",heroPink:"ורוד",heroH1:"מתנות ומארזים מעוצבים בהתאמה אישית",
@@ -451,7 +451,7 @@ initBn();
 const row=$('#favRow');if(row){const step=()=>row.firstElementChild.getBoundingClientRect().width+16;
 $('#ar').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});$('#al').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
 row.onkeydown=e=>{if(e.key==='ArrowLeft')row.scrollBy({left:-step()});if(e.key==='ArrowRight')row.scrollBy({left:step()})};}
-V.insertAdjacentHTML('beforeend',`${REVIEWS.length?`<section class="band rv-s"><div class="wrap"><div class="st"><h2>מה הלקוחות אומרים</h2></div><p class="rvsub">הודעות אמיתיות שקיבלנו בוואטסאפ</p><div class="rv" tabindex="0" aria-label="המלצות לקוחות">${REVIEWS.map(t=>`<figure class="rvb"><blockquote>${esc(t)}</blockquote><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>לקוחה מרוצה</figcaption></figure>`).join('')}</div></div></section>`:''}<section class="trustb band">${$('#trustG').innerHTML}</section><section class="band"><div class="wrap ig${IG.length?'':' nopics'}"><div class="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><h2>בואו להיות חלק מהקהילה שלנו</h2><p>עיצובים, רעיונות והשראה באינסטגרם</p><a class="btn" href="https://instagram.com/${STORE.instagram}">לעמוד האינסטגרם <span aria-hidden="true">←</span></a></div>${IG.length?`<div class="pics">${IG.map(i=>`<a href="https://instagram.com/${STORE.instagram}" target="_blank" rel="noopener" aria-label="לאינסטגרם של פינק בוקס" style="background-image:url('${i}')"></a>`).join('')}</div>`:''}</div></section>`)}
+V.insertAdjacentHTML('beforeend',`${REVIEWS.length?`<section class="band rv-s"><div class="wrap"><div class="st"><h2>מה הלקוחות אומרים</h2></div><p class="rvsub">הודעות אמיתיות שקיבלנו בוואטסאפ</p><div class="rv" tabindex="0" aria-label="המלצות לקוחות">${REVIEWS.map(([n,t])=>`<figure class="rvb"><blockquote>${esc(t)}</blockquote><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${esc(n)}</figcaption></figure>`).join('')}</div></div></section>`:''}<section class="trustb band">${$('#trustG').innerHTML}</section><section class="band"><div class="wrap ig${IG.length?'':' nopics'}"><div class="tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><h2>בואו להיות חלק מהקהילה שלנו</h2><p>עיצובים, רעיונות והשראה באינסטגרם</p><a class="btn" href="https://instagram.com/${STORE.instagram}">לעמוד האינסטגרם <span aria-hidden="true">←</span></a></div>${IG.length?`<div class="pics">${IG.map(i=>`<a href="https://instagram.com/${STORE.instagram}" target="_blank" rel="noopener" aria-label="לאינסטגרם של פינק בוקס" style="background-image:url('${i}')"></a>`).join('')}</div>`:''}</div></section>`)}
 
 /* --- חנות --- */
 function shop(){const s=shopState,maxP=Math.max(...P.map(p=>p.price));if(!s.max)s.max=maxP;
