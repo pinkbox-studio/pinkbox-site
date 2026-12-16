@@ -458,7 +458,7 @@ function shop(){const s=shopState,maxP=Math.max(...P.map(p=>p.price));if(!s.max)
 let list=P.filter(p=>(s.cat==='all'||p.cat===s.cat)&&p.price<=s.max&&(!s.q||(p.name+p.desc).includes(s.q)));
 if(s.sort==='low')list.sort((a,b)=>a.price-b.price);if(s.sort==='high')list.sort((a,b)=>b.price-a.price);if(s.sort==='new')list.sort((a,b)=>b.n-a.n);
 V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית</a> / <a href="#shop">כל המוצרים</a>${s.cat!=='all'?' / '+esc(catName(s.cat)):''}</div>
-<h1 style="font-size:32px">${s.q?'תוצאות עבור: '+esc(s.q):s.cat==='all'?'כל המוצרים':esc(catName(s.cat))}</h1>${!s.q&&s.cat!=='all'&&(CATS.find(c=>c.id===s.cat)||{}).intro?`<p class="cin">${esc(CATS.find(c=>c.id===s.cat).intro)}</p>`:''}
+<div class="shop-h"><h1 style="font-size:32px">${s.q?'תוצאות עבור: '+esc(s.q):s.cat==='all'?'כל המוצרים':esc(catName(s.cat))}</h1>${!s.q&&s.cat!=='all'&&(CATS.find(c=>c.id===s.cat)||{}).intro?`<p class="cin">${esc(CATS.find(c=>c.id===s.cat).intro)}</p>`:''}</div>
 <div class="shop band" style="padding-top:12px"><aside class="side" id="side"><h3>קטגוריות</h3>
 <label><input type="radio" name="c" value="all" ${s.cat==='all'?'checked':''}> הכל</label>${LIVE().map(c=>`<label><input type="radio" name="c" value="${c.id}" ${s.cat===c.id?'checked':''}> ${esc(c.name)}</label>`).join('')}
 <h3>מחיר עד: <span id="mx" class="price">${nis(s.max)}</span></h3><input type="range" id="rng" min="10" max="${maxP}" step="5" value="${s.max}" aria-label="מחיר מקסימלי"></aside>
@@ -640,9 +640,18 @@ fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=norm
 /* Dec 16 2026: כרטיסיות, כפתורים וכותרת עליונה */
 .card .bd{gap:6px}.card h3,.lv .card h3,.nw .card h3,.grid .card h3{font-size:17px;font-weight:700;line-height:1.3}
 .card .price,.lv .card .price,.nw .card .price,.grid .card .price{font-size:16px;font-weight:400;line-height:1.4;margin-top:auto}.card .btn{margin-top:4px}
-@media(max-width:760px){.card h3,.lv .card h3,.nw .card h3,.grid .card h3{font-size:15.5px}.card .price,.lv .card .price,.nw .card .price,.grid .card .price{font-size:15px}}
+@media(max-width:760px){.card h3,.lv .card h3,.nw .card h3,.grid .card h3{font-size:15.5px}.card .price,.lv .card .price,.nw .card .price,.grid .card .price{font-size:14px}}
 .cats a{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 8px}@media(max-width:760px){.cats a{padding:8px 4px}}
 @media(min-width:901px){.soc{display:none}}
+.lv>:first-child{margin-inline-start:auto}.lv>:last-child{margin-inline-end:auto}
+.grid{display:flex;flex-wrap:wrap;justify-content:center}.grid>.card{flex:0 0 calc((100% - 54px)/4)}.grid>.empty{flex:1 0 100%}
+@media(max-width:1100px){.grid>.card{flex-basis:calc((100% - 36px)/3)}}@media(max-width:760px){.grid{gap:10px}.grid>.card{flex-basis:calc((100% - 10px)/2)}}
+.rv{align-items:stretch}.rvb{display:flex;flex-direction:column}.rvb figcaption{margin-top:auto;padding-top:10px}
+.bn.one .tx{text-align:center;align-items:center}
+.ig .tx{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}.ig .btn{align-self:center;margin-top:6px}@media(min-width:821px){.ig{grid-template-columns:1fr 1.7fr}}
+footer .g{text-align:center}.shop-h{text-align:center}.shop-h .cin{margin-inline:auto}
+@media(max-width:760px){.hw-l{text-align:center}.hw-b{display:block}.hw-c{margin:0 auto 10px}}
+.trust{gap:36px}.trust>div,.trust>div:first-child{border:0;padding:0 6px}.trust h3{margin-top:10px}.trust p{margin-top:4px}@media(max-width:700px){.trust{gap:34px 22px}}
 .card{padding:10px 10px 0}.card .im{border-radius:10px;overflow:hidden}.card .hrt{top:16px;right:16px}.card .tag{top:18px;left:18px}.st{margin-bottom:30px}
 @media(max-width:760px){.card,.lv .card,.nw .card{padding:8px 8px 0}.card .hrt{top:12px;right:12px}.lv .card .bd,.nw .card .bd,.grid .card .bd{padding:8px 0 10px}.st{margin-bottom:24px}}
 .rvb{padding:26px 20px 14px}.rvb::before{top:8px;right:16px;line-height:1;font-size:38px;height:22px;overflow:visible}.rvb blockquote{padding-top:12px}.rvb blockquote::after{content:"”";position:absolute;left:18px;bottom:-8px;font:700 38px/1 Heebo,Arial,sans-serif;color:var(--pink)}
@@ -650,9 +659,9 @@ fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=norm
 .btn:active,header .ic:active,.fso a:active,.cats a:active .cc{background:#111!important;color:#f3a9ba!important}.cats a:active .cc svg{color:#f3a9ba!important}
 .btn.ghost:active{background:#f3a9ba!important;color:#000!important}
 @media(hover:hover){
-.btn:hover,header .ic:hover,footer .fso a:hover,.cats a:hover .cc,.fcc:hover .fct em{background:#111!important;color:#f3a9ba!important}.cats a:hover .cc svg{color:#f3a9ba!important}
+.btn:hover,header .ic:hover,footer .fso a:hover,.cats a:hover .cc,.fcc:hover .fct em,.bnd button:hover,.tabs .tb button.on:hover{opacity:1;background:#111!important;color:#f3a9ba!important}.cats a:hover .cc svg{color:#f3a9ba!important}
 .btn.ghost:hover,.arr:hover,.card .hrt:hover,.qty button:hover,.tabs .tb button:not(.on):hover,.sbox button:hover,.a11y>button:hover,.pn .x:hover,.lch-x:hover{background:#f3a9ba!important;color:#000!important}
-.qty button,.sbox button{border-radius:50%}
+.qty button,.sbox button{border-radius:50%}[data-rm]:hover{color:var(--pinkD)!important;text-decoration:underline}
 .wa:hover{background:#fff}.wa:hover svg{fill:#25d366}
 }
 </style>
