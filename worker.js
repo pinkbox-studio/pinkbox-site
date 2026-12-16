@@ -9,7 +9,7 @@ const PAGES = {
   contact: 'צור קשר', terms: 'תקנון ותנאי שימוש', shipping: 'משלוחים והחזרות', privacy: 'מדיניות פרטיות',
   access: 'הצהרת נגישות', wishlist: 'רשימת המשאלות', checkout: 'קופה', thanks: 'תודה על ההזמנה', account: 'החשבון שלי'
 };
-const NOINDEX = new Set(['search', 'wishlist', 'checkout', 'thanks', 'account']);
+const NOINDEX = new Set(['search', 'wishlist', 'checkout', 'thanks', 'account', 'terms', 'privacy', 'access']);
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pid = n => { let h = 5381; for (const c of String(n)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
@@ -68,7 +68,7 @@ function homeBody({ products, cats, pages }) {
 function sitemap({ products, cats }) {
   const live = cats.filter(c => products.some(p => p.cat === c.id));
   const urls = ['/', '/shop', ...live.map(c => '/c/' + c.id), ...products.map(p => '/p/' + p.id),
-    ...['groups', 'about', 'faq', 'contact', 'shipping', 'terms', 'privacy', 'access'].map(k => '/' + k)];
+    ...['groups', 'about', 'faq', 'contact', 'shipping'].map(k => '/' + k)];
   const body = urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
     { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
