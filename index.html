@@ -6,11 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(location.protocol==='http:'&&location.hostname!=='localhost')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0R3R3B7XML"></script>
+<script>/* pinkme=1: בעלת האתר לא נספרת בנתוני הביקורים; pinkme=0: חזרה לספירה */
+window.PB_ME=(function(){var m=/[?&]pinkme=([01])/.exec(location.search),c=/(?:^|;\s*)pb_me=1/.test(document.cookie),l=false;try{if(m)m[1]==='1'?localStorage.setItem('pb-me','1'):localStorage.removeItem('pb-me');l=localStorage.getItem('pb-me')==='1'}catch(e){}return m?m[1]==='1':c||l})();
+if(!PB_ME){var gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id=G-0R3R3B7XML';document.head.appendChild(gs)}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0R3R3B7XML');
 function track(n,o){try{gtag('event',n,Object.assign({currency:'ILS'},o||{}))}catch(e){}try{window.clarity&&clarity('event',n)}catch(e){}}</script>
 <!-- Microsoft Clarity -->
-<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zt3zyzl2ys");</script>
+<script>if(!PB_ME)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zt3zyzl2ys");</script>
 <title>Pink Box - פינק בוקס | מתנות ומארזים מעוצבים בהתאמה אישית</title>
 <meta name="description" content="פינק בוקס - מתנות, מארזים ומוצרים מעוצבים בעבודת יד ובהתאמה אישית: מדבקות, מחזיקי מפתחות, כוסות ובקבוקים, מתנות לצוות החינוכי, לילדים ולחגים. משלוחים לכל הארץ ואיסוף עצמי מרמת גן.">
 <link rel="canonical" href="https://pinkbox.co.il/">
@@ -583,6 +585,7 @@ const k2p=k=>k==='home'?'/':k.startsWith('p-')?'/p/'+k.slice(2):k.startsWith('ca
 const p2k=path=>{const a=decodeURI(path).replace(/\/+$/,'').split('/').filter(Boolean);if(!a.length)return 'home';if(a[0]==='p'&&a[1])return 'p-'+a[1];if(a[0]==='c'&&a[1])return 'cat-'+a[1];return a[0]};
 const K=()=>p2k(location.pathname);
 const go=k=>{const u=k2p(k);if(location.pathname!==u)history.pushState(null,'',u);route()};
+if(/[?&]pinkme=[01]/.test(location.search)){history.replaceState(null,'',location.pathname);toast(PB_ME?'מעולה, הכניסות שלך מהדפדפן הזה לא נספרות':'הכניסות מהדפדפן הזה נספרות שוב');const e=$('#toast');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),9000)}
 {const h=location.hash.slice(1);if(h&&h!=='view'&&(h==='home'||/^(p|cat)-/.test(h)||ROUTES.includes(h)||(typeof PAGES!=='undefined'&&PAGES[h])))history.replaceState(null,'',k2p(h))}
 const fixLinks=(root=document)=>root.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h&&h!=='view')a.setAttribute('href',k2p(h))});
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||/^\/(admin|img|data)\//.test(u.pathname)||/\.[a-z0-9]{2,5}$/i.test(u.pathname))return;if(u.hash&&u.pathname===location.pathname&&!u.hash.match(/^#(p|cat)-/))return;e.preventDefault();go(p2k(u.pathname))});

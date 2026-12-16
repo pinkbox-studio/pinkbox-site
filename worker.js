@@ -144,7 +144,11 @@ export default {
       };
     } else if (path === '/') {
       return new Response(D.html.replace('<main id="view" tabindex="-1"></main>', () => `<main id="view" tabindex="-1">${homeBody(D)}</main>`), {
-        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' }
+        headers: {
+          'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate',
+          // קישור לבעלת האתר: ‎/?pinkme=1 - הביקורים שלה לא נספרים (עוגייה מהשרת מחזיקה יותר זמן בספארי)
+          ...(/^[01]$/.test(url.searchParams.get('pinkme') || '') ? { 'cache-control': 'no-store', 'Set-Cookie': `pb_me=1; Max-Age=${url.searchParams.get('pinkme') === '1' ? 34560000 : 0}; Path=/; Secure; SameSite=Lax` } : {})
+        }
       });
     }
     if (!page) { status = 404; page = { title: `הדף לא נמצא | ${SN}`, path, noindex: true }; }
