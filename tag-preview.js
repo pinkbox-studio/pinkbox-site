@@ -18,7 +18,7 @@ const rtl=/[\u0590-\u05ff]/.test(name);let ch=[...name];
 if(rtl){ch=ch.reverse();for(let i=0;i<ch.length;i++){let j=i;while(j<ch.length&&/[0-9A-Za-z]/.test(ch[j]))j++;if(j>i+1)ch.splice(i,j-i,...ch.slice(i,j).reverse());i=Math.max(i,j)}}
 let cx=0;const pos=ch.map(c=>{let w=2;if(c!==' '){const m=E('text',F,g,c);w=m.getComputedTextLength();m.remove()}const r=[c,cx];cx+=w+17;return r});
 const W=cx-17;const X=(y,o,par)=>pos.forEach(([c,x])=>{if(c!==' ')E('text',{...F,...o,x:x-W/2,y},par||g,c)});
-const R=W/2+34,rx=R,q=1,ry=-72;
+const R=W/2+34,rx=rtl?R:-R,q=rtl?1:-1,ry=-72;
 const ring=E('g',{fill:'none',stroke:'#8d8f94'},g);
 const sg=E('g',{filter:U('sh')},g);
 const base=(dy,c)=>{X(dy,{fill:c,stroke:c,'stroke-width':48},sg);E('circle',{cx:rx,cy:ry+dy,r:24,fill:c},sg);E('path',{d:`M${rx-q*40} ${ry+dy+22}L${rx} ${ry+dy}`,stroke:c,'stroke-width':40,'stroke-linecap':'round'},sg)};
