@@ -295,7 +295,7 @@ const STORE={
  copyNote:"כל העיצובים, התמונות והתכנים באתר הם יצירה מקורית של פינק בוקס ומוגנים בזכויות יוצרים. אין להעתיק, לשכפל, לצלם, להפיץ או לעשות בהם כל שימוש ללא אישור בכתב.",
  shipping:[
   {id:"pickup",name:"איסוף עצמי מרמת גן",note:"ללא עלות, בתיאום מראש",price:0},
-  {id:"mail",name:"דואר רשום עם מספר מעקב",note:"לחבילות קטנות",price:30},
+  {id:"mail",name:"דואר רשום עם מספר מעקב",note:"לחבילות קטנות ולא שבירות",price:30},
   {id:"courier",name:"משלוח עד הדלת",note:"שליח לכל הארץ",price:60}
  ],
  pay:{bit:{name:"ביט"},paybox:{name:"פייבוקס"},bank:{name:"העברה בנקאית"}}
@@ -505,18 +505,20 @@ function renderCart(){const n=cart.reduce((s,i)=>s+i.q,0);$('#cartN').textConten
 $('#cartBody').innerHTML=cart.length?cartLines(true)+`<div class="tot"><span>סה״כ ביניים</span><span>${nis(subtotal())}</span></div>${STORE.freeShip?`<p class="fs">${subtotal()>=STORE.freeShip?'🎉 ההזמנה שלך זכאית למשלוח חינם!':`עוד ${nis(STORE.freeShip-subtotal())} למשלוח חינם`}</p><div class="fsb"><i style="width:${Math.min(100,Math.round(subtotal()/STORE.freeShip*100))}%"></i></div>`:''}${subtotal()<STORE.minOrder?`<p class="fs mino">מינימום הזמנה באתר ${STORE.minOrder} ₪ - חסרים עוד ${nis(STORE.minOrder-subtotal())}</p><span class="btn" style="width:100%;opacity:.45;cursor:not-allowed" aria-disabled="true">לקופה</span>`:`<a class="btn" style="width:100%" href="#checkout">לקופה</a>`}<p style="text-align:center"><button class="btn ghost" data-close>להמשך קנייה</button></p>`:'<p class="empty">הסל ריק כרגע</p><a class="btn" style="width:100%" href="#shop" data-close>לכל המוצרים</a>';fixLinks($('#cartBody'))}
 
 /* --- קופה --- */
+const SHIP_NOTE={mail:'המשלוח בדואר רשום נתון לאישור סופי שלנו בוואטסאפ, לפני התשלום. אם נראה שהפריטים גדולים או עדינים מדי לדואר רשום, נציע משלוח עד הדלת או איסוף עצמי.',courier:'המשלוח נתון לאישור סופי שלנו בוואטסאפ, לפני התשלום.'};
 function checkout(){if(!cart.length){V.innerHTML='<div class="wrap band"><p class="empty">הסל ריק</p><p style="text-align:center"><a class="btn" href="#shop">לכל המוצרים</a></p></div>';return}
 const sp=x=>(x.id!=='pickup'&&subtotal()>=STORE.freeShip)?0:x.price;track('begin_checkout',{value:subtotal(),items:cart.map(i=>{const p=P.find(x=>x.id===i.id)||{id:i.id,name:'',cat:''};return it(p,i.q,i.price)})});
+const nm=[...new Set(cart.map(i=>P.find(x=>x.id===i.id)).filter(p=>p&&p.nomail).map(p=>p.name))],off=s=>s.id==='mail'&&nm.length>0;
 const d=ld('pb-cust',{});
 V.innerHTML=`<div class="wrap band"><h1 style="font-size:32px">קופה</h1><form class="co" id="cf" novalidate data-clarity-mask="true"><div class="box">
 <h3 style="font-weight:700">פרטי המזמין/ה</h3><div class="f2"><label>שם מלא<input class="in" name="name" required value="${esc(d.name)}" autocomplete="name"></label><label>טלפון<input class="in" name="phone" type="tel" required value="${esc(d.phone)}" autocomplete="tel"></label><label>אימייל (לא חובה)<input class="in" name="email" type="email" value="${esc(d.email)}" autocomplete="email"></label></div>
-<h3 style="margin-top:20px;font-weight:700">איך לקבל את ההזמנה?</h3>${STORE.shipping.map((s,i)=>`<label class="opt"><input type="radio" name="ship" value="${s.id}" ${i===0?'checked':''}><span><b>${esc(s.name)}</b> - <span class="price">${sp(s)?nis(sp(s)):'ללא עלות'}</span><small>${esc(s.note)}${s.price&&!sp(s)?' - משלוח חינם בהזמנה מעל '+STORE.freeShip+' ₪':''}</small></span></label>`).join('')}
+<h3 style="margin-top:20px;font-weight:700">איך לקבל את ההזמנה?</h3>${STORE.shipping.map((s,i)=>`<label class="opt"${off(s)?' style="opacity:.6;cursor:not-allowed"':''}><input type="radio" name="ship" value="${s.id}" ${i===0?'checked':''}${off(s)?' disabled':''}><span><b>${esc(s.name)}</b> - <span class="price">${sp(s)?nis(sp(s)):'ללא עלות'}</span><small>${off(s)?'לא זמין להזמנה הזו, כי יש בה מוצר שביר: '+nm.map(esc).join(', '):esc(s.note)+(s.price&&!sp(s)?' - משלוח חינם בהזמנה מעל '+STORE.freeShip+' ₪':'')}</small></span></label>`).join('')}<p class="fs" id="shn" role="status" hidden></p>
 <div id="addr" hidden><div class="f2"><label>עיר<input class="in" name="city" value="${esc(d.city)}"></label><label>רחוב ומספר<input class="in" name="street" value="${esc(d.street)}"></label></div></div>
 <h3 style="margin-top:20px;font-weight:700">אמצעי תשלום מועדף</h3>${Object.entries(STORE.pay).map(([k,v],i)=>`<label class="opt"><input type="radio" name="pay" value="${k}" ${i===0?'checked':''}><span><b>${esc(v.name)}</b><small>התשלום רק אחרי שנאשר את ההזמנה בוואטסאפ</small></span></label>`).join('')}
 <label class="f1" style="margin-top:14px">הערות להזמנה<textarea class="in" name="notes" maxlength="400"></textarea></label>
 <label class="chk" style="margin-top:14px"><input type="checkbox" name="ok"> קראתי ואני מסכים/ה <a href="#terms">לתקנון</a></label><p class="err" id="er" role="alert"></p></div>
 <div class="box sum" style="position:sticky;top:170px"><h3 style="font-weight:700">ההזמנה שלך</h3>${cartLines(false)}<div class="l"><span>סה״כ מוצרים</span><span>${nis(subtotal())}</span></div><div class="l"><span>משלוח</span><span id="shp"></span></div><div class="tot"><span>סה״כ</span><span id="gt"></span></div>${subtotal()<STORE.minOrder?`<p class="fs mino">מינימום הזמנה באתר ${STORE.minOrder} ₪ (לא כולל משלוח)</p>`:''}<button class="btn" style="width:100%">שליחת ההזמנה</button></div></form></div>`;
-const f=$('#cf');const up=()=>{const s=STORE.shipping.find(x=>x.id===f.ship.value);$('#shp').textContent=sp(s)?nis(sp(s)):'ללא עלות';$('#gt').textContent=nis(subtotal()+sp(s));$('#addr').hidden=s.id==='pickup'};up();f.onchange=up;
+const f=$('#cf');const up=()=>{const s=STORE.shipping.find(x=>x.id===f.ship.value);$('#shp').textContent=sp(s)?nis(sp(s)):'ללא עלות';$('#gt').textContent=nis(subtotal()+sp(s));$('#addr').hidden=s.id==='pickup';const n=SHIP_NOTE[s.id]||'',e=$('#shn');e.hidden=!n;if(e.textContent!==n)e.textContent=n};up();f.onchange=up;
 f.onsubmit=e=>{e.preventDefault();const s=STORE.shipping.find(x=>x.id===f.ship.value);let m='';
 if(subtotal()<STORE.minOrder)m=`מינימום הזמנה באתר ${STORE.minOrder} ₪`;else if(!f.name.value.trim())m='נא למלא שם';else if(!/^0\d{8,9}$/.test(f.phone.value.replace(/\D/g,'')))m='נא למלא מספר טלפון תקין';else if(s.id!=='pickup'&&(!f.city.value.trim()||!f.street.value.trim()))m='נא למלא כתובת למשלוח';else if(!f.ok.checked)m='יש לאשר את התקנון';
 $('#er').textContent=m;if(m)return;

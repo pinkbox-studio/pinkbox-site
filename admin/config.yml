@@ -56,6 +56,7 @@ collections:
                   - {label: אירועים, value: events}
                   - {label: שאר המוצרים, value: more}
               - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
+              - {label: "מוצר שביר - לא נשלח בדואר רשום", name: nomail, widget: boolean, default: false, required: false}
               - {label: הדמיה חיה, name: live, widget: hidden, required: false}
               - {label: מינימום יחידות להזמנה (לא חובה), name: min, widget: number, value_type: int, min: 1, required: false}
               - {label: המחיר הוא לאות (קליקר שם), name: perLetter, widget: boolean, required: false, default: false}
