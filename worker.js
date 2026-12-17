@@ -13,6 +13,7 @@ const NOINDEX = new Set(['search', 'wishlist', 'checkout', 'thanks', 'account', 
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pid = n => { let h = 5381; for (const c of String(n)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const inCat = (p, c) => p.cat === c || (p.cats2 || []).includes(c);
 const cut = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length <= 155 ? t : t.slice(0, 153).replace(/\s+\S*$/, '') + '…'; };
 const abs = src => SITE + '/' + encodeURI(String(src).replace(/^\//, ''));
 
@@ -57,7 +58,7 @@ const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name
 // דף הבית כפי שגוגל מקבל אותו, עוד לפני שהסקריפט רץ: אותה כותרת, קטגוריות ומוצרים שרואים באתר
 function homeBody({ products, cats, pages }) {
   const h = pages.home || {};
-  const live = cats.filter(c => products.some(p => p.cat === c.id));
+  const live = cats.filter(c => products.some(p => inCat(p, c.id)));
   const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}</span></div></article>`;
   return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
 <div class="ph">${h.img || ''}</div></section>
@@ -66,7 +67,7 @@ function homeBody({ products, cats, pages }) {
 }
 
 function sitemap({ products, cats }) {
-  const live = cats.filter(c => products.some(p => p.cat === c.id));
+  const live = cats.filter(c => products.some(p => inCat(p, c.id)));
   const urls = ['/', '/shop', ...live.map(c => '/c/' + c.id), ...products.map(p => '/p/' + p.id),
     ...['groups', 'about', 'faq', 'contact', 'shipping'].map(k => '/' + k)];
   const body = urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n');
@@ -127,7 +128,7 @@ export default {
       }
     } else if (parts[0] === 'c' && parts[1]) {
       const c = D.cats.find(x => x.id === parts[1]);
-      const ps = c ? D.products.filter(p => p.cat === c.id) : [];
+      const ps = c ? D.products.filter(p => inCat(p, c.id)) : [];
       if (c && ps.length) page = {
         title: `${c.seo || c.name} | ${SN}`, desc: c.intro, path: '/c/' + c.id, image: ps[0].images[0] ? abs(ps[0].images[0]) : null,
         ld: [crumbs([['דף הבית', '/'], [c.name, '/c/' + c.id]]), {

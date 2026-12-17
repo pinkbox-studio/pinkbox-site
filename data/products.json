@@ -90,6 +90,7 @@
    "name": "עט עם הקדשה - מזכרת לאירועים",
    "seo": "עט עם הקדשה בחריטה - מזכרת לאורחים",
    "cat": "events",
+   "cats2": ["staff"],
    "price": 25,
    "images": [
     "img/products/pen_holo_pink2.webp"

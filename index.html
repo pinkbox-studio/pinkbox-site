@@ -457,7 +457,7 @@ V.insertAdjacentHTML('beforeend',`${REVIEWS.length?`<section class="band rv-s"><
 
 /* --- חנות --- */
 function shop(){const s=shopState,maxP=Math.max(...P.map(p=>p.price));if(!s.max)s.max=maxP;
-let list=P.filter(p=>(s.cat==='all'||p.cat===s.cat)&&p.price<=s.max&&(!s.q||(p.name+p.desc).includes(s.q)));
+let list=P.filter(p=>(s.cat==='all'||inCat(p,s.cat))&&p.price<=s.max&&(!s.q||(p.name+p.desc).includes(s.q)));
 if(s.sort==='low')list.sort((a,b)=>a.price-b.price);if(s.sort==='high')list.sort((a,b)=>b.price-a.price);if(s.sort==='new')list.sort((a,b)=>b.n-a.n);
 V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית</a> / <a href="#shop">כל המוצרים</a>${s.cat!=='all'?' / '+esc(catName(s.cat)):''}</div>
 <div class="shop-h"><h1 style="font-size:32px">${s.q?'תוצאות עבור: '+esc(s.q):s.cat==='all'?'כל המוצרים':esc(catName(s.cat))}</h1>${!s.q&&s.cat!=='all'&&(CATS.find(c=>c.id===s.cat)||{}).intro?`<p class="cin">${esc(CATS.find(c=>c.id===s.cat).intro)}</p>`:''}</div>
@@ -466,7 +466,7 @@ V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית
 <h3>מחיר עד: <span id="mx" class="price">${nis(s.max)}</span></h3><input type="range" id="rng" min="10" max="${maxP}" step="5" value="${s.max}" aria-label="מחיר מקסימלי"></aside>
 <div><div class="bar"><span style="color:var(--mute)">מציג ${list.length} מוצרים</span><span style="display:flex;gap:8px"><button class="btn ghost filt" id="filtB">סינון</button>
 <select id="srt" aria-label="מיון" style="width:auto"><option value="def">מומלצים</option><option value="new">החדשים ביותר</option><option value="low">מהזול ליקר</option><option value="high">מהיקר לזול</option></select></span></div>
-<div class="grid">${list.map(card).join('')||(s.cat!=='all'&&!s.q&&!P.some(p=>p.cat===s.cat)?`<p class="empty">מוצרים לקטגוריה הזו יעלו בקרוב 💗<br>מחפשים משהו מיוחד? <a href="${wa('היי, אני מחפשת מוצר')}">פנו אלינו בוואטסאפ</a></p>`:'<p class="empty">לא נמצאו מוצרים. נסו לשנות את הסינון.</p>')}</div></div></div></div>`;
+<div class="grid">${list.map(card).join('')||(s.cat!=='all'&&!s.q&&!P.some(p=>inCat(p,s.cat))?`<p class="empty">מוצרים לקטגוריה הזו יעלו בקרוב 💗<br>מחפשים משהו מיוחד? <a href="${wa('היי, אני מחפשת מוצר')}">פנו אלינו בוואטסאפ</a></p>`:'<p class="empty">לא נמצאו מוצרים. נסו לשנות את הסינון.</p>')}</div></div></div></div>`;
 $('#srt').value=s.sort;$('#srt').onchange=e=>{s.sort=e.target.value;shop()};
 $('#side').onchange=e=>{if(e.target.name==='c'){s.cat=e.target.value;s.q='';shop()}};
 $('#rng').oninput=e=>{s.max=+e.target.value;$('#mx').textContent=nis(s.max)};$('#rng').onchange=()=>shop();
@@ -601,7 +601,8 @@ new MutationObserver(()=>reveal(V)).observe(V,{childList:true,subtree:true});
 const setMeta=(t,d)=>{document.title=t;const m=document.querySelector('meta[name=description]');if(m&&d)m.setAttribute('content',d);const c=document.querySelector('link[rel=canonical]');if(c)c.setAttribute('href','https://pinkbox.co.il'+location.pathname)};
 const cut=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length<=155?t:t.slice(0,153).replace(/\s+\S*$/,'')+'…'};
 if(!(K()==='home'&&V.querySelector('[data-ssr]')))V.innerHTML='<p class="empty">טוען…</p>';
-const LIVE=()=>CATS.filter(c=>P.some(p=>p.cat===c.id));
+const inCat=(p,c)=>p.cat===c||(p.cats2||[]).includes(c);
+const LIVE=()=>CATS.filter(c=>P.some(p=>inCat(p,c.id)));
 function buildNav(){$('#nav').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.nav||c.name])].map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
 $('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#wishlist">רשימת המשאלות שלי<span>›</span></a></li><li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;fixLinks();}
 fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=normalize(d.products);cart=cart.filter(i=>P.some(p=>p.id===i.id))}).catch(()=>{}).finally(()=>{buildNav();renderCart();route()});

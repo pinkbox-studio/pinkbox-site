@@ -39,6 +39,22 @@ collections:
                   - {label: מתנות לגבר, value: men}
                   - {label: אירועים, value: events}
                   - {label: שאר המוצרים, value: more}
+              - label: קטגוריות נוספות (לא חובה)
+                name: cats2
+                widget: select
+                multiple: true
+                required: false
+                hint: המוצר יופיע גם בקטגוריות האלה
+                options:
+                  - {label: מדבקות ומיתוג, value: stickers}
+                  - {label: מחזיקי מפתחות, value: keychains}
+                  - {label: "כוסות, בקבוקים וספלים", value: cups}
+                  - {label: מתנות לחגים, value: holidays}
+                  - {label: מתנות לצוות החינוכי, value: staff}
+                  - {label: מתנות לילדים, value: kids}
+                  - {label: מתנות לגבר, value: men}
+                  - {label: אירועים, value: events}
+                  - {label: שאר המוצרים, value: more}
               - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
               - {label: מינימום יחידות להזמנה (לא חובה), name: min, widget: number, value_type: int, min: 1, required: false}
               - {label: המחיר הוא לאות (קליקר שם), name: perLetter, widget: boolean, required: false, default: false}
