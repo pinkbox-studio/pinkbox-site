@@ -94,6 +94,7 @@ collections:
                       - {label: כמות נפרדת לכל אפשרות (למשל כמה מכל ספרה), value: split}
                   - {label: כותרת השדה, name: l, widget: string, hint: "למשל: שם הילד/ה"}
                   - {label: אפשרויות לבחירה, name: o, widget: string, required: false, hint: "לשדה מסוג בחירה, מפרידים בפסיק: ורוד, סגול, תכלת. בשדה טקסט קצר אפשר לתת משפטים מוכנים: מזל טוב {שם}, {שם} בת {גיל}"}
+                  - {label: "דוגמה באפור בתוך השדה (לטקסט קצר)", name: ph, widget: string, required: false}
                   - {label: אורך מקסימלי לטקסט (תווים), name: max, widget: number, value_type: int, min: 1, required: false}
                   - {label: "מופיע רק כשבוחרים (לשדה טקסט קצר)", name: when, widget: string, required: false, hint: "כותבים בדיוק את האפשרות מהרשימה, למשל: גיל"}
                   - {label: "שדה מספר בלבד", name: num, widget: boolean, default: false, required: false}
