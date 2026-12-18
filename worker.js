@@ -56,6 +56,8 @@ const crumbs = items => ({
 const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name)}</a> - ${esc(p.price)} ₪</li>`).join('')}</ul>`;
 
 // דף הבית כפי שגוגל מקבל אותו, עוד לפני שהסקריפט רץ: אותה כותרת, קטגוריות ומוצרים שרואים באתר
+// אותו מוצר בשתי קטגוריות (שדה twin) מופיע פעם אחת ברשימות של כל המוצרים, כמו באתר
+const uniq = L => { const seen = new Set(); return L.filter(p => !p.twin || (!seen.has(p.twin) && seen.add(p.twin))).map(p => p.twin ? { ...p, name: p.name.split(' - ')[0] } : p); };
 function homeBody({ products, cats, pages }) {
   const h = pages.home || {};
   const live = cats.filter(c => products.some(p => inCat(p, c.id)));
@@ -63,7 +65,7 @@ function homeBody({ products, cats, pages }) {
   return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
 <div class="ph">${h.img || ''}</div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${live.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
-<section class="band"><div class="wrap"><div class="st"><h2>המוצרים שלנו</h2></div><div class="grid">${products.map(card).join('')}</div></div></section></div>`;
+<section class="band"><div class="wrap"><div class="st"><h2>המוצרים שלנו</h2></div><div class="grid">${uniq(products).map(card).join('')}</div></div></section></div>`;
 }
 
 function sitemap({ products, cats }) {
@@ -141,7 +143,7 @@ export default {
       const k = parts[0];
       page = {
         title: `${(D.pages[k] || {}).title || PAGES[k]} | ${SN}`, desc: (D.pages[k] || {}).desc, path: '/' + k, noindex: NOINDEX.has(k),
-        body: k === 'shop' ? `<div class="wrap"><h1>כל המוצרים</h1>${cardList(D.products)}</div>` : (D.pages[k] || {}).body || ''
+        body: k === 'shop' ? `<div class="wrap"><h1>כל המוצרים</h1>${cardList(uniq(D.products))}</div>` : (D.pages[k] || {}).body || ''
       };
     } else if (path === '/') {
       return new Response(D.html.replace('<main id="view" tabindex="-1"></main>', () => `<main id="view" tabindex="-1">${homeBody(D)}</main>`), {
