@@ -123,7 +123,7 @@ export default {
           }, crumbs([['דף הבית', '/'], ...(cat ? [[cat.name, '/c/' + cat.id]] : []), [p.name, '/p/' + p.id]])],
           body: `<div class="wrap"><nav class="crumbs"><a href="/">דף הבית</a>${cat ? ` / <a href="/c/${cat.id}">${esc(cat.name)}</a>` : ''}</nav>
 <h1>${esc(p.name)}</h1>${p.images.map(src => `<img src="/${encodeURI(src)}" alt="${esc(p.name)}" width="600" height="600" style="max-width:100%;height:auto">`).join('')}
-<p>${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.bulkPrice ? ` · מעל ${esc(p.bulkOver)} יחידות: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p></div>`
+<p>${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.bulkPrice ? ` · מ־${esc(p.bulkFrom)} יחידות ומעלה: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p></div>`
         };
       }
     } else if (parts[0] === 'c' && parts[1]) {
