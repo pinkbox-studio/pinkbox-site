@@ -25,7 +25,7 @@ async function load(env, url) {
   ]);
   const html = await ir.text();
   let products = [];
-  try { products = ((await dr.json()).products || []).filter(p => p && p.name && p.show !== false).map(p => ({ ...p, id: pid(p.name), images: (p.images || []).filter(Boolean) })); } catch (e) {}
+  try { products = ((await dr.json()).products || []).filter(p => p && p.name && p.show !== false).map(p => ({ ...p, id: p.pid || pid(p.name), images: (p.images || []).filter(Boolean) })); } catch (e) {}
   const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"(?:,seo:"([^"]*)")?/g)].map(m => ({ id: m[1], intro: m[2], name: m[3], seo: m[4] }));
   let pages = {};
   try { pages = await pr.json(); } catch (e) {}
