@@ -1299,6 +1299,7 @@
    "seo": "תמונת AI מגנטית לילדים - מתנה ליום הולדת, לחג ולסוף השנה",
    "cat": "kids",
    "price": 15,
+   "min": 10,
    "images": [
     "img/products/ai_magnet_photo_v2_w.webp"
    ],
