@@ -94,7 +94,6 @@ collections:
                       - {label: עיגולי צבעים (למשל ורוד ולבן), value: colors}
                       - {label: תיבת סימון לתוספת (למשל מדבקת מיתוג), value: check}
                       - {label: כמות נפרדת לכל אפשרות (למשל כמה מכל ספרה), value: split}
-                      - {label: "כמה עיצובים שונים (תוספת מחיר חד־פעמית לכל עיצוב נוסף)", value: designs}
                   - {label: כותרת השדה, name: l, widget: string, hint: "למשל: שם הילד/ה"}
                   - {label: אפשרויות לבחירה, name: o, widget: string, required: false, hint: "לשדה מסוג בחירה, מפרידים בפסיק: ורוד, סגול, תכלת. בשדה טקסט קצר אפשר לתת משפטים מוכנים: מזל טוב {שם}, {שם} בת {גיל}"}
                   - {label: "דוגמה באפור בתוך השדה (לטקסט קצר)", name: ph, widget: string, required: false}
@@ -107,6 +106,7 @@ collections:
                   - {label: "שדה טקסט באנגלית בלבד", name: en, widget: boolean, default: false, required: false}
                   - {label: "גליטר מותר רק באחד מהשדות המסומנים כך", name: glit, widget: boolean, default: false, required: false}
                   - {label: תוספת מחיר (לתיבת סימון, או לכל אפשרות ברשימה חוץ מהראשונה), name: price, widget: number, value_type: float, min: 0, required: false}
+                  - {label: "תוספת חד־פעמית לכל נושא נוסף בסל (לשדה בחירה)", name: themeFee, widget: number, value_type: int, min: 0, required: false}
                   - {label: התוספת מוכפלת במספר שבחרו (למשל כמה שמות נוספים), name: each, widget: boolean, default: false, required: false}
                   - {label: "מחיר לכל אפשרות ברשימה (תוספת בש״ח, מופרד בפסיק, לפי הסדר)", name: prices, widget: string, required: false, hint: "לדוגמה: 0, 0, 30, 10, 40"}
                   - {label: הרשימה הזו קובעת כמה שמות נוספים יש (תוספת צבע מיוחד מוכפלת בהם), name: names, widget: boolean, default: false, required: false}
