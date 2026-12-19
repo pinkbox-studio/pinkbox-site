@@ -255,6 +255,7 @@
   },
   {
    "name": "קליקר שם",
+   "live": "nameclick",
    "seo": "קליקר עם שם - מחזיק מפתחות אותיות",
    "cat": "keychains",
    "price": 7,
