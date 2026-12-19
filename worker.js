@@ -61,7 +61,7 @@ const uniq = L => { const seen = new Set(); return L.filter(p => !p.twin || (!se
 function homeBody({ products, cats, pages }) {
   const h = pages.home || {};
   const live = cats.filter(c => products.some(p => inCat(p, c.id)));
-  const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}</span></div></article>`;
+  const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪</span></div></article>`;
   return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
 <div class="ph">${h.img || ''}</div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${live.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
@@ -125,7 +125,7 @@ export default {
           }, crumbs([['דף הבית', '/'], ...(cat ? [[cat.name, '/c/' + cat.id]] : []), [p.name, '/p/' + p.id]])],
           body: `<div class="wrap"><nav class="crumbs"><a href="/">דף הבית</a>${cat ? ` / <a href="/c/${cat.id}">${esc(cat.name)}</a>` : ''}</nav>
 <h1>${esc(p.name)}</h1>${p.images.map(src => `<img src="/${encodeURI(src)}" alt="${esc(p.name)}" width="600" height="600" style="max-width:100%;height:auto">`).join('')}
-<p>${esc(p.price)} ₪${p.perLetter ? ' לאות' : ''}${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.bulkPrice ? ` · מ־${esc(p.bulkFrom)} יחידות ומעלה${p.bulkSame ? ' באותו עיצוב, באותם צבעים ועם אותו משפט' : ''}: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p></div>`
+<p>${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.bulkPrice ? ` · מ־${esc(p.bulkFrom)} יחידות ומעלה${p.bulkSame ? ' באותו עיצוב, באותם צבעים ועם אותו משפט' : ''}: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p></div>`
         };
       }
     } else if (parts[0] === 'c' && parts[1]) {
