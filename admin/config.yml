@@ -94,8 +94,10 @@ collections:
                       - {label: עיגולי צבעים (למשל ורוד ולבן), value: colors}
                       - {label: תיבת סימון לתוספת (למשל מדבקת מיתוג), value: check}
                       - {label: כמות נפרדת לכל אפשרות (למשל כמה מכל ספרה), value: split}
+                      - {label: "אישור חובה - בוחרים משפט אחד (למשל הסכמת הורים)", value: agree}
                   - {label: כותרת השדה, name: l, widget: string, hint: "למשל: שם הילד/ה"}
                   - {label: אפשרויות לבחירה, name: o, widget: string, required: false, hint: "לשדה מסוג בחירה, מפרידים בפסיק: ורוד, סגול, תכלת. בשדה טקסט קצר אפשר לתת משפטים מוכנים: מזל טוב {שם}, {שם} בת {גיל}"}
+                  - {label: "הסבר קטן מעל האפשרויות (לאישור חובה)", name: hint, widget: string, required: false}
                   - {label: "דוגמה באפור בתוך השדה (לטקסט קצר)", name: ph, widget: string, required: false}
                   - {label: אורך מקסימלי לטקסט (תווים), name: max, widget: number, value_type: int, min: 1, required: false}
                   - {label: "מופיע רק כשבוחרים (לשדה טקסט קצר)", name: when, widget: string, required: false, hint: "כותבים בדיוק את האפשרות מהרשימה, למשל: גיל"}
