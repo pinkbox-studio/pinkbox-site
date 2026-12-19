@@ -1,9 +1,7 @@
 /* הדמיית קליקר שם חיה: כפתור לכל אות. גופן: Gan CLM, מקסים יורש, פרויקט כולמוס, רישיון GPL-2 (ראו /fonts/gan) */
 window.PBNameClick=(()=>{
 const COL={'שחור':'#2b2b2b','לבן':'#ffffff','ורוד':'#f07fa4','תכלת':'#7cc0f0','צהוב':'#ffd84d','ירוק':'#5cb877','סגול':'#a583d6','אדום':'#e0393e'};
-const MULTI=['תכלת','צהוב','סגול','ירוק','לבן'];
-/* "שחור ותכלת" = [בסיס ואותיות, כפתורים] */
-const parse=v=>{const m=(v||'').match(/^(\S+)\s+ו(\S+)$/);if(!m)return null;const b=COL['ו'+m[2]]?'ו'+m[2]:m[2];return COL[m[1]]&&COL[b]?[m[1],b]:null};
+const MULTI=['תכלת','צהוב','סגול','ירוק','לבן','ורוד'];
 const mix=(h,k,w)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k+(w||0)*(1-k)).toString(16).padStart(2,'0')).join('');
 const E=(n,a,p,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e};
 const font=new FontFace('Gan CLM',"url('/fonts/gan/ganclm_bold-webfont.woff') format('woff'),url('/fonts/gan/ganclm_bold-webfont.ttf') format('truetype')",{weight:'700'});
@@ -16,11 +14,11 @@ let uid=0;
 function make(box){const id='nc'+(++uid);
 box.innerHTML=`<svg viewBox="0 0 600 270" role="img" aria-label="הדמיה של קליקר השם" style="display:block;width:100%;height:auto"><defs><filter id="${id}" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="3" dy="10" stdDeviation="7" flood-color="#2a1f23" flood-opacity=".28"/></filter></defs><g></g></svg>`;
 const g=box.querySelector('svg>g');
-const render=(raw,combo)=>{g.textContent='';g.removeAttribute('transform');
+const render=(raw,bs,key)=>{g.textContent='';g.removeAttribute('transform');
 let ch=(raw||'').match(/[\u05D0-\u05EAa-zA-Z0-9]/g)||[...'שם'];
 /* עברית מימין לשמאל; רצף אנגלית/ספרות נשאר משמאל לימין */
 if(ch.some(c=>/[\u05D0-\u05EA]/.test(c))){ch=ch.reverse();for(let i=0;i<ch.length;i++){let j=i;while(j<ch.length&&/[0-9A-Za-z]/.test(ch[j]))j++;if(j>i+1)ch.splice(i,j-i,...ch.slice(i,j).reverse());i=Math.max(i,j)}}
-const two=parse(combo),B=COL[two?two[0]:'ורוד'],keys=ch.map((_,i)=>COL[two?two[1]:MULTI[i%MULTI.length]]);
+const B=COL[bs]||COL['ורוד'],ml=MULTI.filter(c=>c!==bs),keys=ch.map((_,i)=>/צבעוני/.test(key)?COL[ml[i%ml.length]]:COL[key]||COL['לבן']);
 const n=ch.length,x=i=>i*P,H=P+6,lo=mix(B,.78),rx=-P/2-13;
 const sq=(c,y,s,r,f,o,p)=>E('rect',{x:c-s/2,y:y-s/2,width:s,height:s,rx:r,fill:f,...o},p||g);
 const sh=E('g',{filter:`url("${location.href.split('#')[0]}#${id}")`},g);
@@ -39,6 +37,6 @@ for(let i=0;i<4;i++)E('ellipse',{cx:rx-4-i*3,cy:-16-i*19,rx:i%2?4:8,ry:13,fill:'
 const kx=rx-17,ky=-122;E('circle',{cx:kx,cy:ky,r:40,fill:'none',stroke:'#7d7f84','stroke-width':7},g);E('circle',{cx:kx,cy:ky,r:40,fill:'none',stroke:'#c9cbd0','stroke-width':2.5},g);
 const x0=kx-44,x1=x(n-1)+H/2,y0=ky-44,y1=H/2+22,k=Math.min(552/(x1-x0),236/(y1-y0));
 g.setAttribute('transform',`translate(${300-k*(x0+x1)/2} ${132-k*(y0+y1)/2}) scale(${k})`)};
-let last=['',''];ready.then(()=>render(...last));
-return(n,c)=>{last=[n,c];render(n,c)}}
-return{make,parse,COL}})();
+let last=['','',''];ready.then(()=>render(...last));
+return(n,b,k)=>{last=[n,b,k];render(n,b,k)}}
+return{make,COL}})();
