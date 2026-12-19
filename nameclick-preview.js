@@ -1,6 +1,6 @@
 /* הדמיית קליקר שם חיה: כפתור לכל אות. גופן: Gan CLM, מקסים יורש, פרויקט כולמוס, רישיון GPL-2 (ראו /fonts/gan) */
 window.PBNameClick=(()=>{
-const COL={'שחור':'#2b2b2b','לבן':'#ffffff','ורוד':'#f07fa4','תכלת':'#7cc0f0','צהוב':'#ffd84d','ירוק':'#5cb877','סגול':'#a583d6','אדום':'#e0393e','כחול ציאן':'#0086d6','טורקיז':'#35bdb8','חום':'#8a5a3c','בז׳':'#e3cfae'};
+const COL={'שחור':'#2b2b2b','לבן':'#ffffff','ורוד':'#f2a9c4','תכלת':'#8fcff0','כחול ציאן':'#0086d6','טורקיז':'#35bdb8','צהוב':'#ffd84d','ירוק':'#5cb877','סגול':'#a583d6','אדום':'#e0393e','חום':'#8a5a3c','בז׳':'#e3cfae'};
 const MULTI=['תכלת','צהוב','סגול','ירוק','לבן','ורוד'];
 const mix=(h,k,w)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k+(w||0)*(1-k)).toString(16).padStart(2,'0')).join('');
 const E=(n,a,p,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.appendChild(e);return e};
