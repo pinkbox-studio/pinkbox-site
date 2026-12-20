@@ -80,7 +80,7 @@ function sitemap({ products, cats }) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.hostname === 'www.pinkbox.co.il') return Response.redirect(SITE + url.pathname + url.search, 301);
+    if (url.hostname === 'www.pinkbox.co.il' && url.pathname !== '/BingSiteAuth.xml') return Response.redirect(SITE + url.pathname + url.search, 301);
     if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
     // דף "פותחים בקרוב" עד ההשקה. קישור סודי לבעלת האתר: ?open=pink2026
     if (Date.now() < LAUNCH) {
