@@ -640,7 +640,8 @@ $('#copy').innerHTML=`<p style="margin:0 0 6px">${esc(STORE.copyNote)}</p>© כ�
 (function(){const b=$('#waFloat'),q=document.createElement('div');q.className='waq';q.hidden=true;q.setAttribute('role','dialog');document.body.appendChild(q);
 const Q=[['עזרה בבחירת מתנה','אשמח לעזרה בבחירת מתנה 💗'],['צריך את זה עד תאריך מסוים, זה אפשרי?','צריך את זה עד תאריך מסוים, זה אפשרי? התאריך:'],['שאלה אחרת','יש לי שאלה:']];
 function fill(){const h=K(),pr=/^p-/.test(h)&&P.find(x=>x.id===h.slice(2));
-const L=Q.map(([t,m])=>[t,pr?`היי, שאלה לגבי: ${pr.name}\n${location.origin+location.pathname}\n\n${m}`:'היי, '+m]);
+const ct=h.startsWith('cat-')&&CATS.find(c=>c.id===h.slice(4)),h1=((V.querySelector('h1')||{}).textContent||'').trim(),pl=h==='home'?'מדף הבית':h==='shop'?'מדף כל המוצרים':ct?'מהקטגוריה '+ct.name:h1?'מהדף '+h1:'מהאתר';
+const L=Q.map(([t,m])=>[t,pr?`היי, שאלה לגבי המוצר: ${pr.name}\n${location.origin+location.pathname}\n\n${m}`:`היי, שאלה כללית (נשלחה ${pl})\n\n${m}`]);
 q.innerHTML=`<button class="x" aria-label="סגירה">×</button><h4>מתלבטים? נשמח לעזור 💗</h4><p>כתבו לנו בוואטסאפ ונחזור אליכם בהקדם</p>`+L.map(([t,m])=>`<a href="${wa(m)}" target="_blank" rel="noopener" data-q="${esc(t)}">${esc(t)}</a>`).join('');
 q.querySelector('.x').onclick=()=>q.hidden=true;q.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{track('wa_question',{q:a.dataset.q,product:pr?pr.name:''})}catch(e){}q.hidden=true})}
 b.addEventListener('click',e=>{e.preventDefault();if(q.hidden){fill();q.hidden=false}else q.hidden=true});
