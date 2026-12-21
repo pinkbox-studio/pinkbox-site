@@ -639,7 +639,7 @@ $('#fContact').innerHTML=`<a href="${wa('היי')}"><svg viewBox="0 0 24 24" ari
 $('#copy').innerHTML=`<p style="margin:0 0 6px">${esc(STORE.copyNote)}</p>© כל הזכויות שמורות ל־${esc(STORE.name)}`;$('#waFloat').href=wa('היי, יש לי שאלה');
 (function(){const b=$('#waFloat'),q=document.createElement('div');q.className='waq';q.hidden=true;q.setAttribute('role','dialog');document.body.appendChild(q);
 const G=[['עזרה בבחירת מתנה','היי, אשמח לעזרה בבחירת מתנה 💗'],['מתי הזמנה יכולה להגיע?','היי, אם אזמין עכשיו - מתי ההזמנה יכולה להגיע אליי?'],['הזמנה לקבוצה / ועד','היי, אשמח לפרטים על הזמנה לקבוצה / ועד'],['שאלה אחרת','היי, יש לי שאלה']];
-const PQ=[['מתי זה יכול להגיע אליי?','מתי זה יכול להגיע אליי?'],['מה בדיוק כלול במוצר?','מה בדיוק כלול במוצר?'],['אפשר לשנות צבע או עיצוב?','אפשר לשנות צבע או עיצוב?'],['יש הנחה לכמות?','יש הנחה לכמות?'],['שאלה אחרת','יש לי שאלה:']];
+const PQ=[['צריך את זה עד תאריך מסוים, זה אפשרי?','צריך את זה עד תאריך מסוים, זה אפשרי? התאריך:'],['יש לי בקשה שלא מופיעה באפשרויות','יש לי בקשה שלא מופיעה באפשרויות:'],['שאלה אחרת','יש לי שאלה:']];
 function fill(){const h=K(),pr=/^p-/.test(h)&&P.find(x=>x.id===h.slice(2));
 const L=pr?PQ.map(([t,m])=>[t,`היי, שאלה לגבי: ${pr.name}\n${location.origin+location.pathname}\n\n${m}`]):G;
 q.innerHTML=`<button class="x" aria-label="סגירה">×</button><h4>מתלבטים? נשמח לעזור 💗</h4><p>${pr?'בחרו שאלה על '+esc(pr.name)+' ונמשיך בוואטסאפ':'בחרו שאלה ונמשיך בוואטסאפ'}</p>`+L.map(([t,m])=>`<a href="${wa(m)}" target="_blank" rel="noopener" data-q="${esc(t)}">${esc(t)}</a>`).join('');
