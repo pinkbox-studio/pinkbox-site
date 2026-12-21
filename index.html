@@ -483,7 +483,7 @@ if(!r.length)r=run(x=>Q.every(w=>pre(x.n,w)||w.length>3&&x.n.some(y=>y.length>2&
 return r}
 /* --- חנות --- */
 function shop(){const s=shopState,maxP=Math.max(...P.map(p=>p.price));if(!s.max)s.max=maxP;
-let list=(s.q?find(s.q):P).filter(p=>(s.cat==='all'||inCat(p,s.cat))&&p.price<=s.max);if(s.cat==='all')list=uniq(list);
+let list=(s.q?find(s.q):P).filter(p=>(s.cat==='all'||inCat(p,s.cat))&&p.price<=s.max);if(s.cat==='all')list=grp(uniq(list));
 if(s.sort==='low')list.sort((a,b)=>a.price-b.price);if(s.sort==='high')list.sort((a,b)=>b.price-a.price);if(s.sort==='new')list.sort((a,b)=>b.n-a.n);
 V.innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">דף הבית</a> / <a href="#shop">כל המוצרים</a>${s.cat!=='all'?' / '+esc(catName(s.cat)):''}</div>
 <div class="shop-h"><h1 style="font-size:32px">${s.q?'תוצאות עבור: '+esc(s.q):s.cat==='all'?'כל המוצרים':esc(catName(s.cat))}</h1>${!s.q&&s.cat!=='all'&&(CATS.find(c=>c.id===s.cat)||{}).intro?`<p class="cin">${esc(CATS.find(c=>c.id===s.cat).intro)}</p>`:''}</div>
@@ -685,6 +685,7 @@ const cut=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length<=155?t:
 if(!(K()==='home'&&V.querySelector('[data-ssr]')))V.innerHTML='<p class="empty">טוען…</p>';
 const inCat=(p,c)=>p.cat===c||(p.cats2||[]).includes(c);
 /* twin: אותו מוצר שמוצג בשתי קטגוריות עם נוסח שונה. ברשימות מעורבות מופיע פעם אחת, בשם הכללי (מה שלפני " - ") */
+const grp=L=>{const out=[],done=new Set();for(const p of L){if(!p.grp){out.push(p);continue}if(done.has(p.grp))continue;done.add(p.grp);out.push(...L.filter(x=>x.grp===p.grp).sort((a,b)=>(a.gi||0)-(b.gi||0)))}return out};
 const uniq=L=>{const seen=new Set();return L.filter(p=>!p.twin||!seen.has(p.twin)&&seen.add(p.twin)).map(p=>p.twin?{...p,name:p.name.split(' - ')[0]}:p)};
 const LIVE=()=>CATS.filter(c=>P.some(p=>inCat(p,c.id)));
 function buildNav(){$('#nav').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.nav||c.name])].map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
