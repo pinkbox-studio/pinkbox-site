@@ -347,6 +347,9 @@ const SWC={'שחור':'#2b2b2b','לבן':'#ffffff','ורוד':'#f2a9c4','תכל�
 const swBg=v=>{if(/נצנצים|גליטר/.test(v))return 'radial-gradient(circle at 30% 30%,#fff 0 9%,transparent 10%),radial-gradient(circle at 68% 58%,#fff 0 7%,transparent 8%),radial-gradient(circle at 40% 78%,#ffffffcc 0 6%,transparent 7%),'+swBase(v.replace(/נצנצים|גליטר|עם/g,''));return swBase(v)};
 const swBase=v=>{if(/צבעוני/.test(v))return 'conic-gradient(#e53945,#ffd84d,#5cc47a,#8fd3f4,#b48be0,#f59bb6,#e53945)';const c=v.split(/[\s,]+/).map(w=>SWC[w]||(w[0]==='ו'&&SWC[w.slice(1)])).filter(Boolean);if(!c.length)return '#eee';if(c.length===1)return c[0];const st=100/c.length;return 'linear-gradient(135deg,'+c.map((x,j)=>x+' '+(j*st)+'% '+((j+1)*st)+'%').join(',')+')'};
 const COMMON=[];
+/* תוספת קטנה שמופיעה רק בסל, כשחסרים עד מחירה למינימום. אחת להזמנה, בלי עמוד מוצר */
+const ADDON={id:'addon-stk',name:'שלישיית מדבקות השראה בהפתעה',note:'אנחנו בוחרים לכם',cat:'stickers',price:5,images:['img/products/sticker_trio_demo.svg'],opts:[]};
+const fp=id=>P.find(p=>p.id===id)||(id===ADDON.id?ADDON:undefined);
 const BANNERS=[
  {t:"מתנות לגננות ולמורות",p:"מתנות אישיות עם שם והקדשה לגננת, למורה ולכל הצוות החינוכי - לסוף שנה, ליום המורה ולחגים",b:"למתנות לצוות החינוכי",href:"#cat-staff",img:"img/banners/staff-gifts.webp",alt:"מתנות לגננות ולמורות בעיצוב אישי - תיקי בד, כוסות, תחתיות שעם, מחזיקי מפתחות וארנק עם שם"},
  {t:"מחזיקי מפתחות עם שם",p:"מחזיקי מפתחות ותגי שם בעיצוב אישי - בהדפסת תלת מימד, אקריליק ועור בחריטה, בשלל צבעים",b:"למחזיקי המפתחות",href:"#cat-keychains",img:"img/banners/keychains.webp",alt:"מחזיקי מפתחות עם שם בעיצוב אישי - שמות בתלת מימד, אקריליק עם אות, עור בחריטה ותג לתיק"},
@@ -557,25 +560,25 @@ const fx=dfx();cart.push({id:p.id,q,price:base()+add,opts:ch});track('add_to_car
 const isBulk=(p,q)=>!!(p&&p.bulkPrice&&p.bulkFrom&&q>=p.bulkFrom);
 /* bulkSame: למחיר הכמות נספרות רק יחידות באותו עיצוב (כולל אותו מספר), באותם צבעים ועם אותו משפט */
 const sameKey=(p,i)=>p&&p.bulkSame?(p.opts||[]).filter(o=>['colors','text','select'].includes(o.t)).map(o=>(i.opts||[]).find(v=>v.startsWith(o.l+': '))||'').join('|'):'';
-const ip=i=>{const p=P.find(x=>x.id===i.id);return isBulk(p,cart.reduce((s,x)=>s+(x.id===i.id&&sameKey(p,x)===sameKey(p,i)?x.q:0),0))?i.price-(p.price-p.bulkPrice):i.price};
+const ip=i=>{const p=fp(i.id);return isBulk(p,cart.reduce((s,x)=>s+(x.id===i.id&&sameKey(p,x)===sameKey(p,i)?x.q:0),0))?i.price-(p.price-p.bulkPrice):i.price};
 /* themeFee על שדה בחירה: הנושא הראשון כלול, וכל נושא שונה נוסף מאותו מוצר בסל בתוספת חד־פעמית */
 const thOpt=p=>p&&(p.opts||[]).find(o=>o.themeFee);
 const thOf=(i,o)=>((i.opts||[]).find(v=>v.startsWith(o.l+': '))||'').slice(o.l.length+2);
-const fxOf=i=>{const o=thOpt(P.find(x=>x.id===i.id));if(!o)return 0;const L=cart.filter(x=>x.id===i.id),k=L.indexOf(i);return k>0&&!L.slice(0,k).some(x=>thOf(x,o)===thOf(i,o))?o.themeFee:0};
+const fxOf=i=>{const o=thOpt(fp(i.id));if(!o)return 0;const L=cart.filter(x=>x.id===i.id),k=L.indexOf(i);return k>0&&!L.slice(0,k).some(x=>thOf(x,o)===thOf(i,o))?o.themeFee:0};
 const subtotal=()=>cart.reduce((s,i)=>s+ip(i)*i.q+fxOf(i),0);
-function cartLines(edit){return cart.map((it,k)=>{const p=P.find(x=>x.id===it.id);if(!p)return'';return `<div class="ci">${ph(p)}<div><b>${esc(p.name)}</b><small>${it.opts.map(esc).join(' · ')}</small>${edit&&!(p.opts||[]).some(o=>o.t==='split')?`<span class="qty" style="margin-top:6px"><button data-cq="${k}" data-d="-1" aria-label="פחות">−</button><span>${it.q}</span><button data-cq="${k}" data-d="1" aria-label="יותר">+</button></span>`:`<small>כמות: ${it.q}</small>`}${fxOf(it)?`<small>כולל ${nis(fxOf(it))} על נושא נוסף</small>`:''}</div><div style="text-align:left"><span class="price">${nis(ip(it)*it.q+fxOf(it))}</span>${edit?`<br><button data-rm="${k}" style="border:0;background:none;color:var(--mute);cursor:pointer;min-height:36px">הסרה</button>`:''}</div></div>`}).join('')}
+function cartLines(edit){return cart.map((it,k)=>{const p=fp(it.id);if(!p)return'';return `<div class="ci">${ph(p)}<div><b>${esc(p.name)}</b><small>${it.opts.map(esc).join(' · ')}</small>${p===ADDON?`<small>${esc(p.note)}</small>`:edit&&!(p.opts||[]).some(o=>o.t==='split')?`<span class="qty" style="margin-top:6px"><button data-cq="${k}" data-d="-1" aria-label="פחות">−</button><span>${it.q}</span><button data-cq="${k}" data-d="1" aria-label="יותר">+</button></span>`:`<small>כמות: ${it.q}</small>`}${fxOf(it)?`<small>כולל ${nis(fxOf(it))} על נושא נוסף</small>`:''}</div><div style="text-align:left"><span class="price">${nis(ip(it)*it.q+fxOf(it))}</span>${edit?`<br><button data-rm="${k}" style="border:0;background:none;color:var(--mute);cursor:pointer;min-height:36px">הסרה</button>`:''}</div></div>`}).join('')}
 /* הצעות להשלמת המינימום: מוצרים שנמכרים ביחידה אחת ומספיקים לסכום החסר. קודם מהקטגוריה של מה שבסל, מהזול ליקר */
 function fillers(){const miss=STORE.minOrder-subtotal();if(miss<=0)return '';const inC=P.filter(p=>cart.some(i=>i.id===p.id)),cs=inC.map(p=>p.cat);
 const L=uniq(P.filter(p=>!(p.min>1)&&!p.perLetter&&p.price>=miss&&!inC.some(x=>x.id===p.id||(x.twin&&x.twin===p.twin))).sort((a,b)=>cs.includes(b.cat)-cs.includes(a.cat)||a.price-b.price)).slice(0,3);
-return L.length?`<div class="fil"><b>כל אחד מאלה ישלים את ההזמנה:</b>${L.map(p=>`<a href="#p-${p.id}" data-close>${ph(p,'ph')}<span>${esc(p.name)}</span><span class="price">${nis(p.price)}</span></a>`).join('')}</div>`:''}
+const ad=miss<=ADDON.price&&!cart.some(i=>i.id===ADDON.id);return L.length||ad?`<div class="fil"><b>כל אחד מאלה ישלים את ההזמנה:</b>${L.map(p=>`<a href="#p-${p.id}" data-close>${ph(p,'ph')}<span>${esc(p.name)}</span><span class="price">${nis(p.price)}</span></a>`).join('')}${ad?`<button type="button" data-addon>${ph(ADDON,'ph')}<span>${esc(ADDON.name)}<small>${esc(ADDON.note)}</small></span><span class="price">${nis(ADDON.price)}<small>+ הוספה</small></span></button>`:''}</div>`:''}
 function renderCart(){const n=cart.reduce((s,i)=>s+i.q,0);$('#cartN').textContent=n;const w=$('#wlN');w.hidden=!wl.length;w.textContent=wl.length;
 $('#cartBody').innerHTML=cart.length?cartLines(true)+`<div class="tot"><span>סה״כ ביניים</span><span>${nis(subtotal())}</span></div>${STORE.freeShip?`<p class="fs">${subtotal()>=STORE.freeShip?'🎉 ההזמנה שלך זכאית למשלוח חינם!':`עוד ${nis(STORE.freeShip-subtotal())} למשלוח חינם`}</p><div class="fsb"><i style="width:${Math.min(100,Math.round(subtotal()/STORE.freeShip*100))}%"></i></div>`:''}${subtotal()<STORE.minOrder?`<p class="fs mino">מינימום הזמנה באתר ${STORE.minOrder} ₪ - חסרים עוד ${nis(STORE.minOrder-subtotal())}</p>${fillers()}<span class="btn" style="width:100%;opacity:.45;cursor:not-allowed" aria-disabled="true">לקופה</span>`:`<a class="btn" style="width:100%" href="#checkout">לקופה</a>`}<p style="text-align:center"><button class="btn ghost" data-close>להמשך קנייה</button></p>`:'<p class="empty">הסל ריק כרגע</p><a class="btn" style="width:100%" href="#shop" data-close>לכל המוצרים</a>';fixLinks($('#cartBody'))}
 
 /* --- קופה --- */
 const SHIP_NOTE={mail:'המשלוח בדואר רשום נתון לאישור סופי שלנו בוואטסאפ, לפני התשלום. אם נראה שהפריטים גדולים או עדינים מדי לדואר רשום, נציע משלוח עד הדלת או איסוף עצמי.',courier:'המשלוח נתון לאישור סופי שלנו בוואטסאפ, לפני התשלום.'};
 function checkout(){if(!cart.length){V.innerHTML='<div class="wrap band"><p class="empty">הסל ריק</p><p style="text-align:center"><a class="btn" href="#shop">לכל המוצרים</a></p></div>';return}
-const sp=x=>(x.id!=='pickup'&&subtotal()>=STORE.freeShip)?0:x.price;track('begin_checkout',{value:subtotal(),items:cart.map(i=>{const p=P.find(x=>x.id===i.id)||{id:i.id,name:'',cat:''};return it(p,i.q,ip(i))})});
-const nm=[...new Set(cart.map(i=>P.find(x=>x.id===i.id)).filter(p=>p&&p.nomail).map(p=>p.name))],off=s=>s.id==='mail'&&nm.length>0;
+const sp=x=>(x.id!=='pickup'&&subtotal()>=STORE.freeShip)?0:x.price;track('begin_checkout',{value:subtotal(),items:cart.map(i=>{const p=fp(i.id)||{id:i.id,name:'',cat:''};return it(p,i.q,ip(i))})});
+const nm=[...new Set(cart.map(i=>fp(i.id)).filter(p=>p&&p.nomail).map(p=>p.name))],off=s=>s.id==='mail'&&nm.length>0;
 const d=ld('pb-cust',{});
 V.innerHTML=`<div class="wrap band"><h1 style="font-size:32px">קופה</h1><form class="co" id="cf" novalidate data-clarity-mask="true"><div class="box">
 <h3 style="font-weight:700">פרטי המזמין/ה</h3><div class="f2"><label>שם מלא<input class="in" name="name" required value="${esc(d.name)}" autocomplete="name"></label><label>טלפון<input class="in" name="phone" type="tel" required value="${esc(d.phone)}" autocomplete="tel"></label><label>אימייל (לא חובה)<input class="in" name="email" type="email" value="${esc(d.email)}" autocomplete="email"></label></div>
@@ -583,7 +586,7 @@ V.innerHTML=`<div class="wrap band"><h1 style="font-size:32px">קופה</h1><for
 <div id="addr" hidden><div class="f2"><label>עיר<input class="in" name="city" value="${esc(d.city)}"></label><label>רחוב ומספר<input class="in" name="street" value="${esc(d.street)}"></label></div></div>
 <h3 style="margin-top:20px;font-weight:700">אמצעי תשלום מועדף</h3>${Object.entries(STORE.pay).map(([k,v],i)=>`<label class="opt"><input type="radio" name="pay" value="${k}" ${i===0?'checked':''}><span><b>${esc(v.name)}</b><small>התשלום רק אחרי שנאשר את ההזמנה בוואטסאפ</small></span></label>`).join('')}
 <label class="f1" style="margin-top:14px">הערות להזמנה<textarea class="in" name="notes" maxlength="400"></textarea></label>
-${cart.some(i=>isPers(P.find(x=>x.id===i.id)))?`<p class="info" style="margin-bottom:0"><b>חשוב לדעת:</b> ${NOCANCEL}</p>`:''}<label class="chk" style="margin-top:14px"><input type="checkbox" name="ok"> קראתי ואני מסכים/ה <a href="#terms">לתקנון</a></label><p class="err" id="er" role="alert"></p></div>
+${cart.some(i=>isPers(fp(i.id)))?`<p class="info" style="margin-bottom:0"><b>חשוב לדעת:</b> ${NOCANCEL}</p>`:''}<label class="chk" style="margin-top:14px"><input type="checkbox" name="ok"> קראתי ואני מסכים/ה <a href="#terms">לתקנון</a></label><p class="err" id="er" role="alert"></p></div>
 <div class="box sum" style="position:sticky;top:170px"><h3 style="font-weight:700">ההזמנה שלך</h3>${cartLines(false)}<div class="l"><span>סה״כ מוצרים</span><span>${nis(subtotal())}</span></div><div class="l"><span>משלוח</span><span id="shp"></span></div><div class="tot"><span>סה״כ</span><span id="gt"></span></div>${subtotal()<STORE.minOrder?`<p class="fs mino">מינימום הזמנה באתר ${STORE.minOrder} ₪ (לא כולל משלוח)</p>`:''}<button class="btn" style="width:100%">שליחת ההזמנה</button></div></form></div>`;
 const f=$('#cf');const up=()=>{const s=STORE.shipping.find(x=>x.id===f.ship.value);$('#shp').textContent=sp(s)?nis(sp(s)):'ללא עלות';$('#gt').textContent=nis(subtotal()+sp(s));$('#addr').hidden=s.id==='pickup';const n=SHIP_NOTE[s.id]||'',e=$('#shn');e.hidden=!n;if(e.textContent!==n)e.textContent=n};up();f.onchange=up;
 f.onsubmit=e=>{e.preventDefault();const s=STORE.shipping.find(x=>x.id===f.ship.value);let m='';
@@ -591,11 +594,11 @@ if(subtotal()<STORE.minOrder)m=`מינימום הזמנה באתר ${STORE.minOr
 $('#er').textContent=m;if(m)return;
 const c={name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),city:f.city.value.trim(),street:f.street.value.trim()};sv('pb-cust',c);
 const now=new Date(),p2=n=>String(n).padStart(2,'0'),no=`${String(now.getFullYear()).slice(2)}${p2(now.getMonth()+1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}`;
-const order={no,c,ship:{...s,price:sp(s)},pay:f.pay.value,notes:f.notes.value.trim(),items:cart.map(i=>({...i,price:ip(i),fx:fxOf(i),name:(P.find(x=>x.id===i.id)||{}).name})),total:subtotal()+sp(s)};
-track('add_shipping_info',{value:subtotal(),shipping_tier:s.name,items:cart.map(i=>{const p=P.find(x=>x.id===i.id)||{id:i.id,name:'',cat:''};return it(p,i.q,ip(i))})});sv('pb-last',order);cart=[];sv('pb-cart',cart);renderCart();go('thanks')}}
+const order={no,c,ship:{...s,price:sp(s)},pay:f.pay.value,notes:f.notes.value.trim(),items:cart.map(i=>({...i,price:ip(i),fx:fxOf(i),name:(fp(i.id)||{}).name})),total:subtotal()+sp(s)};
+track('add_shipping_info',{value:subtotal(),shipping_tier:s.name,items:cart.map(i=>{const p=fp(i.id)||{id:i.id,name:'',cat:''};return it(p,i.q,ip(i))})});sv('pb-last',order);cart=[];sv('pb-cart',cart);renderCart();go('thanks')}}
 
 function orderText(o){const pm=STORE.pay[o.pay]||{name:''};return `הזמנה חדשה מספר ${o.no}\n${o.items.map(i=>`• ${i.name} x${i.q}${i.opts.length?' ('+i.opts.join(', ')+')':''} - ${i.price*i.q+(i.fx||0)} ₪${i.fx?` (כולל ${i.fx} ₪ על נושא נוסף)`:''}`).join('\n')}\nמשלוח: ${o.ship.name} - ${o.ship.price} ₪\nסה״כ: ${o.total} ₪\nתשלום מועדף: ${pm.name}\nשם: ${o.c.name}\nטלפון: ${o.c.phone}${o.ship.id!=='pickup'?`\nכתובת: ${o.c.street}, ${o.c.city}`:''}${o.notes?`\nהערות: ${o.notes}`:''}`}
-function thanks(){const o=ld('pb-last',null);if(!o)return home();const pm=STORE.pay[o.pay]||{name:''};const txt=orderText(o),ns=o.items.map(i=>!!(P.find(x=>x.id===i.id)||{}).noSketch),skn=ns.every(Boolean)?2:ns.some(Boolean)?1:0;
+function thanks(){const o=ld('pb-last',null);if(!o)return home();const pm=STORE.pay[o.pay]||{name:''};const txt=orderText(o),ns=o.items.map(i=>!!(fp(i.id)||{}).noSketch),skn=ns.every(Boolean)?2:ns.some(Boolean)?1:0;
 V.innerHTML=`<div class="wrap band page"><h1 style="font-size:34px">עוד צעד אחד, ${esc(o.c.name)}</h1><p>מספר הזמנה: <b>${esc(o.no)}</b></p>
 <div class="pay"><h3 style="font-weight:700">שלחו לנו את ההזמנה בוואטסאפ</h3><p>ההזמנה מגיעה אלינו רק אחרי שתשלחו אותה בוואטסאפ. נעבור עליה, ${skn===2?'':skn?'נשלח סקיצה לאישור (חוץ ממוצרים שמוכנים ללא סקיצה), ':'נשלח סקיצה לאישור, '}${skn===2?'נאשר אותה, ':''}ואז נשלח פרטים לתשלום ב${esc(pm.name)}.</p><p>סכום משוער: <span class="big">${nis(o.total)}</span></p><p style="margin:0"><a class="btn" id="waSend" href="${wa(txt)}">שליחת ההזמנה בוואטסאפ</a></p></div>
 <p>אין צורך לשלם עכשיו. ההזמנה נכנסת לייצור אחרי האישור והתשלום.</p>
@@ -629,10 +632,11 @@ window.scrollTo(0,0)}
 
 /* --- כללי --- */
 function openD(id){$('#'+id).classList.add('on')}function closeAll(){document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('on'))}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-close],[data-wl],[data-cq],[data-rm]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-close],[data-wl],[data-cq],[data-rm],[data-addon]');if(!t)return;
+if('addon' in t.dataset){cart.push({id:ADDON.id,q:1,price:ADDON.price,opts:[]});track('add_to_cart',{value:ADDON.price,items:[it(ADDON)]});sv('pb-cart',cart);renderCart();toast('נוסף לסל')}
 if(t.dataset.close!==undefined){closeAll()}
 if(t.dataset.wl){const id=t.dataset.wl;wl=wl.includes(id)?wl.filter(x=>x!==id):[...wl,id];sv('pb-wl',wl);renderCart();toast(wl.includes(id)?'נשמר ברשימת המשאלות':'הוסר מהרשימה');if(K()==='wishlist')wishlist();else document.querySelectorAll(`[data-wl="${id}"]`).forEach(b=>b.textContent=b.classList.contains('hrt')?(wl.includes(id)?'♥':'♡'):(wl.includes(id)?'♥ ברשימה':'♡ לרשימת המשאלות'))}
-if(t.dataset.cq){const it=cart[+t.dataset.cq];it.q=Math.max((P.find(x=>x.id===it.id)||{}).min||1,it.q+ +t.dataset.d);sv('pb-cart',cart);renderCart()}
+if(t.dataset.cq){const it=cart[+t.dataset.cq];it.q=Math.max((fp(it.id)||{}).min||1,it.q+ +t.dataset.d);sv('pb-cart',cart);renderCart()}
 if(t.dataset.rm){cart.splice(+t.dataset.rm,1);sv('pb-cart',cart);renderCart();if(K()==='checkout')checkout()}});
 $('#menuBtn').onclick=()=>openD('menuD');$('#searchBtn').onclick=()=>{window.scrollTo({top:0});$('#mboxI').focus({preventScroll:true})};$('#cartBtn').onclick=()=>openD('cartD');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -701,7 +705,7 @@ const uniq=L=>{const seen=new Set();return L.filter(p=>!p.twin||!seen.has(p.twin
 const LIVE=()=>CATS.filter(c=>P.some(p=>inCat(p,c.id)));
 function buildNav(){$('#nav').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.nav||c.name])].map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
 $('#mlist').innerHTML=[["home","דף הבית"],["shop","כל המוצרים"],...LIVE().map(c=>["cat-"+c.id,c.name])].map(([h,t])=>`<li><a href="#${h}">${esc(t)}<span>›</span></a></li>`).join('')+`<li><a href="#wishlist">רשימת המשאלות שלי<span>›</span></a></li><li><a href="#groups">הזמנות לקבוצות ולוועדים</a></li><li><a href="#about">אודות</a></li><li><a href="#faq">שאלות ותשובות</a></li><li><a href="#contact">צור קשר</a></li>`;fixLinks();}
-fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=normalize(d.products);cart=cart.filter(i=>P.some(p=>p.id===i.id))}).catch(()=>{}).finally(()=>{buildNav();renderCart();route()});
+fetch('data/products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{P=normalize(d.products);cart=cart.filter(i=>fp(i.id))}).catch(()=>{}).finally(()=>{buildNav();renderCart();route()});
 }
 </script>
 <style>
@@ -777,7 +781,7 @@ footer .g{text-align:center}.shop-h{text-align:center}.shop-h .cin{margin-inline
 .ig{background:var(--bg)}
 [id^="sec-"]{scroll-margin-top:130px}.pol{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:32px;padding:16px 0;border-block:1px solid var(--line)}.pol a{padding:9px 0;font-size:15px;color:var(--ink);text-underline-offset:3px}
 /* הצעות בסל */
-.fil{margin:12px 0 16px;text-align:center}.fil b{display:block;margin-bottom:8px;font-size:15px}.fil a{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3}.fil .ph{width:56px;height:56px;border-radius:10px}.fil .price{font-weight:700;white-space:nowrap}
+.fil{margin:12px 0 16px;text-align:center}.fil b{display:block;margin-bottom:8px;font-size:15px}.fil a,.fil button{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.3}.fil .ph{width:56px;height:56px;border-radius:10px}.fil button{width:100%;font:inherit;font-size:15px;line-height:1.3;cursor:pointer;border-style:dashed;border-color:#e79bb0}.fil small{display:block;font-size:13px;font-weight:400;color:var(--mute)}.fil .price small{color:var(--pinkD);font-weight:700}.fil .price{font-weight:700;white-space:nowrap}
 /* תיאור קצר בעמוד המוצר עם קרא עוד */
 .ds{margin:6px 0 10px}.ds p{margin:0;font-size:16px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.ds p.op{display:block}.ds button{border:0;background:none;padding:6px 0;min-height:36px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ds button[hidden]{display:none}
 </style>
