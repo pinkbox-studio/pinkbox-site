@@ -64,7 +64,7 @@ collections:
               - {label: קישור קבוע, name: pid, widget: hidden, required: false}
               - {label: קבוצת תצוגה, name: grp, widget: hidden, required: false}
               - {label: מיקום בקבוצה, name: gi, widget: hidden, required: false}
-              - {label: "מחיר ליחידה באיסוף עצמי (לא חובה, כשהמחיר הרגיל כולל משלוח)", name: pickup, widget: number, value_type: int, min: 1, required: false}
+              - {label: "לכתוב בעמוד המוצר: המחיר כולל משלוח עד הבית", name: shipInc, widget: boolean, required: false, default: false}
               - {label: מינימום יחידות להזמנה (לא חובה), name: min, widget: number, value_type: int, min: 1, required: false}
               - {label: "מחיר כמות: החל מכמה יחידות? (לא חובה)", name: bulkFrom, widget: number, value_type: int, min: 1, required: false}
               - {label: "מחיר כמות: מחיר ליחידה (לא חובה)", name: bulkPrice, widget: number, value_type: int, min: 1, required: false}

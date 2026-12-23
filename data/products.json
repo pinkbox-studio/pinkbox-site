@@ -225,7 +225,7 @@
    "seo": "מתנה לפסח לילדי הגן - מארז צביעה",
    "cat": "holidays",
    "price": 22,
-   "pickup": 20,
+   "shipInc": true,
    "min": 25,
    "images": [
     "img/products/passover_kit_v2_w.webp"
@@ -545,7 +545,7 @@
    "seo": "מתנה לט״ו בשבט לילדי הגן - מארז צביעה",
    "cat": "holidays",
    "price": 22,
-   "pickup": 20,
+   "shipInc": true,
    "min": 25,
    "images": [
     "img/products/tubishvat_colouring_w.webp",
@@ -1298,7 +1298,7 @@
    "seo": "מארז צביעה ליום הולדת לילדים",
    "cat": "kids",
    "price": 22,
-   "pickup": 20,
+   "shipInc": true,
    "images": [
     "img/products/birthday_colouring_kit_pink.webp"
    ],
