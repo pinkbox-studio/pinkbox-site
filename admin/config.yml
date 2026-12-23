@@ -66,6 +66,7 @@ collections:
               - {label: מיקום בקבוצה, name: gi, widget: hidden, required: false}
               - {label: "לכתוב בעמוד המוצר: המחיר כולל משלוח עד הבית", name: shipInc, widget: boolean, required: false, default: false}
               - {label: מינימום יחידות להזמנה (לא חובה), name: min, widget: number, value_type: int, min: 1, required: false}
+              - {label: "חבילות כמות כולל משלוח (לא חובה)", name: packs, widget: string, required: false, hint: "כמות:מחיר, מופרד בפסיק. לדוגמה: 25:369, 30:419, 35:455, 50:650"}
               - {label: "מחיר כמות: החל מכמה יחידות? (לא חובה)", name: bulkFrom, widget: number, value_type: int, min: 1, required: false}
               - {label: "מחיר כמות: מחיר ליחידה (לא חובה)", name: bulkPrice, widget: number, value_type: int, min: 1, required: false}
               - {label: "מחיר כמות רק כשכל היחידות באותו עיצוב, באותם צבעים ועם אותו משפט", name: bulkSame, widget: boolean, required: false, default: false}
@@ -113,6 +114,7 @@ collections:
                   - {label: "גליטר מותר רק באחד מהשדות המסומנים כך", name: glit, widget: boolean, default: false, required: false}
                   - {label: תוספת מחיר (לתיבת סימון, או לכל אפשרות ברשימה חוץ מהראשונה), name: price, widget: number, value_type: float, min: 0, required: false}
                   - {label: "תוספת חד־פעמית לכל נושא נוסף בסל (לשדה בחירה)", name: themeFee, widget: number, value_type: int, min: 0, required: false}
+                  - {label: "תוספת לכל שם נוסף באותה שורה (לשדה שם)", name: addName, widget: number, value_type: int, min: 0, required: false}
                   - {label: התוספת מוכפלת במספר שבחרו (למשל כמה שמות נוספים), name: each, widget: boolean, default: false, required: false}
                   - {label: "מחיר לכל אפשרות ברשימה (תוספת בש״ח, מופרד בפסיק, לפי הסדר)", name: prices, widget: string, required: false, hint: "לדוגמה: 0, 0, 30, 10, 40"}
                   - {label: הרשימה הזו קובעת כמה שמות נוספים יש (תוספת צבע מיוחד מוכפלת בהם), name: names, widget: boolean, default: false, required: false}
