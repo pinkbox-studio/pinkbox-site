@@ -29,6 +29,9 @@
    "name": "מארז עיפרון למורה",
    "seo": "מארז מתנה למורה עם שם בעיצוב עיפרון",
    "cat": "staff",
+   "cats2": [
+    "cups"
+   ],
    "price": 69,
    "images": [
     "img/products/teacher_pencil_set_v2.webp"
