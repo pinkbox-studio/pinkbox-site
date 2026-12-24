@@ -1455,6 +1455,20 @@
    "fav": false,
    "show": true,
    "nomail": true
+  },
+  {
+   "name": "מראת כיס נסיכה",
+   "seo": "מראת כיס נסיכה לילדות - מתנה קטנה ליום הולדת",
+   "cat": "kids",
+   "price": 25,
+   "images": [
+    "img/products/pocket_mirror_princess.webp",
+    "img/products/pocket_mirror_open.webp"
+   ],
+   "desc": "מראת כיס לבנה ומתקפלת בעיצוב נסיכה: טירה במסגרת זהב, דובי, פפיונים, פרפר ופרחים בוורוד. מתנה קטנה ומתוקה לילדות שאוהבות נסיכות, ליום הולדת או סתם כדי לפנק.\nמידות: גובה 7 ס״מ, רוחב 6.2 ס״מ, עובי 0.5 ס״מ. המחיר ליחידה.",
+   "fav": false,
+   "show": true,
+   "nomail": true
   }
  ]
 }
