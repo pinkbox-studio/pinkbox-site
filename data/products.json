@@ -1469,6 +1469,34 @@
    "fav": false,
    "show": true,
    "nomail": true
+  },
+  {
+   "name": "מראת כיס לבנדר",
+   "seo": "מראת כיס לבנדר - מתנה קטנה לאישה ולחברה",
+   "cat": "events",
+   "price": 25,
+   "images": [
+    "img/products/pocket_mirror_lavender.webp",
+    "img/products/pocket_mirror_open.webp"
+   ],
+   "desc": "מראת כיס לבנה ומתקפלת בעיצוב לבנדר: פרחים, פרפרים, סלסלה ומשפכים בגווני סגול ושמנת. מתנה קטנה ועדינה לחברה, לאמא או לעצמך, שנכנסת לכל תיק.\nמידות: גובה 7 ס״מ, רוחב 6.2 ס״מ, עובי 0.5 ס״מ. המחיר ליחידה.",
+   "fav": false,
+   "show": true,
+   "nomail": true
+  },
+  {
+   "name": "מראת כיס דובדבנים",
+   "seo": "מראת כיס דובדבנים - מתנה קטנה לחברה",
+   "cat": "events",
+   "price": 25,
+   "images": [
+    "img/products/pocket_mirror_cherry.webp",
+    "img/products/pocket_mirror_open.webp"
+   ],
+   "desc": "מראת כיס לבנה ומתקפלת בעיצוב דובדבנים, פרחים וכוכבים קטנים. מתנה קטנה ושמחה לחברה, לבת או לעצמך, שנכנסת לכל תיק.\nמידות: גובה 7 ס״מ, רוחב 6.2 ס״מ, עובי 0.5 ס״מ. המחיר ליחידה.",
+   "fav": false,
+   "show": true,
+   "nomail": true
   }
  ]
 }
