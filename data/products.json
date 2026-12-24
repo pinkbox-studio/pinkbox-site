@@ -1441,6 +1441,20 @@
    ],
    "grp": "bags",
    "gi": 3.5
+  },
+  {
+   "name": "מראת כיס פלמינגו",
+   "seo": "מראת כיס פלמינגו - מתנה למסיבת רווקות",
+   "cat": "events",
+   "price": 25,
+   "images": [
+    "img/products/pocket_mirror_flamingo.webp",
+    "img/products/pocket_mirror_open.webp"
+   ],
+   "desc": "מראת כיס לבנה ומתקפלת עם פלמינגו ורודים, פרחים ועלים טרופיים. מתנה קטנה ושמחה למסיבת רווקות, שנכנסת לכל תיק.\nמידות: גובה 7 ס״מ, רוחב 6.2 ס״מ, עובי 0.5 ס״מ. המחיר ליחידה.",
+   "fav": false,
+   "show": true,
+   "nomail": true
   }
  ]
 }
