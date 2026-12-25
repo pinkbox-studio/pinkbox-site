@@ -27,9 +27,11 @@ async function load(env, url) {
   let products = [];
   try { products = ((await dr.json()).products || []).filter(p => p && p.name && p.show !== false).map(p => ({ ...p, id: p.pid || pid(p.name), images: (p.images || []).filter(Boolean) })); } catch (e) {}
   const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"(?:,seo:"([^"]*)")?/g)].map(m => ({ id: m[1], intro: m[2], name: m[3], seo: m[4] }));
+  let catTxt = {};
+  try { catTxt = JSON.parse(html.match(/^const CATTXT=(\{.*\});$/m)[1]); } catch (e) {}
   let pages = {};
   try { pages = await pr.json(); } catch (e) {}
-  return { html, products, cats, pages };
+  return { html, products, cats, pages, catTxt };
 }
 
 function inject(html, { title, desc, path, image, ld, body, noindex }) {
@@ -149,7 +151,7 @@ export default {
           '@context': 'https://schema.org', '@type': 'ItemList', name: c.name,
           itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/p/' + p.id, name: p.name }))
         }],
-        body: `<div class="wrap"><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p>${cardList(ps)}</div>`
+        body: `<div class="wrap"><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p>${cardList(ps)}${(D.catTxt[c.id] || []).map(([t, p]) => `<h2>${t}</h2><p>${p.replace(/data-wa='[^']*' /g, '').replace(/href='#p-([a-z0-9]+)'/g, "href='/p/$1'").replace(/href='#([a-z]+)'/g, "href='/$1'")}</p>`).join('')}</div>`
       };
     } else if (parts.length === 1 && PAGES[parts[0]]) {
       const k = parts[0];
