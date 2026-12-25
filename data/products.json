@@ -1164,7 +1164,8 @@
      "t": "select",
      "l": "עיצוב",
      "o": "פרחים ורודים קטנים, ורדים ורודים, מעוינים ופרחים, פסים ורודים ופרחים, פרחים צהובים, פסים תכולים וורדים, פרחים על טורקיז, פרחים בלילך",
-     "opt": false
+     "opt": false,
+     "pics": "img/products/name_mirror_pink_small.webp, img/products/name_mirror_roses.webp, img/products/name_mirror_lattice.webp, img/products/name_mirror_stripes.webp, img/products/name_mirror_yellow.webp, img/products/name_mirror_blue_stripes.webp, img/products/name_mirror_teal.webp, img/products/name_mirror_lilac.webp"
     }
    ],
    "nomail": true,
@@ -1200,7 +1201,8 @@
      "t": "select",
      "l": "עיצוב",
      "o": "פרחים ורודים קטנים, ורדים ורודים, מעוינים ופרחים, פסים ורודים ופרחים, פרחים צהובים, פסים תכולים וורדים, פרחים על טורקיז, פרחים בלילך",
-     "opt": false
+     "opt": false,
+     "pics": "img/products/name_mirror_pink_small.webp, img/products/name_mirror_roses.webp, img/products/name_mirror_lattice.webp, img/products/name_mirror_stripes.webp, img/products/name_mirror_yellow.webp, img/products/name_mirror_blue_stripes.webp, img/products/name_mirror_teal.webp, img/products/name_mirror_lilac.webp"
     }
    ],
    "nomail": true,
