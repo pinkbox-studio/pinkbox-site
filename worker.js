@@ -31,7 +31,9 @@ async function load(env, url) {
   try { catTxt = JSON.parse(html.match(/^const CATTXT=(\{.*\});$/m)[1]); } catch (e) {}
   let pages = {};
   try { pages = await pr.json(); } catch (e) {}
-  return { html, products, cats, pages, catTxt };
+  const num = re => +((html.match(re) || [])[1] || 0);
+  const store = { free: num(/freeShip:(\d+)/), mail: num(/id:"mail"[^}]*?price:(\d+)/), door: num(/id:"(?:door|courier|home|delivery)"[^}]*?price:(\d+)/) };
+  return { html, products, cats, pages, catTxt, store };
 }
 
 function inject(html, { title, desc, path, image, ld, body, noindex }) {
@@ -65,6 +67,24 @@ const alt = (p, src) => {
     if (n) return `${p.name.split(' - ')[0]} - ${n}`;
   }
   return p.seo || p.name;
+};
+// פרטי משלוח לגוגל, לפי המחירים שב-STORE בקובץ index.html. דואר רשום רק למוצרים שאפשר לשלוח בו
+const shipLd = (p, st) => {
+  const row = (value, name) => ({
+    '@type': 'OfferShippingDetails', shippingLabel: name,
+    shippingRate: { '@type': 'MonetaryAmount', value: String(value), currency: 'ILS' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IL' },
+    deliveryTime: { '@type': 'ShippingDeliveryTime', transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 10, unitCode: 'DAY' } }
+  });
+  if (p.shipInc || (st.free && +p.price >= st.free)) return [row(0, 'משלוח עד הדלת')];
+  return [st.mail && !p.nomail ? row(st.mail, 'דואר רשום') : null, st.door ? row(st.door, 'משלוח עד הדלת') : null].filter(Boolean);
+};
+// מדיניות החזרות לגוגל, כמו בעמוד המשלוחים וההחזרות: מוצר עם שם או תמונה - אין ביטול; מוצר רגיל - 14 ימים.
+// כשההתאמה האישית היא רק אפשרות (למשל חריטה בתוספת, או בחירת אות או נוסח) זה תלוי בהזמנה, ולכן לא מצהירים כלום
+const returnLd = p => {
+  const o = p.opts || [], txt = o.filter(x => x.t === 'text' || x.t === 'textarea');
+  const cat = p.noSketch || txt.some(x => !x.opt) ? 'MerchantReturnNotPermitted' : o.length ? null : 'MerchantReturnFiniteReturnWindow';
+  return cat && { '@type': 'MerchantReturnPolicy', applicableCountry: 'IL', returnPolicyCategory: 'https://schema.org/' + cat, ...(cat.includes('Finite') ? { merchantReturnDays: 14 } : {}) };
 };
 const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name)}</a> - ${esc(p.price)} ₪</li>`).join('')}</ul>`;
 
@@ -130,11 +150,11 @@ export default {
           ld: [{
             '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc || p.name,
             image: p.images.map(abs), sku: p.id, brand: { '@type': 'Brand', name: 'Pink Box' },
-            ...(cat ? { category: cat.name } : {}),
             offers: {
               '@type': 'Offer', url: SITE + '/p/' + p.id, priceCurrency: 'ILS', price: String(+p.price || 0),
               availability: p.stock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-              itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Pink Box' }
+              itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Pink Box' },
+              shippingDetails: shipLd(p, D.store), ...(returnLd(p) ? { hasMerchantReturnPolicy: returnLd(p) } : {})
             }
           }, crumbs([['דף הבית', '/'], ...(cat ? [[cat.name, '/c/' + cat.id]] : []), [p.name, '/p/' + p.id]])],
           body: `<div class="wrap"><nav class="crumbs"><a href="/">דף הבית</a>${cat ? ` / <a href="/c/${cat.id}">${esc(cat.name)}</a>` : ''}</nav>
