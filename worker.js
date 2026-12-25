@@ -33,6 +33,11 @@ async function load(env, url) {
   try { pages = await pr.json(); } catch (e) {}
   const num = re => +((html.match(re) || [])[1] || 0);
   const store = { free: num(/freeShip:(\d+)/), mail: num(/id:"mail"[^}]*?price:(\d+)/), door: num(/id:"(?:door|courier|home|delivery)"[^}]*?price:(\d+)/) };
+  // הטקסטים שהאתר מציג בעזרת הסקריפט, כדי שגם גוגל וכלים אחרים יקבלו אותם מיד: זמני ייצור, איך מזמינים וביקורות
+  const str = k => (html.match(new RegExp('\\b' + k + ':"([^"]*)"')) || [])[1] || '';
+  const arr = re => { try { return JSON.parse(html.match(re)[1].replace(/,\s*\]$/, ']')); } catch (e) { return []; } };
+  Object.assign(store, { prep: str('prep'), delivery: str('delivery'), pickup: str('pickup'), nocancel: (html.match(/const NOCANCEL='([^']*)'/) || [])[1] || '',
+    howto: arr(/^ ?howto:(\[.*\]),$/m), reviews: arr(/const REVIEWS=(\[[\s\S]*?\n?\]);/) });
   return { html, products, cats, pages, catTxt, store };
 }
 
@@ -91,14 +96,20 @@ const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name
 // דף הבית כפי שגוגל מקבל אותו, עוד לפני שהסקריפט רץ: אותה כותרת, קטגוריות ומוצרים שרואים באתר
 // אותו מוצר בשתי קטגוריות (שדה twin) מופיע פעם אחת ברשימות של כל המוצרים, כמו באתר
 const uniq = L => { const seen = new Set(); return L.filter(p => !p.twin || (!seen.has(p.twin) && seen.add(p.twin))).map(p => p.twin ? { ...p, name: p.name.split(' - ')[0] } : p); };
-function homeBody({ products, cats, pages }) {
+const infoBody = (p, st) => {
+  const o = p.opts || [], txt = o.some(x => x.t === 'text' || x.t === 'textarea');
+  return `<p>${st.prep ? `<b>זמן ייצור:</b> ${esc(st.prep)}${p.noSketch ? ' מקבלת התשלום וכל התמונות' : ''}. ` : ''}${st.delivery ? `<b>משלוח:</b> ${esc(st.delivery)}, או איסוף עצמי חינם${st.pickup ? ' מ' + esc(st.pickup) : ''} בתיאום מראש.` : ''}</p>${!p.noSketch && txt ? '<p><b>שמות וטקסטים:</b> מעבירים בכתב בלבד, והבדיקה באחריות המזמין/ה.</p>' : ''}${(p.noSketch || txt) && st.nocancel ? `<p><b>ביטולים:</b> ${esc(st.nocancel)}</p>` : ''}`;
+};
+function homeBody({ products, cats, pages, store }) {
   const h = pages.home || {};
   const live = cats.filter(c => products.some(p => inCat(p, c.id)));
   const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(alt(p, p.images[0]))}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪</span></div></article>`;
   return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
 <div class="ph">${h.img || ''}</div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${live.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
-<section class="band"><div class="wrap"><div class="st"><h2>המוצרים שלנו</h2></div><div class="grid">${uniq(products).map(card).join('')}</div></div></section></div>`;
+<section class="band"><div class="wrap"><div class="st"><h2>המוצרים שלנו</h2></div><div class="grid">${uniq(products).map(card).join('')}</div></div></section>
+${store.howto.length ? `<section class="band"><div class="wrap"><div class="st"><h2>איך מזמינים?</h2></div>${store.howto.map(([, t, d]) => `<h3>${esc(t)}</h3><p>${esc(d)}</p>`).join('')}</div></section>` : ''}
+${store.reviews.length ? `<section class="band"><div class="wrap"><div class="st"><h2>מה הלקוחות אומרים</h2></div>${store.reviews.map(([n, t]) => `<blockquote>${esc(t)} - ${esc(n)}</blockquote>`).join('')}</div></section>` : ''}</div>`;
 }
 
 function sitemap({ products, cats }) {
@@ -159,7 +170,7 @@ export default {
           }, crumbs([['דף הבית', '/'], ...(cat ? [[cat.name, '/c/' + cat.id]] : []), [p.name, '/p/' + p.id]])],
           body: `<div class="wrap"><nav class="crumbs"><a href="/">דף הבית</a>${cat ? ` / <a href="/c/${cat.id}">${esc(cat.name)}</a>` : ''}</nav>
 <h1>${esc(p.name)}</h1>${p.images.map(src => `<img src="/${encodeURI(src)}" alt="${esc(alt(p, src))}" width="600" height="600" style="max-width:100%;height:auto">`).join('')}
-<p>${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.packs ? ` · ${esc(String(p.packs).split(',').map(x => x.trim().replace(/^(\d+):(\d+)$/, '$1 יחידות: $2 ₪')).join(', '))} (כולל משלוח)` : ''}${p.bulkPrice ? ` · מ־${esc(p.bulkFrom)} יחידות ומעלה${p.bulkSame ? ' באותו עיצוב, באותם צבעים ועם אותו משפט' : ''}: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p></div>`
+<p>${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.packs ? ` · ${esc(String(p.packs).split(',').map(x => x.trim().replace(/^(\d+):(\d+)$/, '$1 יחידות: $2 ₪')).join(', '))} (כולל משלוח)` : ''}${p.bulkPrice ? ` · מ־${esc(p.bulkFrom)} יחידות ומעלה${p.bulkSame ? ' באותו עיצוב, באותם צבעים ועם אותו משפט' : ''}: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p>${infoBody(p, D.store)}</div>`
         };
       }
     } else if (parts[0] === 'c' && parts[1]) {
