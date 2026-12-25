@@ -26,7 +26,7 @@ async function load(env, url) {
   const html = await ir.text();
   let products = [];
   try { products = ((await dr.json()).products || []).filter(p => p && p.name && p.show !== false).map(p => ({ ...p, id: p.pid || pid(p.name), images: (p.images || []).filter(Boolean) })); } catch (e) {}
-  const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"(?:,seo:"([^"]*)")?/g)].map(m => ({ id: m[1], intro: m[2], name: m[3], seo: m[4] }));
+  const cats = [...html.matchAll(/\{id:"([^"]+)",intro:"([^"]*)",name:"([^"]+)"(?:,seo:"([^"]*)")?([^}]*)\}/g)].map(m => ({ id: m[1], intro: m[2], name: m[3], seo: m[4], sub: m[5].includes('sub:') }));
   let catTxt = {};
   try { catTxt = JSON.parse(html.match(/^const CATTXT=(\{.*\});$/m)[1]); } catch (e) {}
   let pages = {};
@@ -103,10 +103,11 @@ const infoBody = (p, st) => {
 function homeBody({ products, cats, pages, store }) {
   const h = pages.home || {};
   const live = cats.filter(c => products.some(p => inCat(p, c.id)));
+  const top = live.filter(c => !c.sub);
   const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(alt(p, p.images[0]))}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪</span></div></article>`;
   return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
 <div class="ph">${h.img || ''}</div></section>
-<section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${live.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${top.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>המוצרים שלנו</h2></div><div class="grid">${uniq(products).map(card).join('')}</div></div></section>
 ${store.howto.length ? `<section class="band"><div class="wrap"><div class="st"><h2>איך מזמינים?</h2></div>${store.howto.map(([, t, d]) => `<h3>${esc(t)}</h3><p>${esc(d)}</p>`).join('')}</div></section>` : ''}
 ${store.reviews.length ? `<section class="band"><div class="wrap"><div class="st"><h2>מה הלקוחות אומרים</h2></div>${store.reviews.map(([n, t]) => `<blockquote>${esc(t)} - ${esc(n)}</blockquote>`).join('')}</div></section>` : ''}</div>`;
@@ -182,7 +183,7 @@ export default {
           '@context': 'https://schema.org', '@type': 'ItemList', name: c.name,
           itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/p/' + p.id, name: p.name }))
         }],
-        body: `<div class="wrap"><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p>${cardList(ps)}${(D.catTxt[c.id] || []).map(([t, p]) => `<h2>${t}</h2><p>${p.replace(/data-wa='[^']*' /g, '').replace(/href='#p-([a-z0-9]+)'/g, "href='/p/$1'").replace(/href='#([a-z]+)'/g, "href='/$1'")}</p>`).join('')}</div>`
+        body: `<div class="wrap"><h1>${esc(c.name)}</h1><p>${esc(c.intro)}</p>${cardList(ps)}${(D.catTxt[c.id] || []).map(([t, p]) => `<h2>${t}</h2><p>${p.replace(/data-wa='[^']*' /g, '').replace(/href='#p-([a-z0-9]+)'/g, "href='/p/$1'").replace(/href='#cat-([a-z]+)'/g, "href='/c/$1'").replace(/href='#([a-z]+)'/g, "href='/$1'")}</p>`).join('')}</div>`
       };
     } else if (parts.length === 1 && PAGES[parts[0]]) {
       const k = parts[0];

@@ -54,6 +54,7 @@ collections:
                   - {label: מתנות לילדים, value: kids}
                   - {label: מתנות לגבר, value: men}
                   - {label: אירועים, value: events}
+                  - {label: עמוד בת/בר מצווה, value: mitzvah}
                   - {label: שאר המוצרים, value: more}
               - {label: מחיר, name: price, widget: number, value_type: int, min: 0}
               - {label: "מוצר שביר - לא נשלח בדואר רשום", name: nomail, widget: boolean, default: false, required: false}
