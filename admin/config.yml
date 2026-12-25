@@ -71,6 +71,7 @@ collections:
               - {label: "מחיר כמות: החל מכמה יחידות? (לא חובה)", name: bulkFrom, widget: number, value_type: int, min: 1, required: false}
               - {label: "מחיר כמות: מחיר ליחידה (לא חובה)", name: bulkPrice, widget: number, value_type: int, min: 1, required: false}
               - {label: "מחיר כמות רק כשכל היחידות באותו עיצוב, באותם צבעים ועם אותו משפט", name: bulkSame, widget: boolean, required: false, default: false}
+              - {label: "להציג על הכרטיס כמה דגמים יש לבחירה", name: models, widget: boolean, required: false, default: false}
               - {label: המחיר הוא לאות (קליקר שם), name: perLetter, widget: boolean, required: false, default: false}
               - {label: מחיר לפני הנחה (לא חובה), name: old, widget: number, value_type: int, required: false}
               - label: תמונות
