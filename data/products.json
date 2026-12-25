@@ -460,16 +460,16 @@
    "cat": "keychains",
    "price": 29,
    "images": [
-    "img/products/acrylic_pendant_1_w.webp",
-    "img/products/acrylic_pendant_2.webp",
-    "img/products/acrylic_pendant_3.webp",
-    "img/products/acrylic_pendant_4.webp",
-    "img/products/acrylic_pendant_5.webp",
+    "img/products/acrylic_pendant_1_w2.webp",
+    "img/products/acrylic_pendant_2_sq.webp",
+    "img/products/acrylic_pendant_3_sq.webp",
+    "img/products/acrylic_pendant_4_sq.webp",
+    "img/products/acrylic_pendant_5_sq.webp",
     "img/products/acrylic_pendant_cherries_v2.webp",
     "img/products/acrylic_pendant_baking_v2.webp",
     "img/products/acrylic_pendant_flamingo_v2.webp",
     "img/products/acrylic_pendant_lavender_v2.webp",
-    "img/products/acrylic_pendant_reading.webp",
+    "img/products/acrylic_pendant_reading_sq.webp",
     "img/products/charms_daisy_strawberry.webp"
    ],
    "desc": "תליון אקריל עגול בהדפסת UV, עם תליון אות מוזהב: האות הראשונה של השם באנגלית. מגוון עיצובים לבחירה, מתנה אישית לתיק או למפתחות. אפשר להוסיף צ'ארם דייזי או תות בתוספת 2₪. מגיע ארוז בשקית צלופן, וניתן לשדרג לשקית הולוגרפית בתוספת 1₪. המחיר ליחידה.",
@@ -481,7 +481,7 @@
      "l": "עיצוב",
      "o": "משבצות סגולות ופרחים, דובדבנים וספרים, טירה ופפיונים, תותים ודובדבנים, פרחים ופרפר, דובדבנים ופרחים, אפייה ומתוקים, פלמינגו טרופי, לבנדר ופרפרים, פינת קריאה ותה",
      "opt": false,
-     "pics": "img/products/pick/acrylic_pendant_1_w.webp, img/products/pick/acrylic_pendant_2.webp, img/products/pick/acrylic_pendant_3.webp, img/products/pick/acrylic_pendant_4.webp, img/products/pick/acrylic_pendant_5.webp, img/products/pick/acrylic_pendant_cherries_v2.webp, img/products/pick/acrylic_pendant_baking_v2.webp, img/products/pick/acrylic_pendant_flamingo_v2.webp, img/products/pick/acrylic_pendant_lavender_v2.webp, img/products/pick/acrylic_pendant_reading.webp"
+     "pics": "img/products/pick/acrylic_pendant_1_w2.webp, img/products/pick/acrylic_pendant_2_sq.webp, img/products/pick/acrylic_pendant_3_sq.webp, img/products/pick/acrylic_pendant_4_sq.webp, img/products/pick/acrylic_pendant_5_sq.webp, img/products/pick/acrylic_pendant_cherries_v2.webp, img/products/pick/acrylic_pendant_baking_v2.webp, img/products/pick/acrylic_pendant_flamingo_v2.webp, img/products/pick/acrylic_pendant_lavender_v2.webp, img/products/pick/acrylic_pendant_reading_sq.webp"
     },
     {
      "t": "select",
