@@ -475,7 +475,8 @@
      "t": "select",
      "l": "עיצוב",
      "o": "משבצות סגולות ופרחים, דובדבנים וספרים, טירה ופפיונים, תותים ודובדבנים, פרחים ופרפר",
-     "opt": false
+     "opt": false,
+     "pics": "img/products/pick/acrylic_pendant_1_w.webp, img/products/pick/acrylic_pendant_2.webp, img/products/pick/acrylic_pendant_3.webp, img/products/pick/acrylic_pendant_4.webp, img/products/pick/acrylic_pendant_5.webp"
     },
     {
      "t": "select",
@@ -853,7 +854,8 @@
      "t": "select",
      "l": "עיצוב",
      "o": "פרחים צבעוניים ופרפר, ורדים ופפיונים, פרפרים בלילך, לבבות פסטל, עיצוב אחר - נתאם בוואטסאפ",
-     "opt": false
+     "opt": false,
+     "pics": "img/products/pick/glass_cup_flowers_v2_w.webp, img/products/pick/glass_cup_roses_v2.webp, img/products/pick/glass_cup_lilac.webp, img/products/pick/glass_cup_hearts_v2.webp"
     },
     {
      "t": "check",
