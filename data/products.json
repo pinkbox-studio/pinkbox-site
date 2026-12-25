@@ -1141,9 +1141,17 @@
    "cat": "events",
    "price": 29,
    "images": [
-    "img/products/pocket_mirror_name.webp"
+    "img/products/name_mirror_front.webp",
+    "img/products/name_mirror_pink_small.webp",
+    "img/products/name_mirror_roses.webp",
+    "img/products/name_mirror_lattice.webp",
+    "img/products/name_mirror_stripes.webp",
+    "img/products/name_mirror_yellow.webp",
+    "img/products/name_mirror_blue_stripes.webp",
+    "img/products/name_mirror_teal.webp",
+    "img/products/name_mirror_lilac.webp"
    ],
-   "desc": "מראת כיס עגולה עם שם אישי וגרפיקה לבחירה, על קרטונית מעוצבת בשקית צלופן. מתנה קטנה ומפנקת למסיבת רווקות, להפרשת חלה, או כתוספת למארז. מגוון גרפיקות לבחירה - פנו אלינו בוואטסאפ. המחיר ליחידה.",
+   "desc": "מראת כיס עגולה עם שם אישי ועיצוב לבחירה, על קרטונית מעוצבת בשקית צלופן. מתנה קטנה ומפנקת למסיבת רווקות, להפרשת חלה, או כתוספת למארז. 8 עיצובים לבחירה, והשם בעברית או באנגלית. המחיר ליחידה.",
    "fav": false,
    "show": true,
    "opts": [
@@ -1154,12 +1162,13 @@
     },
     {
      "t": "select",
-     "l": "גרפיקה",
-     "o": "פרחים ורודים קטנים, ורדים ורודים, גרפיקה אחרת - נתאם בוואטסאפ",
+     "l": "עיצוב",
+     "o": "פרחים ורודים קטנים, ורדים ורודים, מעוינים ופרחים, פסים ורודים ופרחים, פרחים צהובים, פסים תכולים וורדים, פרחים על טורקיז, פרחים בלילך",
      "opt": false
     }
    ],
-   "nomail": true
+   "nomail": true,
+   "models": true
   },
   {
    "name": "מראת כיס עם שם - מתנה למורה ולגננת",
@@ -1168,9 +1177,17 @@
    "cat": "staff",
    "price": 29,
    "images": [
-    "img/products/pocket_mirror_name.webp"
+    "img/products/name_mirror_front.webp",
+    "img/products/name_mirror_pink_small.webp",
+    "img/products/name_mirror_roses.webp",
+    "img/products/name_mirror_lattice.webp",
+    "img/products/name_mirror_stripes.webp",
+    "img/products/name_mirror_yellow.webp",
+    "img/products/name_mirror_blue_stripes.webp",
+    "img/products/name_mirror_teal.webp",
+    "img/products/name_mirror_lilac.webp"
    ],
-   "desc": "מראת כיס עגולה עם השם של הגננת או המורה וגרפיקה לבחירה, על קרטונית מעוצבת בשקית צלופן. מתנת תודה אישית ומפנקת לצוות החינוכי, שנכנסת לכל תיק - ליום המורה, לסוף שנה ולחגים, או כתוספת למארז. מגוון גרפיקות לבחירה - פנו אלינו בוואטסאפ. המחיר ליחידה.",
+   "desc": "מראת כיס עגולה עם השם של הגננת או המורה ועיצוב לבחירה, על קרטונית מעוצבת בשקית צלופן. מתנת תודה אישית ומפנקת לצוות החינוכי, שנכנסת לכל תיק - ליום המורה, לסוף שנה ולחגים, או כתוספת למארז. 8 עיצובים לבחירה, והשם בעברית או באנגלית. המחיר ליחידה.",
    "fav": false,
    "show": true,
    "opts": [
@@ -1181,12 +1198,13 @@
     },
     {
      "t": "select",
-     "l": "גרפיקה",
-     "o": "פרחים ורודים קטנים, ורדים ורודים, גרפיקה אחרת - נתאם בוואטסאפ",
+     "l": "עיצוב",
+     "o": "פרחים ורודים קטנים, ורדים ורודים, מעוינים ופרחים, פסים ורודים ופרחים, פרחים צהובים, פסים תכולים וורדים, פרחים על טורקיז, פרחים בלילך",
      "opt": false
     }
    ],
-   "nomail": true
+   "nomail": true,
+   "models": true
   },
   {
    "name": "תג שם עם דמות",
