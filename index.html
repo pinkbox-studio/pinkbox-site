@@ -435,7 +435,9 @@ const nis=n=>`${n} ₪`;
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=ld('pb-cart',[]),wl=ld('pb-wl',[]),shopState={cat:'all',max:0,sort:'def',q:''};
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
-const ph=(p,cls='ph',src=(p.images||[])[0],eager)=>src?`<div class="${cls}"><img src="${encodeURI(src)}" alt="${esc(p.name)}" loading="${eager?'eager':'lazy'}" decoding="async"></div>`:`<div class="${cls}">${icon(p.ic||(CATS.find(c=>c.id===p.cat)||{}).ic)}</div>`;
+/* תיאור תמונה: שם המוצר לחיפוש, ובמוצר עם דגמים שם הדגם שבתמונה. אותו כלל כמו ב-worker.js */
+const altOf=(p,src)=>{const b=x=>String(x||'').split('/').pop();for(const o of p.opts||[]){if(!o.pics)continue;const i=o.pics.findIndex(x=>b(x)===b(src));if(i>=0&&o.o[i])return p.name.split(' - ')[0]+' - '+o.o[i]}return p.seo||p.name};
+const ph=(p,cls='ph',src=(p.images||[])[0],eager)=>src?`<div class="${cls}"><img src="${encodeURI(src)}" alt="${esc(altOf(p,src))}" loading="${eager?'eager':'lazy'}" decoding="async"></div>`:`<div class="${cls}">${icon(p.ic||(CATS.find(c=>c.id===p.cat)||{}).ic)}</div>`;
 const wa=t=>`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(t)}`;
 const cartIc='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h2l2.5 11h11L21 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}

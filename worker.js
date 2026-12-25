@@ -53,6 +53,17 @@ const crumbs = items => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path }))
 });
+// תיאור תמונה לגוגל תמונות: שם המוצר, ובמוצר עם דגמים גם שם הדגם שבתמונה
+const base = s => String(s || '').trim().split('/').pop();
+const alt = (p, src) => {
+  for (const o of p.opts || []) {
+    if (!o.pics) continue;
+    const L = v => Array.isArray(v) ? v : String(v || '').split(',').map(x => x.trim());
+    const i = L(o.pics).findIndex(x => base(x) === base(src)), n = i < 0 ? '' : L(o.o)[i];
+    if (n) return `${p.name.split(' - ')[0]} - ${n}`;
+  }
+  return p.seo || p.name;
+};
 const cardList = ps => `<ul>${ps.map(p => `<li><a href="/p/${p.id}">${esc(p.name)}</a> - ${esc(p.price)} ₪</li>`).join('')}</ul>`;
 
 // דף הבית כפי שגוגל מקבל אותו, עוד לפני שהסקריפט רץ: אותה כותרת, קטגוריות ומוצרים שרואים באתר
@@ -61,7 +72,7 @@ const uniq = L => { const seen = new Set(); return L.filter(p => !p.twin || (!se
 function homeBody({ products, cats, pages }) {
   const h = pages.home || {};
   const live = cats.filter(c => products.some(p => inCat(p, c.id)));
-  const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪</span></div></article>`;
+  const card = p => `<article class="card"><a class="im" href="/p/${p.id}">${p.images[0] ? `<div class="ph"><img src="/${encodeURI(p.images[0])}" alt="${esc(alt(p, p.images[0]))}" loading="lazy" decoding="async"></div>` : ''}</a><div class="bd"><h3><a href="/p/${p.id}">${esc(p.name)}</a></h3><span class="price">${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪</span></div></article>`;
   return `<div data-ssr><section class="hero"><div class="tx"><h1>${esc(h.h1)}</h1><div class="dv">♥</div><p>${esc(h.sub)}</p><a class="btn" href="/shop">למתנה המושלמת <span aria-hidden="true">←</span></a></div>
 <div class="ph">${h.img || ''}</div></section>
 <section class="band"><div class="wrap"><div class="st"><h2>הקטגוריות שלנו</h2></div><div class="cats">${live.map(c => `<a href="/c/${c.id}">${esc(c.name)}</a>`).join('')}</div></div></section>
@@ -72,8 +83,9 @@ function sitemap({ products, cats }) {
   const live = cats.filter(c => products.some(p => inCat(p, c.id)));
   const urls = ['/', '/shop', ...live.map(c => '/c/' + c.id), ...products.map(p => '/p/' + p.id),
     ...['groups', 'about', 'faq', 'contact', 'shipping'].map(k => '/' + k)];
-  const body = urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n');
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
+  const pics = new Map(products.map(p => ['/p/' + p.id, p.images]));
+  const body = urls.map(u => `  <url><loc>${SITE}${u}</loc>${(pics.get(u) || []).map(s => `<image:image><image:loc>${esc(abs(s))}</image:loc></image:image>`).join('')}</url>`).join('\n');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${body}\n</urlset>\n`,
     { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }
 
@@ -124,7 +136,7 @@ export default {
             }
           }, crumbs([['דף הבית', '/'], ...(cat ? [[cat.name, '/c/' + cat.id]] : []), [p.name, '/p/' + p.id]])],
           body: `<div class="wrap"><nav class="crumbs"><a href="/">דף הבית</a>${cat ? ` / <a href="/c/${cat.id}">${esc(cat.name)}</a>` : ''}</nav>
-<h1>${esc(p.name)}</h1>${p.images.map(src => `<img src="/${encodeURI(src)}" alt="${esc(p.name)}" width="600" height="600" style="max-width:100%;height:auto">`).join('')}
+<h1>${esc(p.name)}</h1>${p.images.map(src => `<img src="/${encodeURI(src)}" alt="${esc(alt(p, src))}" width="600" height="600" style="max-width:100%;height:auto">`).join('')}
 <p>${p.perLetter ? 'החל מ־' : ''}${esc(p.price)} ₪${p.min > 1 ? ` · מינימום הזמנה ${esc(p.min)} יחידות` : ''}${p.packs ? ` · ${esc(String(p.packs).split(',').map(x => x.trim().replace(/^(\d+):(\d+)$/, '$1 יחידות: $2 ₪')).join(', '))} (כולל משלוח)` : ''}${p.bulkPrice ? ` · מ־${esc(p.bulkFrom)} יחידות ומעלה${p.bulkSame ? ' באותו עיצוב, באותם צבעים ועם אותו משפט' : ''}: ${esc(p.bulkPrice)} ₪ ליחידה` : ''}</p><p>${esc(p.desc)}</p></div>`
         };
       }
