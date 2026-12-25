@@ -465,10 +465,10 @@
     "img/products/acrylic_pendant_3.webp",
     "img/products/acrylic_pendant_4.webp",
     "img/products/acrylic_pendant_5.webp",
-    "img/products/acrylic_pendant_cherries.webp",
-    "img/products/acrylic_pendant_baking.webp",
-    "img/products/acrylic_pendant_flamingo.webp",
-    "img/products/acrylic_pendant_lavender.webp",
+    "img/products/acrylic_pendant_cherries_v2.webp",
+    "img/products/acrylic_pendant_baking_v2.webp",
+    "img/products/acrylic_pendant_flamingo_v2.webp",
+    "img/products/acrylic_pendant_lavender_v2.webp",
     "img/products/acrylic_pendant_reading.webp",
     "img/products/charms_daisy_strawberry.webp"
    ],
@@ -481,7 +481,7 @@
      "l": "עיצוב",
      "o": "משבצות סגולות ופרחים, דובדבנים וספרים, טירה ופפיונים, תותים ודובדבנים, פרחים ופרפר, דובדבנים ופרחים, אפייה ומתוקים, פלמינגו טרופי, לבנדר ופרפרים, פינת קריאה ותה",
      "opt": false,
-     "pics": "img/products/pick/acrylic_pendant_1_w.webp, img/products/pick/acrylic_pendant_2.webp, img/products/pick/acrylic_pendant_3.webp, img/products/pick/acrylic_pendant_4.webp, img/products/pick/acrylic_pendant_5.webp, img/products/pick/acrylic_pendant_cherries.webp, img/products/pick/acrylic_pendant_baking.webp, img/products/pick/acrylic_pendant_flamingo.webp, img/products/pick/acrylic_pendant_lavender.webp, img/products/pick/acrylic_pendant_reading.webp"
+     "pics": "img/products/pick/acrylic_pendant_1_w.webp, img/products/pick/acrylic_pendant_2.webp, img/products/pick/acrylic_pendant_3.webp, img/products/pick/acrylic_pendant_4.webp, img/products/pick/acrylic_pendant_5.webp, img/products/pick/acrylic_pendant_cherries_v2.webp, img/products/pick/acrylic_pendant_baking_v2.webp, img/products/pick/acrylic_pendant_flamingo_v2.webp, img/products/pick/acrylic_pendant_lavender_v2.webp, img/products/pick/acrylic_pendant_reading.webp"
     },
     {
      "t": "select",
@@ -706,7 +706,7 @@
    "cat": "kids",
    "price": 35,
    "images": [
-    "img/products/pencils_name_set_v3.webp"
+    "img/products/pencils_name_set_v4.webp"
    ],
    "desc": "סט של 5 עפרונות עם שם אישי בחריטת לייזר. מושלם לתחילת שנה ולבית הספר, וגם כמתנה קטנה ליום הולדת. לא ניתן לבחור את צבעי העפרונות. מגיע ארוז בשקית צלופן, וניתן לשדרג לשקית הולוגרפית בתוספת 1₪. המחיר לסט.",
    "fav": false,
